@@ -1,84 +1,49 @@
 {
-  "governance_note_en": "Managed by an Executive Board elected by the general assembly of ordinary members, serving a four-year term to ensure transparent, effective governance aligned with the association's core objectives.",
-  "governance_note_th": "บริหารงานโดยคณะกรรมการบริหารซึ่งได้รับเลือกตั้งจากที่ประชุมใหญ่สมาชิกสามัญ มีวาระการดำรงตำแหน่งคราวละ 4 ปี เพื่อความโปร่งใสและดำเนินงานสอดคล้องตามวัตถุประสงค์ของสมาคม",
+  "structure_en": "The Executive Board is composed of academic and industry experts who oversee strategic planning, management, and promotion of the association's mission and activities.",
+  "structure_th": "คณะกรรมการบริหารประกอบด้วยผู้ทรงคุณวุฒิจากสถาบันการศึกษาและภาคอุตสาหกรรม ทำหน้าที่กำกับดูแลการวางแผนเชิงกลยุทธ์ การบริหารจัดการ และส่งเสริมพันธกิจและกิจกรรมของสมาคม",
+  "term_en": "Each board term lasts four years. Members may be reappointed subject to the general assembly's approval.",
+  "term_th": "คณะกรรมการบริหารมีวาระการดำรงตำแหน่งคราวละ 4 ปี และอาจได้รับเลือกตั้งกลับเข้ามาดำรงตำแหน่งได้อีกตามมติของที่ประชุมใหญ่",
+  "roles": [
+    { "en": "Define and steer the direction of the association", "th": "กำหนดทิศทางและนโยบายการดำเนินงานของสมาคม" },
+    { "en": "Approve projects and activities", "th": "พิจารณาอนุมัติโครงการและกิจกรรมต่างๆ ของสมาคม" },
+    { "en": "Establish partnerships with external organizations", "th": "สร้างความร่วมมือกับองค์กรและเครือข่ายภายนอกทั้งในและต่างประเทศ" },
+    { "en": "Confirm new members and appoint working groups", "th": "รับรองสมาชิกใหม่และแต่งตั้งคณะทำงานเฉพาะด้าน" },
+    { "en": "Monitor and evaluate association progress and outcomes", "th": "ติดตามและประเมินผลความก้าวหน้าและผลสัมฤทธิ์ของการดำเนินงาน" }
+  ],
+  "key_positions": [
+    { "en": "President", "th": "นายกสมาคม" },
+    { "en": "Vice President", "th": "อุปนายก" },
+    { "en": "Treasurer", "th": "เหรัญญิก" },
+    { "en": "Registrar", "th": "นายทะเบียน" },
+    { "en": "Secretary-General", "th": "เลขาธิการ / เลขานุการ" },
+    { "en": "Protocol Officer", "th": "ปฏิคม" },
+    { "en": "Academic Committee Member", "th": "กรรมการฝ่ายวิชาการ" },
+    { "en": "International Affairs Committee Member", "th": "กรรมการฝ่ายวิเทศสัมพันธ์" },
+    { "en": "Advisory Committee", "th": "คณะกรรมการที่ปรึกษา" }
+  ],
   "honorary": [
     {
       "name": "Prof. Dr. Pradit Terdtoon",
-      "role_en": "Honorary Member · Heat Pipe Engineering",
-      "role_th": "สมาชิกกิตติมศักดิ์ · ผู้เชี่ยวชาญด้านวิศวกรรมท่อความร้อน"
+      "role_en": "Expert in Heat Pipe Engineering",
+      "role_th": "ผู้เชี่ยวชาญด้านวิศวกรรมท่อความร้อน"
     },
     {
       "name": "Prof. Dr. Budsaba Kanoksilapatham",
-      "role_en": "Honorary Member · Technical English for Engineering",
-      "role_th": "สมาชิกกิตติมศักดิ์ · ผู้เชี่ยวชาญด้านภาษาอังกฤษเชิงเทคนิคสำหรับวิศวกรรม"
+      "role_en": "Expert in Technical English for Engineering",
+      "role_th": "ผู้เชี่ยวชาญด้านภาษาอังกฤษเชิงเทคนิคสำหรับวิศวกรรม"
     }
   ],
   "board": [
-    {
-      "name": "Assoc. Prof. Dr. Nitipong Soponpongpipat",
-      "role_en": "President",
-      "role_th": "นายกสมาคม",
-      "tier": "lead"
-    },
-    {
-      "name": "Assoc. Prof. Dr. Pracha Yuenyongkul",
-      "role_en": "Vice President 1",
-      "role_th": "อุปนายกคนที่ 1",
-      "tier": "vp"
-    },
-    {
-      "name": "Assoc. Prof. Dr. Piyanun Charoensawan",
-      "role_en": "Vice President 2",
-      "role_th": "อุปนายกคนที่ 2",
-      "tier": "vp"
-    },
-    {
-      "name": "Assoc. Prof. Dr. Phurt Sakulchangsatjatai",
-      "role_en": "Vice President 3",
-      "role_th": "อุปนายกคนที่ 3",
-      "tier": "vp"
-    },
-    {
-      "name": "Asst. Prof. Dr. Khridsadakhon Booddachan",
-      "role_en": "Vice President 4",
-      "role_th": "อุปนายกคนที่ 4",
-      "tier": "vp"
-    },
-    {
-      "name": "Asst. Prof. Dr. Nattawut Tharawadee",
-      "role_en": "Vice President 5",
-      "role_th": "อุปนายกคนที่ 5",
-      "tier": "vp"
-    },
-    {
-      "name": "Dr. Nat Thichayapong",
-      "role_en": "Committee Member (Operations)",
-      "role_th": "กรรมการฝ่ายปฏิบัติการ",
-      "tier": "member"
-    },
-    {
-      "name": "Dr. Thanat Kadpradit",
-      "role_en": "Committee Member (Public Relations)",
-      "role_th": "กรรมการฝ่ายประชาสัมพันธ์",
-      "tier": "member"
-    },
-    {
-      "name": "Asst. Prof. (Acting Sub Lt.) Surapin Promdaen",
-      "role_en": "Committee Member (Registrar)",
-      "role_th": "กรรมการฝ่ายนายทะเบียน",
-      "tier": "member"
-    },
-    {
-      "name": "Assoc. Prof. Dr. Niti Khammuang-Leu",
-      "role_en": "Committee Member (Treasurer)",
-      "role_th": "กรรมการฝ่ายเหรัญญิก",
-      "tier": "member"
-    },
-    {
-      "name": "Asst. Prof. Dr. Weeranut Intagun",
-      "role_en": "Committee Member (Secretary)",
-      "role_th": "กรรมการและเลขานุการ",
-      "tier": "member"
-    }
+    { "no": 1, "name": "Assoc. Prof. Dr. Nitipong Soponpongpipat", "role_en": "President", "role_th": "นายกสมาคม", "tier": "lead" },
+    { "no": 2, "name": "Assoc. Prof. Dr. Pracha Yuenyongkul", "role_en": "Vice President 1", "role_th": "อุปนายกคนที่ 1", "tier": "vp" },
+    { "no": 3, "name": "Assoc. Prof. Dr. Piyanun Charoensawan", "role_en": "Vice President 2", "role_th": "อุปนายกคนที่ 2", "tier": "vp" },
+    { "no": 4, "name": "Assoc. Prof. Dr. Phurt Sakulchangsatjatai", "role_en": "Vice President 3", "role_th": "อุปนายกคนที่ 3", "tier": "vp" },
+    { "no": 5, "name": "Asst. Prof. Dr. Khridsadakhon Booddachan", "role_en": "Vice President 4", "role_th": "อุปนายกคนที่ 4", "tier": "vp" },
+    { "no": 6, "name": "Asst. Prof. Dr. Nattawut Tharawadee", "role_en": "Vice President 5", "role_th": "อุปนายกคนที่ 5", "tier": "vp" },
+    { "no": 7, "name": "Dr. Nat Thichayapong", "role_en": "Committee Member (Operations)", "role_th": "กรรมการฝ่ายปฏิบัติการ", "tier": "member" },
+    { "no": 8, "name": "Dr. Thanat Kadpradit", "role_en": "Committee Member (Public Relations)", "role_th": "กรรมการฝ่ายประชาสัมพันธ์", "tier": "member" },
+    { "no": 9, "name": "Asst. Prof. (Acting Sub Lt.) Surapin Promdaen", "role_en": "Committee Member (Registrar)", "role_th": "กรรมการฝ่ายนายทะเบียน", "tier": "member" },
+    { "no": 10, "name": "Assoc. Prof. Dr. Niti Khammuang-Leu", "role_en": "Committee Member (Treasurer)", "role_th": "กรรมการฝ่ายเหรัญญิก", "tier": "member" },
+    { "no": 11, "name": "Asst. Prof. Dr. Weeranut Intagun", "role_en": "Committee Member (Secretary)", "role_th": "กรรมการและเลขานุการ", "tier": "member" }
   ]
 }

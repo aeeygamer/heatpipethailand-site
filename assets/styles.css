@@ -1075,6 +1075,156 @@ a:hover {
   color: var(--ink-muted);
 }
 
+/* STISWB Sub-navigation strip */
+.subnav-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.subnav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.subnav-link {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.subnav-link:hover {
+  border-color: var(--cryo);
+  color: var(--navy-950);
+}
+
+.subnav-link.is-active {
+  background: var(--navy-950);
+  border-color: var(--navy-950);
+  color: #ffffff;
+}
+
+/* Tag pill cloud (Key positions / Partner institutions) */
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.info-pill {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-950);
+}
+
+/* Statistics bar chart */
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 96px;
+  gap: 16px;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.stat-label strong {
+  color: var(--navy-950);
+  display: block;
+}
+
+.stat-label span {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+
+.stat-track {
+  height: 12px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--cryo) 100%);
+  border-radius: 999px;
+}
+
+.stat-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-950);
+  white-space: nowrap;
+}
+
+/* Award Medal Cards */
+.medal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.medal-card.tier-gold {
+  border-top-color: #d97706;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 65%);
+}
+
+.medal-card.tier-silver {
+  border-top-color: #64748b;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 65%);
+}
+
+.medal-card.tier-bronze {
+  border-top-color: #b45309;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 65%);
+}
+
+.medal-score {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy-950);
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stat-num {
+    text-align: left;
+  }
+}
+
 /* Footer */
 .site-footer {
   background: var(--navy-950);

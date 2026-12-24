@@ -1,58 +1,9 @@
 {
-  "heatpipe_labs": {
-    "url": "https://heatpipe-labs.pages.dev/",
-    "badge_en": "LIVE ENGINEERING PLATFORM · FREE PUBLIC ACCESS",
-    "badge_th": "แพลตฟอร์มวิศวกรรมออนไลน์ · เปิดใช้งานฟรีไม่ต้องลงทะเบียน",
-    "title_en": "Heat Pipe Labs",
-    "title_th": "Heat Pipe Labs — ห้องปฏิบัติการเสมือนท่อความร้อน",
-    "desc_en": "An open browser-based engineering workbench built on ESDU thermal resistance methodology. Explore 3D orientation trials, interactive Z1–Z10 resistance circuits, 6-step SI calculation traces, bounded discrete-grid design optimization, and teaching/research benchmarking — with CSV/JSON export and PDF print reports.",
-    "desc_th": "ชุดเครื่องมือวิศวกรรมท่อความร้อนออนไลน์บนเบราว์เซอร์ พัฒนาตามหลักการคำนวณความต้านทานความร้อนมาตรฐาน ESDU รองรับภาพตัดขวาง 3 มิติและการทดลองปรับมุมเอียง วงจรความต้านทานความร้อน Z1–Z10 แบบโต้ตอบ ขั้นตอนการคำนวณละเอียด 6 ขั้น การออกแบบออปติไมซ์ และห้องวิจัย/ใบงานการสอน พร้อมส่งออก CSV/JSON และพิมพ์รายงาน PDF",
-    "highlights": [
-      { "en": "Interactive 3D Cutaway & Orientation Trial", "th": "ภาพตัดขวาง 3 มิติและทดลองวางมุมท่อ" },
-      { "en": "Linked Thermal Map & Z1–Z10 Resistance Circuit", "th": "แผนที่ความร้อนเชื่อมโยงวงจรความต้านทาน Z1–Z10" },
-      { "en": "CSV / JSON Export & Print-Ready PDF Reports", "th": "ส่งออกข้อมูล CSV / JSON และพิมพ์รายงาน PDF" },
-      { "en": "5-Language Interface (EN / TH / JA / ZH)", "th": "รองรับ 5 ภาษา (ไทย อังกฤษ ญี่ปุ่น จีน)" }
-    ],
-    "modules": [
-      {
-        "code": "ESDU 81038 + 80017",
-        "title_en": "Thermosyphon Lab",
-        "title_th": "ห้องทดลองเทอร์โมไซฟอน (Thermosyphon Lab)",
-        "desc_en": "Simulate two-phase closed thermosyphons across inclination angles and evaporator fill fractions, inspect operating limits, and run virtual parameter sweeps.",
-        "desc_th": "จำลองการทำงานของเทอร์โมไซฟอนสองสถานะ ปรับมุมเอียงและอัตราส่วนสารทำงาน ตรวจสอบขีดจำกัดการทำงาน และทดลองกวาดค่าตัวแปรเสมือนจริง",
-        "url": "https://heatpipe-labs.pages.dev/thermosyphon-lab/"
-      },
-      {
-        "code": "ESDU 79012 + 79013 + 80017",
-        "title_en": "Wick Heat Pipe Lab",
-        "title_th": "ห้องทดลองท่อความร้อนแบบมีไส้ (Wick Heat Pipe Lab)",
-        "desc_en": "Evaluate capillary-driven wick heat pipes with thermal resistance breakdown, 6-step transparent calculation traces, and full operating-limit diagnostics.",
-        "desc_th": "วิเคราะห์ท่อความร้อนแบบมีไส้ซินเตอร์และตะแกรง แสดงสัดส่วนความต้านทานความร้อนแต่ละจุด พร้อมการตรวจสอบขีดจำกัดการทำงานครบถ้วน",
-        "url": "https://heatpipe-labs.pages.dev/wick-heat-pipe-lab/"
-      },
-      {
-        "code": "DISCRETE-GRID OPTIMIZER",
-        "title_en": "Design Optimization",
-        "title_th": "การออกแบบและออปติไมซ์ (Design Optimization)",
-        "desc_en": "Run bounded discrete-grid searches to minimize external envelope volume or maximize predicted heat duty under fixed fluid temperatures and model checks.",
-        "desc_th": "ค้นหาขนาดและรูปทรงท่อความร้อนที่เหมาะสมที่สุด เพื่อลดปริมาตรหรือเพิ่มอัตราการถ่ายเทความร้อนสูงสุดภายใต้เงื่อนไขการทำงานจริง",
-        "url": "https://heatpipe-labs.pages.dev/design-optimization/"
-      },
-      {
-        "code": "BENCHMARK & WORKSHEETS",
-        "title_en": "Teaching & Research Studio",
-        "title_th": "สตูดิโอการสอนและงานวิจัย (Research Studio)",
-        "desc_en": "Generate controlled virtual lab worksheets with instructor answer tables and benchmark your measured experimental CSV datasets against the ESDU kernel.",
-        "desc_th": "สร้างใบงานปฏิบัติการเสมือนพร้อมเฉลยสำหรับผู้สอน และเปรียบเทียบข้อมูลผลการทดลองจริง (CSV) กับแบบจำลองมาตรฐาน ESDU",
-        "url": "https://heatpipe-labs.pages.dev/research-studio/"
-      }
-    ]
-  },
   "conferences": [
     {
       "id": "stiswb",
-      "tag_en": "ANNUAL INTERNATIONAL CONFERENCE · 19TH EDITION",
-      "tag_th": "การประชุมวิชาการนานาชาติประจำปี · ครั้งที่ 19",
+      "tag_en": "19TH INTERNATIONAL CONFERENCE · UPCOMING",
+      "tag_th": "การประชุมวิชาการนานาชาติ ครั้งที่ 19 · กำลังเปิดรับบทความ",
       "acronym": "STISWB 2027",
       "title_en": "The 19th International Conference on Science, Technology and Innovation for Sustainable Well-Being",
       "title_th": "การประชุมวิชาการนานาชาติด้านวิทยาศาสตร์ เทคโนโลยี และนวัตกรรมเพื่อความเป็นอยู่อย่างยั่งยืน ครั้งที่ 19 (STISWB 2027)",
@@ -60,16 +11,16 @@
       "dates_th": "16–19 มิถุนายน 2570 (2027)",
       "venue_en": "Kumamoto-jo Hall · Kumamoto, Japan",
       "venue_th": "Kumamoto-jo Hall · เมืองคุมาโมโตะ ประเทศญี่ปุ่น",
-      "desc_en": "HPA's flagship interdisciplinary conference for researchers, engineers, academics, and practitioners. Selected full papers are expected to be invited for peer-reviewed publication in the International Energy Journal (IEJ — Scopus & Web of Science ESCI).",
-      "desc_th": "เวทีประชุมวิชาการนานาชาติประจำปีที่จัดโดยสมาคมฯ สำหรับนักวิจัย วิศวกร คณาจารย์ และผู้เชี่ยวชาญ บทความฉบับเต็มที่ผ่านการคัดเลือกมีโอกาสได้รับเชิญตีพิมพ์ในวารสาร International Energy Journal (IEJ — ฐานข้อมูล Scopus และ Web of Science ESCI)",
+      "desc_en": "Official portal with important dates, paper templates, registration packages, programme, venue details, and International Energy Journal (IEJ — Scopus & Web of Science ESCI) publication pathway.",
+      "desc_th": "เว็บไซต์อย่างเป็นทางการสำหรับกำหนดการสำคัญ แบบฟอร์มบทความ แพ็กเกจลงทะเบียน สถานที่จัดงาน และแนวทางการตีพิมพ์ในวารสาร International Energy Journal (IEJ — Scopus & Web of Science ESCI)",
       "url": "https://stiswb.pages.dev/",
-      "cta_en": "Visit STISWB 2027 Portal",
+      "cta_en": "Visit STISWB 2027 Website",
       "cta_th": "เข้าสู่เว็บไซต์ STISWB 2027"
     },
     {
       "id": "hs-stiswb",
-      "tag_en": "INTERNATIONAL HIGH SCHOOL FORUM · 3RD EDITION",
-      "tag_th": "เวทีประชุมวิชาการนานาชาติระดับมัธยมปลาย · ครั้งที่ 3",
+      "tag_en": "3RD HIGH SCHOOL INTERNATIONAL CONFERENCE · UPCOMING",
+      "tag_th": "การประชุมวิชาการนานาชาติระดับมัธยมปลาย ครั้งที่ 3",
       "acronym": "HS-STISWB 2027",
       "title_en": "The 3rd International Conference for High School Students on Science, Technology and Innovation for Sustainable Well-Being",
       "title_th": "การประชุมวิชาการนานาชาติสำหรับนักเรียนมัธยมศึกษาตอนปลาย ครั้งที่ 3 (HS-STISWB 2027)",
@@ -77,47 +28,85 @@
       "dates_th": "16–19 มิถุนายน 2570 (2027)",
       "venue_en": "Kumamoto-jo Hall · Kumamoto, Japan",
       "venue_th": "Kumamoto-jo Hall · เมืองคุมาโมโตะ ประเทศญี่ปุ่น",
-      "desc_en": "A dedicated international academic stage for high school students and teacher advisors to present STEM & innovation projects in English, earn an International Certificate of Presentation, and engage in university visits in Japan.",
-      "desc_th": "เวทีนำเสนอโครงงานวิทยาศาสตร์และนวัตกรรมระดับนานาชาติสำหรับนักเรียนมัธยมศึกษาตอนปลายและครูที่ปรึกษา ฝึกประสบการณ์นำเสนอเป็นภาษาอังกฤษ รับเกียรติบัตรระดับนานาชาติ และทัศนศึกษาดูงานมหาวิทยาลัยในประเทศญี่ปุ่น",
+      "desc_en": "An international platform for high school students to present STEM and innovation projects in English, receive an International Certificate of Presentation, and participate in university visits in Japan.",
+      "desc_th": "เวทีวิชาการนานาชาติสำหรับนักเรียนมัธยมปลายในการนำเสนอโครงงานวิทยาศาสตร์และนวัตกรรมเป็นภาษาอังกฤษ รับเกียรติบัตรระดับนานาชาติ และทัศนศึกษาดูงานในประเทศญี่ปุ่น",
       "url": "https://stiswb.pages.dev/hs.html",
-      "cta_en": "Visit HS-STISWB 2027 Portal",
+      "cta_en": "Visit HS-STISWB 2027 Website",
       "cta_th": "เข้าสู่เว็บไซต์ HS-STISWB 2027"
     }
   ],
-  "international_programs": [
-    {
-      "id": "sakura",
-      "code": "JAPAN EXCHANGE",
-      "title_en": "Sakura Science Exchange Program",
-      "title_th": "โครงการแลกเปลี่ยน Sakura Science Exchange Program",
-      "desc_en": "International academic and student exchange collaboration connecting Thai students, faculty, and young researchers with partner laboratories and universities in Japan to broaden hands-on research exposure in thermal science and engineering.",
-      "desc_th": "โครงการความร่วมมือแลกเปลี่ยนทางวิชาการและนักศึกษากับสถาบันและห้องปฏิบัติการชั้นนำในประเทศญี่ปุ่น เพื่อเปิดโอกาสให้นักเรียน นักศึกษา คณาจารย์ และนักวิจัยไทยได้เรียนรู้และแลกเปลี่ยนประสบการณ์วิจัยเชิงลึก"
-    },
-    {
-      "id": "assca",
-      "code": "CRYOGENICS & ACCELERATORS",
-      "title_en": "ASSCA — Asian School on Superconducting and Cryogenics for Accelerators",
-      "title_th": "โครงการ ASSCA (Asian School on Superconducting and Cryogenics for Accelerators)",
-      "desc_en": "HPA coordinates Thailand's participation in ASSCA (including the 7th edition, ASSCA 2026 at Korea University), bringing together Thai universities and national research institutes — Chiang Mai University, Silpakorn University, Naresuan University, RMUTL, and SLRI.",
-      "desc_th": "สมาคมฯ ทำหน้าที่ประสานงานคณะผู้แทนประเทศไทยเข้าร่วมโรงเรียนฝึกอบรมระดับนานาชาติด้านตัวนำยิ่งยวดและความเย็นยิ่งยวดสำหรับเครื่องเร่งอนุภาค (เช่น ASSCA 2026 ครั้งที่ 7 ณ Korea University) ร่วมกับเครือข่าย มช. ศิลปากร นเรศวร มทร.ล้านนา และสถาบันวิจัยแสงซินโครตรอน (SLRI)"
-    }
-  ],
-  "outreach_services": [
-    {
-      "id": "stem-city",
-      "code": "STEM OUTREACH",
-      "title_en": "Stem City Boardgame",
-      "title_th": "สื่อการเรียนรู้ Stem City Boardgame",
-      "desc_en": "An interactive STEM education boardgame supported by HPA with downloadable manuals, game rules, and classroom materials designed to help high school students and teachers explore science and engineering concepts through play.",
-      "desc_th": "บอร์ดเกมเสริมทักษะสะเต็มศึกษาที่สมาคมฯ สนับสนุน พร้อมคู่มือ กติกา และสื่อประกอบการสอนสำหรับนักเรียนมัธยมปลายและครูผู้สอน เพื่อจุดประกายการเรียนรู้ด้านวิทยาศาสตร์และวิศวกรรมอย่างสนุกสนาน"
-    },
-    {
-      "id": "training",
-      "code": "INDUSTRY & WORKSHOPS",
-      "title_en": "Professional Training & Technical Consulting",
-      "title_th": "การอบรมเชิงปฏิบัติการและบริการที่ปรึกษาทางวิศวกรรม",
-      "desc_en": "Specialized engineering workshops and expert consulting on heat pipe design, industrial heat exchangers, thermal analysis, and energy management for government agencies, universities, and private industry.",
-      "desc_th": "จัดอบรมเชิงปฏิบัติการเฉพาะทางและให้บริการคำปรึกษาเชิงวิศวกรรมด้านการออกแบบท่อความร้อน เครื่องแลกเปลี่ยนความร้อนอุตสาหกรรม การวิเคราะห์ระบบความร้อน และการจัดการพลังงานสำหรับภาครัฐและเอกชน"
-    }
-  ]
+  "assca2026": {
+    "title_en": "Thai Delegation to Attend ASSCA 2026 in South Korea",
+    "title_th": "คณะผู้แทนประเทศไทยเข้าร่วมโครงการ ASSCA 2026 ณ ประเทศเกาหลีใต้",
+    "lead_en": "A delegation of students and researchers from Thailand participates in the 7th Asian School on Superconducting and Cryogenics for Accelerators (ASSCA 2026), held at Korea University (Sejong Campus), South Korea, from February 1st to 8th, 2026.",
+    "lead_th": "คณะนักศึกษาและนักวิจัยจากประเทศไทยเข้าร่วมโครงการฝึกอบรมนานาชาติ 7th Asian School on Superconducting and Cryogenics for Accelerators (ASSCA 2026) ณ Korea University (Sejong Campus) ประเทศเกาหลีใต้ ระหว่างวันที่ 1–8 กุมภาพันธ์ 2569",
+    "overview_en": "ASSCA 2026 is a prestigious international training program focused on advancing knowledge in superconductivity and cryogenics specifically for particle accelerators, featuring lectures from world-class experts across five countries and hands-on workshops designed to bridge theoretical knowledge with practical application.",
+    "overview_th": "ASSCA 2026 เป็นหลักสูตรฝึกอบรมระดับนานาชาติที่มุ่งเสริมสร้างองค์ความรู้ด้านตัวนำยิ่งยวดและความเย็นยิ่งยวดสำหรับเครื่องเร่งอนุภาค โดยมีผู้เชี่ยวชาญระดับโลกจาก 5 ประเทศร่วมบรรยายและจัดเวิร์กชอปเชิงปฏิบัติการเพื่อเชื่อมโยงทฤษฎีสู่การใช้งานจริง",
+    "topics": [
+      { "code": "01", "en": "Accelerator Physics", "th": "ฟิสิกส์ของเครื่องเร่งอนุภาค (Accelerator Physics)" },
+      { "code": "02", "en": "Superconducting Magnet Technology", "th": "เทคโนโลยีแม่เหล็กตัวนำยิ่งยวด (Superconducting Magnet Technology)" },
+      { "code": "03", "en": "Cryogenic Systems", "th": "ระบบความเย็นยิ่งยวด (Cryogenic Systems)" }
+    ],
+    "institutions_intro_en": "Organized and coordinated (Team Thailand) by the Heat Pipe and Heat System Association (Thailand), bringing together participants from leading Thai institutions:",
+    "institutions_intro_th": "ประสานงานคณะผู้แทนประเทศไทย (Team Thailand) โดยสมาคมท่อความร้อนและระบบความร้อน ร่วมกับสถาบันการศึกษาและหน่วยงานวิจัยชั้นนำของไทย:",
+    "institutions": [
+      { "en": "Silpakorn University", "th": "มหาวิทยาลัยศิลปากร (Silpakorn University)" },
+      { "en": "Chiang Mai University", "th": "มหาวิทยาลัยเชียงใหม่ (Chiang Mai University)" },
+      { "en": "Naresuan University", "th": "มหาวิทยาลัยนเรศวร (Naresuan University)" },
+      { "en": "Rajamangala University of Technology Lanna (RMUTL)", "th": "มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา (RMUTL)" },
+      { "en": "Synchrotron Light Research Institute (Public Organization) — SLRI", "th": "สถาบันวิจัยแสงซินโครตรอน (องค์การมหาชน) — SLRI" }
+    ],
+    "objectives_en": "This participation aims to empower Thai graduate students, researchers, and engineers by providing access to cutting-edge technology and fostering international collaborations, developing Thailand's expertise in particle accelerator technology and high-energy physics.",
+    "objectives_th": "มุ่งยกระดับศักยภาพนักศึกษาระดับบัณฑิตศึกษา นักวิจัย และวิศวกรไทย ให้เข้าถึงเทคโนโลยีขั้นสูงและสร้างเครือข่ายความร่วมมือระดับนานาชาติ เพื่อพัฒนาความเชี่ยวชาญด้านเครื่องเร่งอนุภาคและฟิสิกส์พลังงานสูงของประเทศไทย",
+    "facts": [
+      { "label_en": "Event", "label_th": "ชื่อโครงการ", "value_en": "ASSCA 2026 (7th Asian School on Superconducting and Cryogenics for Accelerators)", "value_th": "ASSCA 2026 (7th Asian School on Superconducting and Cryogenics for Accelerators)" },
+      { "label_en": "Date", "label_th": "วันที่จัดงาน", "value_en": "February 1 – 8, 2026", "value_th": "1 – 8 กุมภาพันธ์ 2569 (2026)" },
+      { "label_en": "Location", "label_th": "สถานที่", "value_en": "Korea University (Sejong Campus), South Korea", "value_th": "Korea University (Sejong Campus) ประเทศเกาหลีใต้" }
+    ]
+  },
+  "stem_city": {
+    "title_en": "Stem City Boardgame",
+    "title_th": "บอร์ดเกมส์ Stem City (Stem City Boardgame)",
+    "desc_en": "Educational STEM boardgame developed and piloted with high school students and teachers to continuously refine classroom learning and hands-on scientific problem solving.",
+    "desc_th": "สื่อการเรียนรู้บอร์ดเกมส์สะเต็มศึกษาที่นำไปทดลองใช้งานจริงกับนักเรียนมัธยมศึกษาตอนปลายและคุณครู เพื่อปรับปรุงและพัฒนาการเรียนรู้ด้านวิทยาศาสตร์และวิศวกรรมอย่างต่อเนื่อง",
+    "downloads": [
+      {
+        "code": "MANUAL · PDF",
+        "title_en": "Stem City Boardgame Playing Manual",
+        "title_th": "คู่มือการเล่นบอร์ดเกมส์ Stem City",
+        "desc_en": "Complete game rules, setup guide, and classroom instructions for teachers and students.",
+        "desc_th": "คู่มือกติกาและขั้นตอนการเล่นบอร์ดเกมส์ Stem City ฉบับสมบูรณ์สำหรับครูและนักเรียน",
+        "url": "https://drive.google.com/file/d/1Dw_5aRx9h_d2lAkHzNgJ5nB-2Hc-nA29/view?usp=sharing"
+      },
+      {
+        "code": "CARDS GUIDE · PDF",
+        "title_en": "Stem City Boardgame Card Descriptions",
+        "title_th": "คำอธิบายการ์ดในบอร์ดเกมส์ Stem City",
+        "desc_en": "Detailed explanation of cards, STEM concepts, and gameplay mechanics in Stem City.",
+        "desc_th": "เอกสารคำอธิบายรายละเอียดการ์ดและกลไกการเล่นทั้งหมดในบอร์ดเกมส์ Stem City",
+        "url": "https://drive.google.com/file/d/1hSHGtPz54bTnAZDJunWNWV677oEn1aBe/view?usp=sharing"
+      }
+    ]
+  },
+  "hs_awards": {
+    "intro_en": "The International Conference for High School Students on Science, Technology and Innovation for Sustainable Well-Being (HS-STISWB) recognizes academic excellence through Best Paper Awards determined strictly by formal peer-review evaluation.",
+    "intro_th": "การประชุมวิชาการนานาชาติระดับมัธยมปลาย HS-STISWB มอบรางวัล Best Paper Awards เพื่อเชิดชูความเป็นเลิศทางวิชาการ โดยพิจารณาจากผลการประเมินอย่างเป็นทางการของคณะผู้ทรงคุณวุฒิ (Peer Reviewers)",
+    "scoring_en": "Each submitted manuscript is independently assessed by expert reviewers across 6 core categories, with each category carrying an equal weight of 5 points (Total Raw Score = 30), converted to a 100% scale.",
+    "scoring_th": "บทความที่ส่งเข้าร่วมทุกเรื่องจะได้รับการประเมินอย่างอิสระโดยผู้ทรงคุณวุฒิใน 6 หัวข้อหลัก หัวข้อละ 5 คะแนนเท่ากัน (คะแนนดิบรวม 30 คะแนน) และแปลงเป็นเกณฑ์ร้อยละ 100%",
+    "medals": [
+      { "tier": "gold", "label_en": "Gold Medal", "label_th": "รางวัลเหรียญทอง (Gold Medal)", "score": "80% – 100%" },
+      { "tier": "silver", "label_en": "Silver Medal", "label_th": "รางวัลเหรียญเงิน (Silver Medal)", "score": "75% – 79%" },
+      { "tier": "bronze", "label_en": "Bronze Medal", "label_th": "รางวัลเหรียญทองแดง (Bronze Medal)", "score": "70% – 74%" }
+    ],
+    "special_criteria": [
+      { "en": "Exceptional presentation quality during the live session", "th": "คุณภาพการนำเสนอที่โดดเด่นระหว่างการนำเสนอสด" },
+      { "en": "Significant practical application or innovative potential of the research", "th": "ศักยภาพในการนำไปประยุกต์ใช้จริงหรือความเป็นนวัตกรรมของโครงงาน" },
+      { "en": "Interdisciplinary creativity and problem-solving approach", "th": "ความคิดสร้างสรรค์เชิงบูรณาการและแนวทางการแก้ปัญหา" }
+    ],
+    "policies": [
+      { "title_en": "Independent Peer Review", "title_th": "การประเมินโดยผู้ทรงคุณวุฒิอิสระ", "desc_en": "Awards are strictly based on technical scores provided by the Review Committee.", "desc_th": "การตัดสินรางวัลอิงจากคะแนนเชิงวิชาการโดยคณะกรรมการผู้ทรงคุณวุฒิอย่างเคร่งครัด" },
+      { "title_en": "Presentation Requirement", "title_th": "เงื่อนไขการนำเสนอผลงาน", "desc_en": "To be eligible for any award, the paper must be accepted and presented by a registered author during the conference.", "desc_th": "ผลงานที่มีสิทธิ์รับรางวัลต้องผ่านการตอบรับและนำเสนอโดยผู้ลงทะเบียนภายในงานประชุม" },
+      { "title_en": "Finality", "title_th": "ข้อยุติการตัดสิน", "desc_en": "All award decisions, including special categories, are final and made by the HS-STISWB Award Committee.", "desc_th": "การตัดสินของคณะกรรมการพิจารณารางวัล HS-STISWB ถือเป็นที่สิ้นสุด" }
+    ]
+  }
 }

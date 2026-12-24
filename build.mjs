@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency static site generator for Heat Pipe and Heat System Association (HPA), Thailand.
- * Reads data/*.json, renders bilingual (EN/TH) pages into dist/, copies assets/, and writes _redirects, sitemap.xml, robots.txt.
+ * Faithfully migrates and modernizes all original heatpipethailand.org pages in bilingual EN / TH.
  */
 
 import fs from 'node:fs';
@@ -39,17 +39,14 @@ function copyDir(src, dest) {
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
-    if (entry.isDirectory()) {
-      copyDir(srcPath, destPath);
-    } else {
-      fs.copyFileSync(srcPath, destPath);
-    }
+    if (entry.isDirectory()) copyDir(srcPath, destPath);
+    else fs.copyFileSync(srcPath, destPath);
   }
 }
 
 function renderHeatPipeSchematicSvg() {
   return `
-<svg class="schematic-svg" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-phase heat pipe thermal transfer schematic">
+<svg class="schematic-svg" viewBox="0 0 520 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-phase heat pipe schematic">
   <defs>
     <linearGradient id="hpWall" x1="40" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e07a2f"/>
@@ -62,45 +59,30 @@ function renderHeatPipeSchematicSvg() {
       <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.30"/>
     </linearGradient>
   </defs>
-
-  <!-- Technical dimension frame -->
   <line x1="44" y1="22" x2="188" y2="22" stroke="#fb923c" stroke-width="1" stroke-dasharray="3 3"/>
   <text x="116" y="15" text-anchor="middle" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">EVAPORATOR · Q_IN</text>
-
   <line x1="196" y1="22" x2="324" y2="22" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
   <text x="260" y="15" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">ADIABATIC</text>
-
   <line x1="332" y1="22" x2="476" y2="22" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3"/>
   <text x="404" y="15" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">CONDENSER · Q_OUT</text>
-
-  <!-- Heat input arrows (top & bottom left) -->
   <g stroke="#fb923c" stroke-width="2" stroke-linecap="round">
     <line x1="84" y1="34" x2="84" y2="54"/><polyline points="79,49 84,55 89,49"/>
     <line x1="116" y1="34" x2="116" y2="54"/><polyline points="111,49 116,55 121,49"/>
     <line x1="148" y1="34" x2="148" y2="54"/><polyline points="143,49 148,55 153,49"/>
-
     <line x1="84" y1="176" x2="84" y2="156"/><polyline points="79,161 84,155 89,161"/>
     <line x1="116" y1="176" x2="116" y2="156"/><polyline points="111,161 116,155 121,161"/>
     <line x1="148" y1="176" x2="148" y2="156"/><polyline points="143,161 148,155 153,161"/>
   </g>
-
-  <!-- Heat rejection arrows (top & bottom right) -->
   <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
     <line x1="372" y1="54" x2="372" y2="34"/><polyline points="367,39 372,33 377,39"/>
     <line x1="404" y1="54" x2="404" y2="34"/><polyline points="399,39 404,33 409,39"/>
     <line x1="436" y1="54" x2="436" y2="34"/><polyline points="431,39 436,33 441,39"/>
-
     <line x1="372" y1="156" x2="372" y2="176"/><polyline points="367,171 372,177 377,171"/>
     <line x1="404" y1="156" x2="404" y2="176"/><polyline points="399,171 404,177 409,171"/>
     <line x1="436" y1="156" x2="436" y2="176"/><polyline points="431,171 436,177 441,171"/>
   </g>
-
-  <!-- Outer heat pipe casing -->
   <rect x="44" y="62" width="432" height="86" rx="18" fill="#0b1622" stroke="url(#hpWall)" stroke-width="3"/>
-  <!-- Porous wick layer (dashed lining) -->
   <rect x="54" y="72" width="412" height="66" rx="11" fill="url(#vaporCore)" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
-
-  <!-- Vapor flow forward (centerline) -->
   <g stroke="#f8fafc" stroke-width="2" stroke-linecap="round">
     <line x1="110" y1="105" x2="405" y2="105"/>
     <polyline points="200,99 209,105 200,111"/>
@@ -108,8 +90,6 @@ function renderHeatPipeSchematicSvg() {
     <polyline points="396,99 406,105 396,111"/>
   </g>
   <text x="260" y="96" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.08em">VAPOR FLOW →</text>
-
-  <!-- Liquid return along wick (top & bottom inner tracks) -->
   <g stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round">
     <line x1="396" y1="81" x2="120" y2="81"/>
     <polyline points="128,77 120,81 128,85" stroke-dasharray="none"/>
@@ -117,11 +97,51 @@ function renderHeatPipeSchematicSvg() {
     <polyline points="128,125 120,129 128,133" stroke-dasharray="none"/>
   </g>
   <text x="260" y="123" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9">← CAPILLARY / CONDENSATE RETURN</text>
-
-  <!-- Bottom technical ticks -->
-  <text x="44" y="198" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5">Z1..Z10 THERMAL NETWORK</text>
-  <text x="476" y="198" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5">HPA · THAILAND</text>
 </svg>`;
+}
+
+function renderStiswbSubnav(activeSub) {
+  const items = [
+    { id: 'overview', href: '/stiswb-conference/', en: 'STISWB Overview', th: 'ภาพรวมงานประชุม' },
+    { id: 'proceedings', href: '/stiswb-conference/proceedings/', en: 'Proceedings', th: 'คลัง Proceedings' },
+    { id: 'statistics', href: '/stiswb-conference/statistics/', en: 'Statistics', th: 'สถิติบทความ' },
+    { id: 'awards', href: '/stiswb-conference/awards-for-hs-stiswb/', en: 'Awards for HS-STISWB', th: 'เกณฑ์รางวัล HS-STISWB' }
+  ];
+  return `
+  <div class="subnav-strip">
+    <div class="container subnav-inner">
+      ${items
+        .map((it) => `<a class="subnav-link${it.id === activeSub ? ' is-active' : ''}" href="${it.href}">${bi(it.en, it.th)}</a>`)
+        .join('\n      ')}
+    </div>
+  </div>`;
+}
+
+function renderConferenceCards() {
+  return `
+      <div class="grid-2">
+        ${programsData.conferences
+          .map((c) => {
+            const isHs = c.id === 'hs-stiswb';
+            return `
+        <article id="${esc(c.id)}" class="card card-hover conf-card${isHs ? ' is-hs' : ''}">
+          <div class="card-code${isHs ? ' card-code-cryo' : ''}">${bi(c.tag_en, c.tag_th)}</div>
+          <h3 class="conf-acronym">${esc(c.acronym)}</h3>
+          <div class="conf-full">${bi(c.title_en, c.title_th)}</div>
+          <p>${bi(c.desc_en, c.desc_th)}</p>
+          <div class="card-meta">
+            <span>${bi(`Dates: ${c.dates_en}`, `วันที่จัดงาน: ${c.dates_th}`)}</span>
+            <span>${bi(`Venue: ${c.venue_en}`, `สถานที่: ${c.venue_th}`)}</span>
+          </div>
+          <div class="card-foot">
+            <a class="btn ${isHs ? 'btn-cryo' : 'btn-primary'}" href="${esc(c.url)}" target="_blank" rel="noopener">
+              ${bi(c.cta_en + ' ↗', c.cta_th + ' ↗')}
+            </a>
+          </div>
+        </article>`;
+          })
+          .join('')}
+      </div>`;
 }
 
 function renderLayout({ activeNav, titleEn, titleTh, descEn, descTh, canonicalPath, content }) {
@@ -225,18 +245,23 @@ ${content}
         <div>
           <h4>${bi(ui.footer_nav_en, ui.footer_nav_th)}</h4>
           <ul class="footer-links">
-            ${siteData.nav.map((item) => `<li><a href="${esc(item.href)}">${bi(item.en, item.th)}</a></li>`).join('\n            ')}
+            <li><a href="/">${bi('Home', 'หน้าแรก')}</a></li>
+            <li><a href="/about-us/">${bi('About Us', 'เกี่ยวกับสมาคม')}</a></li>
+            <li><a href="/assca2026/">ASSCA 2026</a></li>
+            <li><a href="/stem-city-boardgame/">${bi('Stem City Boardgame', 'บอร์ดเกมส์ Stem City')}</a></li>
             <li><a href="/membership/">${bi('Membership', 'สมัครสมาชิก')}</a></li>
+            <li><a href="/contact-us/">${bi('Contact Us', 'ติดต่อสมาคม')}</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>${bi(ui.footer_ecosystem_en, ui.footer_ecosystem_th)}</h4>
+          <h4>${bi(ui.footer_stiswb_en, ui.footer_stiswb_th)}</h4>
           <ul class="footer-links">
-            <li><a href="${esc(programsData.heatpipe_labs.url)}" target="_blank" rel="noopener">Heat Pipe Labs (ESDU) ↗</a></li>
             <li><a href="${esc(programsData.conferences[0].url)}" target="_blank" rel="noopener">STISWB 2027 ↗</a></li>
             <li><a href="${esc(programsData.conferences[1].url)}" target="_blank" rel="noopener">HS-STISWB 2027 ↗</a></li>
-            <li><a href="/stiswb-conference/proceedings/">${bi('Conference Proceedings', 'คลัง Proceedings')}</a></li>
+            <li><a href="/stiswb-conference/proceedings/">${bi('Proceedings Archive', 'คลัง Proceedings')}</a></li>
+            <li><a href="/stiswb-conference/statistics/">${bi('Accepted Paper Statistics', 'สถิติบทความ STISWB')}</a></li>
+            <li><a href="/stiswb-conference/awards-for-hs-stiswb/">${bi('Awards for HS-STISWB', 'เกณฑ์รางวัล HS-STISWB')}</a></li>
           </ul>
         </div>
 
@@ -263,81 +288,9 @@ ${content}
 `;
 }
 
-function renderLabsSpotlight(showFullDetails) {
-  const labs = programsData.heatpipe_labs;
-  return `
-    <div class="labs-spotlight">
-      <div class="labs-top">
-        <div>
-          <div class="kicker">${bi(labs.badge_en, labs.badge_th)}</div>
-          <h2>${bi(labs.title_en, labs.title_th)}</h2>
-          <p>${bi(labs.desc_en, labs.desc_th)}</p>
-        </div>
-        <a class="btn btn-primary" href="${esc(labs.url)}" target="_blank" rel="noopener">
-          ${bi('Open Heat Pipe Labs ↗', 'เปิด Heat Pipe Labs ↗')}
-        </a>
-      </div>
-
-      <div class="labs-pills">
-        ${labs.highlights.map((h) => `<span class="lab-pill">${bi(h.en, h.th)}</span>`).join('\n        ')}
-      </div>
-
-      <div class="labs-grid">
-        ${labs.modules
-          .map(
-            (m) => `
-        <a class="lab-module" href="${esc(m.url)}" target="_blank" rel="noopener">
-          <div>
-            <div class="lab-code">${esc(m.code)}</div>
-            <h3>${bi(m.title_en, m.title_th)}</h3>
-            <p>${bi(m.desc_en, m.desc_th)}</p>
-          </div>
-          <span class="lab-link">${bi('Launch module ↗', 'เปิดโมดูลคำนวณ ↗')}</span>
-        </a>`
-          )
-          .join('')}
-      </div>
-      ${
-        showFullDetails
-          ? `<p style="margin:20px 0 0;font-size:13px;color:#94a3b8;">${bi(
-              'Publicly hosted on Cloudflare Pages (heatpipe-labs.pages.dev). Open access with CSV/JSON export and print-ready PDF reports.',
-              'เปิดให้ใช้งานสาธารณะฟรีบน Cloudflare Pages (heatpipe-labs.pages.dev) รองรับการส่งออก CSV/JSON และพิมพ์รายงาน PDF โดยไม่ต้องลงทะเบียน'
-            )}</p>`
-          : ''
-      }
-    </div>`;
-}
-
-function renderConferenceCards() {
-  return `
-      <div class="grid-2">
-        ${programsData.conferences
-          .map((c) => {
-            const isHs = c.id === 'hs-stiswb';
-            return `
-        <article id="${esc(c.id)}" class="card card-hover conf-card${isHs ? ' is-hs' : ''}">
-          <div class="card-code${isHs ? ' card-code-cryo' : ''}">${bi(c.tag_en, c.tag_th)}</div>
-          <h3 class="conf-acronym">${esc(c.acronym)}</h3>
-          <div class="conf-full">${bi(c.title_en, c.title_th)}</div>
-          <p>${bi(c.desc_en, c.desc_th)}</p>
-          <div class="card-meta">
-            <span>${bi(`Dates: ${c.dates_en}`, `วันที่จัดงาน: ${c.dates_th}`)}</span>
-            <span>${bi(`Venue: ${c.venue_en}`, `สถานที่: ${c.venue_th}`)}</span>
-          </div>
-          <div class="card-foot">
-            <a class="btn ${isHs ? 'btn-cryo' : 'btn-primary'}" href="${esc(c.url)}" target="_blank" rel="noopener">
-              ${bi(c.cta_en + ' ↗', c.cta_th + ' ↗')}
-            </a>
-          </div>
-        </article>`;
-          })
-          .join('')}
-      </div>`;
-}
-
 function buildHomePage() {
   const h = siteData.hero;
-  const vm = siteData.vision_mission;
+  const ah = siteData.about_home;
   const s = siteData.site;
 
   const content = `
@@ -359,37 +312,47 @@ function buildHomePage() {
               <div class="schematic-brand">
                 <img class="schematic-logo" src="/assets/hpa-logo.png" alt="HPA Official Emblem" width="52" height="52">
                 <div>
-                  <div class="schematic-code">HPA · สทรร · TWO-PHASE THERMAL SYSTEM</div>
+                  <div class="schematic-code">HPA · สทรร · EST. 2022</div>
                   <div class="schematic-title">${bi(s.name_en, s.name_th)}</div>
                 </div>
               </div>
             </div>
             ${renderHeatPipeSchematicSvg()}
             <div class="schematic-caption">
-              <span class="hot">Q_in · Evaporator</span>
-              <span>Two-Phase Transport</span>
-              <span class="cold">Q_out · Condenser</span>
+              <span class="hot">Evaporator</span>
+              <span>Two-Phase Heat Transfer</span>
+              <span class="cold">Condenser</span>
             </div>
           </div>
-        </div>
-
-        <div class="metrics-strip">
-          ${h.metrics
-            .map(
-              (m) => `
-          <div>
-            <div class="metric-val">${esc(m.value)}</div>
-            <div class="metric-label">${bi(m.en, m.th)}</div>
-          </div>`
-            )
-            .join('')}
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        ${renderLabsSpotlight(false)}
+        <div class="section-head-row">
+          <div style="max-width:780px;">
+            <div class="kicker kicker-light">${bi('ABOUT THE ASSOCIATION', 'เกี่ยวกับสมาคม')}</div>
+            <h2>${bi('About the Heat Pipe and Heat System Association', 'เกี่ยวกับสมาคมท่อความร้อนและระบบความร้อน')}</h2>
+            <p class="section-lead">${bi(ah.intro_en, ah.intro_th)}</p>
+          </div>
+          <a class="btn btn-outline" href="/about-us/">${bi('Executive Board & Structure →', 'คณะกรรมการและโครงสร้างองค์กร →')}</a>
+        </div>
+
+        <h3 style="margin:0 0 14px;font-size:14px;font-family:var(--font-mono);color:var(--copper);text-transform:uppercase;letter-spacing:0.06em;">
+          ${bi('Key Objectives', 'วัตถุประสงค์หลัก')}
+        </h3>
+        <div class="mission-list">
+          ${ah.objectives
+            .map(
+              (o) => `
+          <div class="mission-item">
+            <span class="mission-num">${esc(o.code)}</span>
+            <div>${bi(o.en, o.th)}</div>
+          </div>`
+            )
+            .join('')}
+        </div>
       </div>
     </section>
 
@@ -397,97 +360,42 @@ function buildHomePage() {
       <div class="container">
         <div class="section-head-row">
           <div>
-            <div class="kicker kicker-light">${bi('TECHNICAL SCOPE', 'ขอบเขตความเชี่ยวชาญ')}</div>
-            <h2>${bi('Five Core Areas of Focus', '5 สาขาความเชี่ยวชาญหลักของสมาคม')}</h2>
+            <div class="kicker kicker-light">${bi('UPCOMING EVENTS', 'กิจกรรมที่กำลังจะจัดขึ้น')}</div>
+            <h2>${bi('Upcoming International Conferences', 'งานประชุมวิชาการนานาชาติที่กำลังจะมาถึง')}</h2>
             <p class="section-lead">${bi(
-              'Advancing fundamental thermal research and industrial energy solutions across Thailand and the Asia-Pacific region.',
-              'ขับเคลื่อนงานวิจัยความร้อนเชิงลึกและโซลูชันพลังงานในภาคอุตสาหกรรมทั้งในประเทศไทยและภูมิภาคเอเชียแปซิฟิก'
+              'Organized by the Heat Pipe and Heat System Association, Thailand. Each conference has its own dedicated website.',
+              'จัดโดยสมาคมท่อความร้อนและระบบความร้อน ประเทศไทย โดยแยกเว็บไซต์ของแต่ละงานอย่างชัดเจน'
             )}</p>
           </div>
-          <a class="btn btn-outline" href="/about/">${bi('About HPA & Executive Board →', 'เกี่ยวกับสมาคมและคณะกรรมการ →')}</a>
-        </div>
-
-        <div class="grid-5">
-          ${siteData.focus_areas
-            .map(
-              (f) => `
-          <div class="focus-card">
-            <div class="card-code">${esc(f.code)}</div>
-            <h3>${bi(f.en, f.th)}</h3>
-            <p>${bi(f.desc_en, f.desc_th)}</p>
-          </div>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head-row">
-          <div>
-            <div class="kicker kicker-light">${bi('ANNUAL CONFERENCES · ORGANIZED BY HPA', 'การประชุมวิชาการนานาชาติประจำปีโดยสมาคมฯ')}</div>
-            <h2>${bi('Flagship International Conferences', 'งานประชุมวิชาการนานาชาติของสมาคม')}</h2>
-            <p class="section-lead">${bi(
-              'Two independent international forums organized by HPA — each hosted on its own dedicated portal.',
-              'สองเวทีประชุมวิชาการนานาชาติที่จัดโดยสมาคมฯ โดยแยกเว็บไซต์และกลุ่มเป้าหมายอย่างชัดเจน'
-            )}</p>
-          </div>
-          <a class="btn btn-outline" href="/stiswb-conference/proceedings/">${bi('Browse Past Proceedings →', 'ดูคลัง Proceedings ย้อนหลัง →')}</a>
+          <a class="btn btn-outline" href="/stiswb-conference/proceedings/">${bi('Past Proceedings & Statistics →', 'คลัง Proceedings และสถิติ →')}</a>
         </div>
         ${renderConferenceCards()}
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
-        <div class="section-head-row">
-          <div>
-            <div class="kicker kicker-light">${bi('GLOBAL NETWORK & STEM', 'เครือข่ายนานาชาติและบริการวิชาการ')}</div>
-            <h2>${bi('International Exchange, Schools & Outreach', 'โครงการแลกเปลี่ยนสากล สะเต็มศึกษา และบริการวิชาการ')}</h2>
-          </div>
-          <a class="btn btn-outline" href="/programs/">${bi('All Programs →', 'ดูโครงการทั้งหมด →')}</a>
+        <div class="section-head">
+          <div class="kicker kicker-light">${bi('LATEST NEWS', 'ข่าวสารและกิจกรรมล่าสุด')}</div>
+          <h2>${bi('Association News & Highlights', 'ข่าวสารและผลงานของสมาคม')}</h2>
         </div>
 
-        <div class="grid-3">
-          ${[...programsData.international_programs, programsData.outreach_services[0]]
+        <div class="grid-2">
+          ${siteData.latest_news
             .map(
-              (p) => `
+              (n) => `
           <article class="card card-hover">
-            <div class="card-code card-code-cryo">${esc(p.code)}</div>
-            <h3>${bi(p.title_en, p.title_th)}</h3>
-            <p>${bi(p.desc_en, p.desc_th)}</p>
+            <div class="card-code card-code-cryo">${bi(n.tag_en, n.tag_th)}</div>
+            <h3>${bi(n.title_en, n.title_th)}</h3>
+            <p>${bi(n.desc_en, n.desc_th)}</p>
+            <div class="card-foot">
+              <a class="btn btn-outline" href="${esc(n.href)}"${n.external ? ' target="_blank" rel="noopener"' : ''}>
+                ${bi(n.external ? 'Read news ↗' : 'View details →', n.external ? 'อ่านข่าวเพิ่มเติม ↗' : 'ดูรายละเอียด →')}
+              </a>
+            </div>
           </article>`
             )
             .join('')}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-code">${bi('GOVERNANCE · 4-YEAR TERM', 'การบริหารงาน · วาระ 4 ปี')}</div>
-            <h3>${bi('Honorary Members & Executive Board', 'สมาชิกกิตติมศักดิ์และคณะกรรมการบริหาร')}</h3>
-            <p>${bi(committeeData.governance_note_en, committeeData.governance_note_th)}</p>
-            <div class="card-foot">
-              <a class="btn btn-outline" href="/about/#committee">${bi('View Full Committee Roster →', 'ดูรายชื่อคณะกรรมการทั้งหมด →')}</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-code card-code-cryo">${bi('HEADQUARTERS · CHIANG MAI', 'สำนักงานใหญ่ · เชียงใหม่')}</div>
-            <h3>${bi('Connect with HPA Thailand', 'ติดต่อสมาคมท่อความร้อนและระบบความร้อน')}</h3>
-            <p>${bi(vm.vision_en, vm.vision_th)}</p>
-            <div class="card-meta">
-              <span>${esc(s.email)}</span>
-              <span>WhatsApp: ${esc(s.whatsapp)}</span>
-            </div>
-            <div class="card-foot">
-              <a class="btn btn-cryo" href="/contact/">${bi('Contact & Location →', 'ดูที่อยู่และช่องทางติดต่อ →')}</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>`;
@@ -496,84 +404,59 @@ function buildHomePage() {
     activeNav: 'home',
     titleEn: 'Heat Pipe and Heat System Association (HPA), Thailand',
     titleTh: 'สมาคมท่อความร้อนและระบบความร้อน (สทรร) ประเทศไทย',
-    descEn: h.subtitle_en,
-    descTh: h.subtitle_th,
+    descEn: ah.intro_en,
+    descTh: ah.intro_th,
     canonicalPath: '/',
     content
   });
 }
 
 function buildAboutPage() {
-  const vm = siteData.vision_mission;
+  const c = committeeData;
   const content = `
     <section class="page-banner">
       <div class="container">
-        <div class="kicker">${bi('ESTABLISHED 2022 · NON-PROFIT SOCIETY', 'จดทะเบียนก่อตั้ง พ.ศ. 2565 · องค์กรไม่แสวงหากำไร')}</div>
-        <h1>${bi('About the Association', 'เกี่ยวกับสมาคมท่อความร้อนและระบบความร้อน')}</h1>
-        <p>${bi(vm.summary_en, vm.summary_th)}</p>
+        <div class="kicker">${bi('ABOUT US · GOVERNANCE', 'เกี่ยวกับสมาคม · โครงสร้างการบริหาร')}</div>
+        <h1>${bi('About Us & Executive Committee', 'เกี่ยวกับสมาคมและคณะกรรมการบริหาร')}</h1>
+        <p>${bi(c.structure_en, c.structure_th)}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="vision-box">
-          <div class="card-code">${bi('VISION', 'วิสัยทัศน์')}</div>
-          <p>${bi(vm.vision_en, vm.vision_th)}</p>
-        </div>
-
-        <div class="section-head">
-          <div class="kicker kicker-light">${bi('MISSION', 'พันธกิจ')}</div>
-          <h2>${bi('Five Core Missions', 'พันธกิจหลัก 5 ประการ')}</h2>
-        </div>
-
-        <div class="mission-list">
-          ${vm.missions
-            .map(
-              (m) => `
-          <div class="mission-item">
-            <span class="mission-num">${esc(m.code)}</span>
-            <div>${bi(m.en, m.th)}</div>
-          </div>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker kicker-light">${bi('CORE OBJECTIVES', 'วัตถุประสงค์หลัก')}</div>
-          <h2>${bi('Operational Scope & Public Mandate', 'วัตถุประสงค์และขอบเขตการดำเนินงาน')}</h2>
-        </div>
-        <div class="grid-3">
-          ${vm.objectives
-            .map(
-              (o, idx) => `
+        <div class="grid-2" style="margin-bottom:28px;">
           <div class="card">
-            <div class="card-code">OBJ-0${idx + 1}</div>
-            <h3>${bi(o.title_en, o.title_th)}</h3>
-            <p>${bi(o.desc_en, o.desc_th)}</p>
-          </div>`
-            )
-            .join('')}
+            <div class="card-code">${bi('ROLES & RESPONSIBILITIES', 'บทบาทและหน้าที่ความรับผิดชอบ')}</div>
+            <h3>${bi('Executive Board Mandate', 'หน้าที่ของคณะกรรมการบริหาร')}</h3>
+            <ul style="margin:10px 0 0;padding-left:20px;color:var(--ink-muted);display:flex;flex-direction:column;gap:8px;">
+              ${c.roles.map((r) => `<li>${bi(r.en, r.th)}</li>`).join('\n              ')}
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-code card-code-cryo">${bi('BOARD STRUCTURE & TERM', 'โครงสร้างตำแหน่งและวาระ')}</div>
+            <h3>${bi('Key Positions & Term Duration', 'ตำแหน่งหลักและวาระการดำรงตำแหน่ง')}</h3>
+            <p style="margin-bottom:14px;">${bi(c.term_en, c.term_th)}</p>
+            <div class="pill-list">
+              ${c.key_positions.map((p) => `<span class="info-pill">${bi(p.en, p.th)}</span>`).join('\n              ')}
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="committee" class="section">
+    <section id="committee" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <div class="kicker kicker-light">${bi('GOVERNANCE', 'คณะผู้บริหารสมาคม')}</div>
+          <div class="kicker kicker-light">${bi('EXECUTIVE COMMITTEE MEMBERS', 'รายชื่อคณะกรรมการสมาคม')}</div>
           <h2>${bi('Honorary Members & Executive Board', 'สมาชิกกิตติมศักดิ์และคณะกรรมการบริหาร')}</h2>
-          <p class="section-lead">${bi(committeeData.governance_note_en, committeeData.governance_note_th)}</p>
         </div>
 
-        <h3 style="margin:0 0 14px;font-size:15px;font-family:var(--font-mono);color:var(--copper);text-transform:uppercase;letter-spacing:0.06em;">
+        <h3 style="margin:0 0 14px;font-size:14px;font-family:var(--font-mono);color:var(--copper);text-transform:uppercase;letter-spacing:0.06em;">
           ${bi('Honorary Members', 'สมาชิกกิตติมศักดิ์')}
         </h3>
         <div class="grid-2" style="margin-bottom:34px;">
-          ${committeeData.honorary
+          ${c.honorary
             .map(
               (m) => `
           <div class="member-card is-lead">
@@ -584,15 +467,15 @@ function buildAboutPage() {
             .join('')}
         </div>
 
-        <h3 style="margin:0 0 14px;font-size:15px;font-family:var(--font-mono);color:var(--cryo);text-transform:uppercase;letter-spacing:0.06em;">
-          ${bi('Executive Board (4-Year Term)', 'คณะกรรมการบริหาร (วาระ 4 ปี)')}
+        <h3 style="margin:0 0 14px;font-size:14px;font-family:var(--font-mono);color:var(--cryo);text-transform:uppercase;letter-spacing:0.06em;">
+          ${bi('Executive Committee Members', 'คณะกรรมการบริหารสมาคม (11 ท่าน)')}
         </h3>
         <div class="committee-grid">
-          ${committeeData.board
+          ${c.board
             .map(
               (m) => `
           <div class="member-card${m.tier === 'lead' ? ' is-lead' : ''}">
-            <div class="member-role">${bi(m.role_en, m.role_th)}</div>
+            <div class="member-role">${String(m.no).padStart(2, '0')} · ${bi(m.role_en, m.role_th)}</div>
             <div class="member-name">${esc(m.name)}</div>
           </div>`
             )
@@ -603,88 +486,34 @@ function buildAboutPage() {
 
   return renderLayout({
     activeNav: 'about',
-    titleEn: 'About & Executive Board — HPA Thailand',
-    titleTh: 'เกี่ยวกับสมาคมและคณะกรรมการบริหาร — สทรร',
-    descEn: vm.summary_en,
-    descTh: vm.summary_th,
-    canonicalPath: '/about/',
+    titleEn: 'About Us — Heat Pipe and Heat System Association (HPA)',
+    titleTh: 'เกี่ยวกับสมาคม — สมาคมท่อความร้อนและระบบความร้อน (สทรร)',
+    descEn: c.structure_en,
+    descTh: c.structure_th,
+    canonicalPath: '/about-us/',
     content
   });
 }
 
-function buildLabsPage() {
+function buildStiswbOverviewPage() {
   const content = `
     <section class="page-banner">
       <div class="container">
-        <div class="kicker">${bi('ENGINEERING WORKBENCH & STEM', 'เครื่องมือวิศวกรรมและสื่อการเรียนรู้')}</div>
-        <h1>${bi('Heat Pipe Labs & STEM Resources', 'ห้องปฏิบัติการเสมือนท่อความร้อนและสื่อสะเต็มศึกษา')}</h1>
+        <div class="kicker">${bi('CONFERENCE SERIES · ORGANIZED BY HPA', 'การประชุมวิชาการนานาชาติโดยสมาคมฯ')}</div>
+        <h1>${bi('STISWB Conference Series', 'งานประชุมวิชาการนานาชาติ STISWB')}</h1>
         <p>${bi(
-          'Open interactive ESDU-based engineering calculators, design optimization tools, teaching worksheets, and STEM outreach materials curated by HPA.',
-          'ชุดเครื่องมือคำนวณและจำลองท่อความร้อนมาตรฐาน ESDU แบบโต้ตอบ เครื่องมือออปติไมซ์ ใบงานการสอน-วิจัย และสื่อสะเต็มศึกษาที่สมาคมฯ พัฒนาและสนับสนุน'
+          'Access the dedicated portals for STISWB 2027 and HS-STISWB 2027, along with historical conference proceedings, accepted paper statistics, and High School award guidelines.',
+          'เข้าสู่เว็บไซต์อย่างเป็นทางการของ STISWB 2027 และ HS-STISWB 2027 พร้อมคลังเอกสาร Proceedings ย้อนหลัง สถิติบทความ และเกณฑ์การตัดสินรางวัลระดับมัธยมปลาย'
         )}</p>
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        ${renderLabsSpotlight(true)}
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker kicker-light">${bi('OUTREACH & SERVICES', 'สะเต็มศึกษาและบริการวิชาการ')}</div>
-          <h2>${bi('STEM Education & Industry Workshops', 'สื่อการเรียนรู้สะเต็มศึกษาและบริการอบรมวิชาการ')}</h2>
-        </div>
-        <div class="grid-2">
-          ${programsData.outreach_services
-            .map(
-              (item) => `
-          <article id="${esc(item.id)}" class="card">
-            <div class="card-code">${esc(item.code)}</div>
-            <h3>${bi(item.title_en, item.title_th)}</h3>
-            <p>${bi(item.desc_en, item.desc_th)}</p>
-          </article>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>`;
-
-  return renderLayout({
-    activeNav: 'labs',
-    titleEn: 'Heat Pipe Labs & STEM Resources — HPA Thailand',
-    titleTh: 'ห้องปฏิบัติการเสมือน Heat Pipe Labs — สทรร',
-    descEn: programsData.heatpipe_labs.desc_en,
-    descTh: programsData.heatpipe_labs.desc_th,
-    canonicalPath: '/labs/',
-    content
-  });
-}
-
-function buildProgramsPage() {
-  const content = `
-    <section class="page-banner">
-      <div class="container">
-        <div class="kicker">${bi('CONFERENCES & INTERNATIONAL COLLABORATION', 'การประชุมวิชาการและความร่วมมือระดับสากล')}</div>
-        <h1>${bi('Conferences & International Programs', 'งานประชุมวิชาการและโครงการความร่วมมือนานาชาติ')}</h1>
-        <p>${bi(
-          'HPA organizes annual international academic conferences and coordinates global exchange schools and technical training networks across Asia.',
-          'สมาคมฯ จัดการประชุมวิชาการนานาชาติประจำปีและประสานงานโครงการแลกเปลี่ยนทางวิทยาศาสตร์และฝึกอบรมระดับนานาชาติร่วมกับสถาบันชั้นนำในเอเชีย'
-        )}</p>
-      </div>
-    </section>
+    ${renderStiswbSubnav('overview')}
 
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="kicker kicker-light">${bi('ANNUAL CONFERENCES', 'การประชุมวิชาการประจำปี')}</div>
-          <h2>${bi('STISWB & HS-STISWB', 'งานประชุมวิชาการ STISWB และ HS-STISWB')}</h2>
-          <p class="section-lead">${bi(
-            'Each conference operates on its own dedicated portal with independent registration, templates, and programme details.',
-            'แต่ละงานประชุมมีเว็บไซต์แยกเป็นอิสระ พร้อมรายละเอียดการลงทะเบียน แบบฟอร์มบทความ และกำหนดการเฉพาะของงานนั้นๆ'
-          )}</p>
+          <div class="kicker kicker-light">${bi('2027 PORTALS', 'เว็บไซต์งานประชุมปี 2027')}</div>
+          <h2>${bi('Official 2027 Conference Websites', 'เว็บไซต์งานประชุมวิชาการประจำปี 2027')}</h2>
         </div>
         ${renderConferenceCards()}
       </div>
@@ -693,52 +522,47 @@ function buildProgramsPage() {
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <div class="kicker kicker-light">${bi('EXCHANGE & TRAINING SCHOOLS', 'โครงการแลกเปลี่ยนและโรงเรียนฝึกอบรมสากล')}</div>
-          <h2>${bi('International Academic Collaborations', 'ความร่วมมือทางวิชาการระดับนานาชาติ')}</h2>
+          <div class="kicker kicker-light">${bi('ARCHIVE & GUIDELINES', 'คลังข้อมูลและเกณฑ์วิชาการ')}</div>
+          <h2>${bi('Proceedings, Statistics & Award Criteria', 'คลังเอกสาร สถิติ และเกณฑ์รางวัล')}</h2>
         </div>
-        <div class="grid-2">
-          ${programsData.international_programs
-            .map(
-              (p) => `
-          <article id="${esc(p.id)}" class="card">
-            <div class="card-code card-code-cryo">${esc(p.code)}</div>
-            <h3>${bi(p.title_en, p.title_th)}</h3>
-            <p>${bi(p.desc_en, p.desc_th)}</p>
-          </article>`
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="card-code">ARCHIVE · 2009–2026</div>
+            <h3>${bi('Conference Proceedings', 'คลังเอกสาร Proceedings')}</h3>
+            <p>${bi('Browse and download past STISWB (I–XVII) and HS-STISWB (1st–2nd) conference proceedings.', 'ค้นหาและดาวน์โหลดเอกสารสืบเนื่องการประชุม STISWB และ HS-STISWB ย้อนหลังครบทุกปี')}</p>
+            <div class="card-foot">
+              <a class="btn btn-outline" href="/stiswb-conference/proceedings/">${bi('Open Proceedings →', 'เปิดคลัง Proceedings →')}</a>
+            </div>
+          </article>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker kicker-light">${bi('SERVICES & OUTREACH', 'บริการวิชาการและสะเต็มศึกษา')}</div>
-          <h2>${bi('Workshops, Consulting & STEM Outreach', 'การอบรมเชิงปฏิบัติการ ที่ปรึกษา และสะเต็มศึกษา')}</h2>
-        </div>
-        <div class="grid-2">
-          ${programsData.outreach_services
-            .map(
-              (p) => `
-          <article class="card">
-            <div class="card-code">${esc(p.code)}</div>
-            <h3>${bi(p.title_en, p.title_th)}</h3>
-            <p>${bi(p.desc_en, p.desc_th)}</p>
-          </article>`
-            )
-            .join('')}
+          <article class="card card-hover">
+            <div class="card-code card-code-cryo">DATA · 17 EDITIONS</div>
+            <h3>${bi('Accepted Paper Statistics', 'สถิติบทความที่ได้รับการตอบรับ')}</h3>
+            <p>${bi('Annual record of accepted papers from STISWB I (Khon Kaen, 2009) through STISWB XVIII (Tsukuba, 2026).', 'สรุปจำนวนบทความที่ได้รับการตอบรับตั้งแต่ STISWB ครั้งที่ 1 (2009) จนถึงปัจจุบัน')}</p>
+            <div class="card-foot">
+              <a class="btn btn-outline" href="/stiswb-conference/statistics/">${bi('View Statistics →', 'ดูสถิติบทความ →')}</a>
+            </div>
+          </article>
+
+          <article class="card card-hover">
+            <div class="card-code">HIGH SCHOOL AWARDS</div>
+            <h3>${bi('Awards for HS-STISWB', 'เกณฑ์การตัดสินรางวัล HS-STISWB')}</h3>
+            <p>${bi('Peer-review scoring criteria, Gold/Silver/Bronze medal thresholds, and HS-STISWB award policies.', 'เกณฑ์การให้คะแนนโดยผู้ทรงคุณวุฒิ ระดับเหรียญทอง/เงิน/ทองแดง และนโยบายการมอบรางวัล')}</p>
+            <div class="card-foot">
+              <a class="btn btn-outline" href="/stiswb-conference/awards-for-hs-stiswb/">${bi('Read Guidelines →', 'อ่านเกณฑ์การตัดสิน →')}</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>`;
 
   return renderLayout({
-    activeNav: 'programs',
-    titleEn: 'Conferences & International Programs — HPA Thailand',
-    titleTh: 'งานประชุมวิชาการและโครงการนานาชาติ — สทรร',
-    descEn: 'STISWB, HS-STISWB, Sakura Science Exchange Program, ASSCA, and professional training organized by HPA Thailand.',
-    descTh: 'งานประชุมนานาชาติ STISWB, HS-STISWB, โครงการแลกเปลี่ยน Sakura, ASSCA และบริการวิชาการโดยสมาคมท่อความร้อนและระบบความร้อน',
-    canonicalPath: '/programs/',
+    activeNav: 'stiswb',
+    titleEn: 'STISWB Conference — HPA Thailand',
+    titleTh: 'งานประชุมวิชาการ STISWB — สทรร',
+    descEn: 'Official hub for STISWB and HS-STISWB conferences, proceedings archive, paper statistics, and award guidelines.',
+    descTh: 'ศูนย์รวมข้อมูลงานประชุม STISWB และ HS-STISWB คลัง Proceedings สถิติบทความ และเกณฑ์รางวัล',
+    canonicalPath: '/stiswb-conference/',
     content
   });
 }
@@ -751,26 +575,29 @@ function buildProceedingsPage() {
 
   const rowsHtml = allRows
     .map((r) => {
-      const searchStr = `${r.series} ${r.edition} ${r.year} ${r.location} ${r.venue}`;
-      let actionHtml = `<span class="badge badge-archive">${bi('Archive link pending', 'กำลังเชื่อมต่อไฟล์')}</span>`;
+      const searchStr = `${r.series} ${r.edition} ${r.year} ${r.venue} ${r.host}`;
+      let actionHtml = `<span class="badge badge-archive">${bi('Not linked', 'ยังไม่มีไฟล์')}</span>`;
       if (r.url) {
-        const labelEn = r.status === 'upcoming' ? 'Conference portal ↗' : 'View proceedings ↗';
-        const labelTh = r.status === 'upcoming' ? 'เปิดเว็บไซต์งาน ↗' : 'ดูไฟล์ Proceedings ↗';
-        actionHtml = `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="font-weight:600;white-space:nowrap;">${bi(labelEn, labelTh)}</a>`;
+        const labelEn = r.status === 'upcoming' ? '2027 Website ↗' : 'Download PDF ↗';
+        const labelTh = r.status === 'upcoming' ? 'เปิดเว็บ 2027 ↗' : 'ดาวน์โหลด PDF ↗';
+        actionHtml = `<a class="btn ${r.status === 'upcoming' ? 'btn-cryo' : 'btn-outline'}" style="padding:7px 12px;font-size:13px;" href="${esc(r.url)}" target="_blank" rel="noopener">${bi(labelEn, labelTh)}</a>`;
       }
-      const statusBadge =
+      const badge =
         r.status === 'upcoming'
-          ? `<span class="badge badge-upcoming">${bi('Upcoming', 'กำลังจะจัดขึ้น')}</span>`
+          ? `<span class="badge badge-upcoming">${bi('Upcoming', 'กำลังจัดงาน')}</span>`
           : `<span class="badge badge-series">${esc(r.series)}</span>`;
 
       return `
             <tr data-archive-row data-series="${esc(r.series)}" data-search="${esc(searchStr)}">
               <td style="font-family:var(--font-mono);font-weight:600;white-space:nowrap;">${esc(r.year)}</td>
-              <td style="white-space:nowrap;">${statusBadge}</td>
-              <td style="font-weight:700;color:var(--navy-950);white-space:nowrap;">${esc(r.series)} ${esc(r.edition)}</td>
+              <td style="white-space:nowrap;">${badge}</td>
+              <td style="font-weight:700;color:var(--navy-950);white-space:nowrap;">
+                ${esc(r.edition)}
+                <div style="font-size:12px;font-weight:500;color:var(--ink-soft);">${esc(r.date)}</div>
+              </td>
               <td>
-                <div style="font-weight:600;color:var(--ink);">${esc(r.location)}</div>
-                ${r.venue ? `<div style="font-size:13px;color:var(--ink-soft);">${esc(r.venue)}</div>` : ''}
+                <div style="font-weight:600;color:var(--ink);">${esc(r.venue)}</div>
+                <div style="font-size:12.5px;color:var(--ink-soft);">${bi('Host: ', 'เจ้าภาพ: ')}${esc(r.host)}</div>
               </td>
               <td style="text-align:right;">${actionHtml}</td>
             </tr>`;
@@ -780,18 +607,19 @@ function buildProceedingsPage() {
   const content = `
     <section class="page-banner">
       <div class="container">
-        <div class="kicker">${bi('PUBLICATION ARCHIVE · 2009–2027', 'คลังเอกสารสืบเนื่อง · 2009–2027')}</div>
-        <h1>${bi('Conference Proceedings Archive', 'คลังเอกสารสืบเนื่องการประชุมวิชาการ (Proceedings)')}</h1>
+        <div class="kicker">${bi('STISWB ARCHIVE · 2009–2027', 'คลังเอกสารสืบเนื่อง · 2009–2027')}</div>
+        <h1>${bi('Conference Proceedings', 'คลังเอกสารสืบเนื่อง (Proceedings)')}</h1>
         <p>${bi(proceedingsData.note_en, proceedingsData.note_th)}</p>
       </div>
     </section>
+    ${renderStiswbSubnav('proceedings')}
 
     <section class="section">
       <div class="container">
         <div class="archive-controls">
-          <input id="archiveSearch" class="search-input" type="search" placeholder="Search year, city, country, or venue (e.g. Tsukuba, 2024, Laos)..." aria-label="Search conference proceedings">
-          <div class="filter-tabs" role="group" aria-label="Filter by conference series">
-            <button type="button" class="filter-tab is-active" data-series-filter="all">${bi('All Editions', 'ทั้งหมด')} (${allRows.length})</button>
+          <input id="archiveSearch" class="search-input" type="search" placeholder="Search year, edition, city, or host university..." aria-label="Search conference proceedings">
+          <div class="filter-tabs" role="group" aria-label="Filter by series">
+            <button type="button" class="filter-tab is-active" data-series-filter="all">${bi('All', 'ทั้งหมด')} (${allRows.length})</button>
             <button type="button" class="filter-tab" data-series-filter="STISWB">STISWB (${proceedingsData.stiswb.length})</button>
             <button type="button" class="filter-tab" data-series-filter="HS-STISWB">HS-STISWB (${proceedingsData.hs_stiswb.length})</button>
           </div>
@@ -802,10 +630,10 @@ function buildProceedingsPage() {
             <thead>
               <tr>
                 <th>${bi('Year', 'ปี')}</th>
-                <th>${bi('Series', 'ชุดการประชุม')}</th>
-                <th>${bi('Edition', 'ครั้งที่')}</th>
-                <th>${bi('Location & Venue', 'สถานที่จัดงาน')}</th>
-                <th style="text-align:right;">${bi('Access', 'เข้าถึง')}</th>
+                <th>${bi('Series', 'ชุดงาน')}</th>
+                <th>${bi('Edition & Date', 'ครั้งที่ / วันที่')}</th>
+                <th>${bi('Venue & Host', 'สถานที่และเจ้าภาพ')}</th>
+                <th style="text-align:right;">${bi('Proceedings', 'ไฟล์เอกสาร')}</th>
               </tr>
             </thead>
             <tbody>
@@ -818,8 +646,8 @@ function buildProceedingsPage() {
 
   return renderLayout({
     activeNav: 'proceedings',
-    titleEn: 'Conference Proceedings Archive — HPA Thailand',
-    titleTh: 'คลังเอกสารสืบเนื่อง Proceedings — สทรร',
+    titleEn: 'Conference Proceedings — HPA Thailand',
+    titleTh: 'คลังเอกสาร Proceedings — สทรร',
     descEn: proceedingsData.note_en,
     descTh: proceedingsData.note_th,
     canonicalPath: '/stiswb-conference/proceedings/',
@@ -827,65 +655,264 @@ function buildProceedingsPage() {
   });
 }
 
-function buildMembershipPage() {
-  const categories = [
-    {
-      code: 'CAT-01',
-      title_en: 'Ordinary Member',
-      title_th: 'สมาชิกสามัญ',
-      desc_en: 'For individuals, corporate bodies, or educational institutions meeting the association qualifications and actively participating in HPA activities.',
-      desc_th: 'สำหรับบุคคล นิติบุคคล หรือสถาบันการศึกษาที่มีคุณสมบัติตามข้อบังคับสมาคม และมีส่วนร่วมในกิจกรรมของสมาคมอย่างต่อเนื่อง'
-    },
-    {
-      code: 'CAT-02',
-      title_en: 'Associate Member',
-      title_th: 'สมาชิกวิสามัญ',
-      desc_en: 'For individuals, corporate bodies, or educational institutions interested in thermal and energy systems wishing to begin their involvement.',
-      desc_th: 'สำหรับบุคคล นิติบุคคล หรือสถาบันการศึกษาที่สนใจด้านท่อความร้อนและระบบพลังงาน และต้องการเริ่มต้นร่วมกิจกรรมกับสมาคม'
-    },
-    {
-      code: 'CAT-03',
-      title_en: 'Honorary Member',
-      title_th: 'สมาชิกกิตติมศักดิ์',
-      desc_en: 'For distinguished scholars or patrons who have made significant contributions to the association, upon invitation by the Executive Board.',
-      desc_th: 'สำหรับผู้ทรงคุณวุฒิหรือผู้มีอุปการคุณที่สร้างคุณูปการแก่สมาคม โดยได้รับคำเชิญจากมติคณะกรรมการบริหาร'
-    }
-  ];
+function buildStatisticsPage() {
+  const stats = proceedingsData.stiswb.filter((r) => r.year <= 2026).slice().reverse();
+  const completed = stats.filter((r) => typeof r.papers === 'number');
+  const totalPapers = completed.reduce((sum, r) => sum + r.papers, 0);
+  const maxPapers = Math.max(...completed.map((r) => r.papers));
 
   const content = `
     <section class="page-banner">
       <div class="container">
-        <div class="kicker">${bi('HPA MEMBERSHIP', 'สมาชิกสมาคม สทรร')}</div>
-        <h1>${bi('Association Membership', 'การสมัครสมาชิกสมาคม')}</h1>
+        <div class="kicker">${bi('STISWB STATISTICS · 2009–2026', 'สถิติการประชุม STISWB · 2009–2026')}</div>
+        <h1>${bi('Summary of Accepted Papers by Year', 'สรุปจำนวนบทความที่ได้รับการตอบรับรายปี')}</h1>
         <p>${bi(
-          'HPA welcomes academics, engineers, researchers, students, and organizations working across heat pipes, thermal management, and energy systems.',
-          'สมาคมท่อความร้อนและระบบความร้อนยินดีต้อนรับนักวิชาการ วิศวกร นักวิจัย นักศึกษา และหน่วยงานที่สนใจด้านท่อความร้อนและระบบพลังงาน'
+          'Historical record of accepted papers across the STISWB International Conference series from 2009 to 2026.',
+          'ข้อมูลสถิติจำนวนบทความที่ได้รับการตอบรับในการประชุมวิชาการนานาชาติ STISWB ตั้งแต่ปี 2009 ถึง 2026'
         )}</p>
+      </div>
+    </section>
+    ${renderStiswbSubnav('statistics')}
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom:30px;">
+          <div class="card">
+            <div class="card-code">${bi('TOTAL ACCEPTED PAPERS', 'จำนวนบทความสะสม')}</div>
+            <div style="font-family:var(--font-mono);font-size:34px;font-weight:700;color:var(--navy-950);">${totalPapers.toLocaleString()}</div>
+            <p style="margin-top:6px;">${bi('Across STISWB I (2009) – STISWB XVII (2025)', 'รวมตั้งแต่ STISWB ครั้งที่ 1 (2009) ถึงครั้งที่ 17 (2025)')}</p>
+          </div>
+          <div class="card">
+            <div class="card-code card-code-cryo">${bi('PEAK EDITION', 'ปีที่มีบทความสูงสุด')}</div>
+            <div style="font-family:var(--font-mono);font-size:34px;font-weight:700;color:var(--navy-950);">${maxPapers}</div>
+            <p style="margin-top:6px;">${bi('STISWB XI · Malaysia–Singapore (2019)', 'STISWB ครั้งที่ 11 · มาเลเซีย–สิงคโปร์ (2019)')}</p>
+          </div>
+          <div class="card">
+            <div class="card-code">${bi('CONFERENCE HISTORY', 'ความต่อเนื่องของงานประชุม')}</div>
+            <div style="font-family:var(--font-mono);font-size:34px;font-weight:700;color:var(--navy-950);">18+</div>
+            <p style="margin-top:6px;">${bi('Annual editions across Southeast & East Asia', 'จัดต่อเนื่องทุกปีในภูมิภาคเอเชียตะวันออกเฉียงใต้และเอเชียตะวันออก')}</p>
+          </div>
+        </div>
+
+        <div class="stat-list">
+          ${stats
+            .map((r) => {
+              const pct = typeof r.papers === 'number' ? Math.max(4, Math.round((r.papers / maxPapers) * 100)) : 0;
+              const numLabel =
+                typeof r.papers === 'number'
+                  ? `${r.papers} ${bi('papers', 'บทความ')}`
+                  : `<span style="color:var(--ink-soft);font-size:12px;">${bi('In process', 'กำลังสรุปผล')}</span>`;
+              const note = r.papers_note && typeof r.papers === 'number' ? ` · ${r.papers_note}` : '';
+              return `
+          <div class="stat-row">
+            <div class="stat-label">
+              <strong>${esc(r.edition)} (${esc(r.year)})</strong>
+              <span>${esc(r.venue)}${esc(note)}</span>
+            </div>
+            <div class="stat-track">
+              ${pct > 0 ? `<div class="stat-fill" style="width:${pct}%"></div>` : ''}
+            </div>
+            <div class="stat-num">${numLabel}</div>
+          </div>`;
+            })
+            .join('')}
+        </div>
+      </div>
+    </section>`;
+
+  return renderLayout({
+    activeNav: 'stiswb',
+    titleEn: 'STISWB Accepted Paper Statistics — HPA Thailand',
+    titleTh: 'สถิติบทความ STISWB — สทรร',
+    descEn: 'Summary of accepted papers by year for the STISWB conference series (2009–2026).',
+    descTh: 'สรุปสถิติจำนวนบทความที่ได้รับการตอบรับในงานประชุม STISWB ตั้งแต่ปี 2009–2026',
+    canonicalPath: '/stiswb-conference/statistics/',
+    content
+  });
+}
+
+function buildHsAwardsPage() {
+  const aw = programsData.hs_awards;
+  const content = `
+    <section class="page-banner">
+      <div class="container">
+        <div class="kicker">${bi('HS-STISWB · BEST PAPER AWARDS', 'เกณฑ์การพิจารณารางวัล HS-STISWB')}</div>
+        <h1>${bi('Awards for High School STISWB (HS-STISWB)', 'เกณฑ์การตัดสินรางวัลสำหรับนักเรียนมัธยมปลาย (HS-STISWB)')}</h1>
+        <p>${bi(aw.intro_en, aw.intro_th)}</p>
+      </div>
+    </section>
+    ${renderStiswbSubnav('awards')}
+
+    <section class="section">
+      <div class="container">
+        <div class="vision-box">
+          <div class="card-code">${bi('1. SCORING SYSTEM & PEER REVIEW CRITERIA', '1. ระบบการให้คะแนนโดยผู้ทรงคุณวุฒิ')}</div>
+          <p>${bi(aw.scoring_en, aw.scoring_th)}</p>
+        </div>
+
+        <div class="section-head">
+          <div class="kicker kicker-light">${bi('2. AWARD CLASSIFICATION', '2. ระดับรางวัลตามเกณฑ์คะแนน')}</div>
+          <h2>${bi('Medal Thresholds (Final Weighted Score)', 'เกณฑ์รางวัลเหรียญทอง เงิน และทองแดง')}</h2>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:44px;">
+          ${aw.medals
+            .map(
+              (m) => `
+          <div class="medal-card tier-${esc(m.tier)}">
+            <div class="card-code">${esc(m.tier.toUpperCase())}</div>
+            <h3 style="margin:0;font-size:19px;color:var(--navy-950);">${bi(m.label_en, m.label_th)}</h3>
+            <div class="medal-score">${esc(m.score)}</div>
+          </div>`
+            )
+            .join('')}
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-code card-code-cryo">${bi('3. SPECIAL RECOGNITION', '3. รางวัลพิเศษจากคณะกรรมการ')}</div>
+            <h3>${bi('Special & Committee Awards', 'รางวัลพิเศษและเกียรติคุณเพิ่มเติม')}</h3>
+            <p style="margin-bottom:12px;">${bi(
+              'The HS-STISWB Organizing Committee may grant Special Awards (such as Honorable Mentions or Outstanding Contribution Awards) considering:',
+              'คณะกรรมการจัดงาน HS-STISWB อาจพิจารณามอบรางวัลพิเศษเพิ่มเติม (เช่น รางวัลชมเชยหรือรางวัลผลงานดีเด่น) โดยพิจารณาจาก:'
+            )}</p>
+            <ul style="margin:0;padding-left:20px;color:var(--ink-muted);display:flex;flex-direction:column;gap:8px;">
+              ${aw.special_criteria.map((c) => `<li>${bi(c.en, c.th)}</li>`).join('\n              ')}
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-code">${bi('4. AWARD POLICY', '4. นโยบายการตัดสินรางวัล')}</div>
+            <h3>${bi('Evaluation Integrity & Rules', 'หลักเกณฑ์และเงื่อนไขการรับรางวัล')}</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+              ${aw.policies
+                .map(
+                  (p) => `
+              <div>
+                <div style="font-weight:700;color:var(--navy-950);margin-bottom:3px;">${bi(p.title_en, p.title_th)}</div>
+                <p>${bi(p.desc_en, p.desc_th)}</p>
+              </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  return renderLayout({
+    activeNav: 'stiswb',
+    titleEn: 'Awards for HS-STISWB — HPA Thailand',
+    titleTh: 'เกณฑ์การตัดสินรางวัล HS-STISWB — สทรร',
+    descEn: aw.intro_en,
+    descTh: aw.intro_th,
+    canonicalPath: '/stiswb-conference/awards-for-hs-stiswb/',
+    content
+  });
+}
+
+function buildAsscaPage() {
+  const a = programsData.assca2026;
+  const content = `
+    <section class="page-banner">
+      <div class="container">
+        <div class="kicker">${bi('ANNOUNCEMENT · TEAM THAILAND · FEB 2026', 'ประกาศโครงการนานาชาติ · ทีมประเทศไทย')}</div>
+        <h1>${bi(a.title_en, a.title_th)}</h1>
+        <p>${bi(a.lead_en, a.lead_th)}</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="notice-box" style="margin-bottom:32px;">
-          <h3>${bi('Online Membership Portal — Coming in Final Release', 'ระบบสมัครสมาชิกออนไลน์ — กำลังจัดทำในเฟสสุดท้าย')}</h3>
-          <p>${bi(
-            'The updated online membership registration workflow is scheduled for the final phase of this portal upgrade. In the meantime, please contact the Association Registrar via email or WhatsApp.',
-            'รายละเอียดและแบบฟอร์มสมัครสมาชิกออนไลน์ฉบับปรับปรุงจะเปิดใช้งานในเฟสสุดท้ายของการปรับปรุงเว็บไซต์ ระหว่างนี้สามารถสอบถามข้อมูลการสมัครได้โดยตรงผ่านอีเมลหรือ WhatsApp ของสมาคมฯ'
-          )}</p>
-          <div style="margin-top:16px;">
-            <a class="btn btn-cryo" href="/contact/">${bi('Contact the Registrar →', 'ติดต่อฝ่ายนายทะเบียน →')}</a>
-          </div>
+        <div class="grid-3" style="margin-bottom:32px;">
+          ${a.facts
+            .map(
+              (f) => `
+          <div class="card">
+            <div class="card-code card-code-cryo">${bi(f.label_en, f.label_th)}</div>
+            <div style="font-weight:700;color:var(--navy-950);font-size:16px;line-height:1.45;">${bi(f.value_en, f.value_th)}</div>
+          </div>`
+            )
+            .join('')}
         </div>
 
-        <div class="grid-3">
-          ${categories
-            .map(
-              (c) => `
+        <div class="grid-2" style="margin-bottom:28px;">
           <div class="card">
-            <div class="card-code">${esc(c.code)}</div>
-            <h3>${bi(c.title_en, c.title_th)}</h3>
-            <p>${bi(c.desc_en, c.desc_th)}</p>
-          </div>`
+            <div class="card-code">${bi('PROGRAM OVERVIEW', 'ภาพรวมหลักสูตร')}</div>
+            <h3>${bi('Superconductivity & Cryogenics for Accelerators', 'ตัวนำยิ่งยวดและความเย็นยิ่งยวดสำหรับเครื่องเร่งอนุภาค')}</h3>
+            <p style="margin-bottom:16px;">${bi(a.overview_en, a.overview_th)}</p>
+            <div class="mission-list" style="grid-template-columns:1fr;">
+              ${a.topics
+                .map(
+                  (t) => `
+              <div class="mission-item">
+                <span class="mission-num">${esc(t.code)}</span>
+                <div style="font-weight:600;color:var(--navy-950);">${bi(t.en, t.th)}</div>
+              </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-code card-code-cryo">${bi('NATIONAL PARTICIPATION · TEAM THAILAND', 'ความร่วมมือระดับประเทศ · ทีมไทย')}</div>
+            <h3>${bi('Participating Thai Institutions', 'สถาบันและหน่วยงานไทยที่เข้าร่วม')}</h3>
+            <p style="margin-bottom:16px;">${bi(a.institutions_intro_en, a.institutions_intro_th)}</p>
+            <ul style="margin:0 0 20px;padding-left:20px;color:var(--navy-950);font-weight:600;display:flex;flex-direction:column;gap:8px;">
+              ${a.institutions.map((inst) => `<li>${bi(inst.en, inst.th)}</li>`).join('\n              ')}
+            </ul>
+            <div style="padding-top:16px;border-top:1px solid var(--line);">
+              <div class="card-code">${bi('OBJECTIVES', 'วัตถุประสงค์')}</div>
+              <p>${bi(a.objectives_en, a.objectives_th)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  return renderLayout({
+    activeNav: 'assca',
+    titleEn: 'ASSCA 2026 — Thai Delegation | HPA Thailand',
+    titleTh: 'ASSCA 2026 — คณะผู้แทนประเทศไทย | สทรร',
+    descEn: a.lead_en,
+    descTh: a.lead_th,
+    canonicalPath: '/assca2026/',
+    content
+  });
+}
+
+function buildStemCityPage() {
+  const sc = programsData.stem_city;
+  const content = `
+    <section class="page-banner">
+      <div class="container">
+        <div class="kicker">${bi('STEM EDUCATION OUTREACH', 'สื่อการเรียนรู้สะเต็มศึกษา')}</div>
+        <h1>${bi(sc.title_en, sc.title_th)}</h1>
+        <p>${bi(sc.desc_en, sc.desc_th)}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker kicker-light">${bi('DOWNLOADABLE RESOURCES', 'เอกสารและคู่มือดาวน์โหลด')}</div>
+          <h2>${bi('Game Manual & Card Guide', 'คู่มือการเล่นและคำอธิบายการ์ด Stem City')}</h2>
+        </div>
+
+        <div class="grid-2">
+          ${sc.downloads
+            .map(
+              (d) => `
+          <article class="card card-hover">
+            <div class="card-code">${esc(d.code)}</div>
+            <h3>${bi(d.title_en, d.title_th)}</h3>
+            <p>${bi(d.desc_en, d.desc_th)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary" href="${esc(d.url)}" target="_blank" rel="noopener">
+                ${bi('Download PDF ↗', 'ดาวน์โหลดเอกสาร ↗')}
+              </a>
+            </div>
+          </article>`
             )
             .join('')}
         </div>
@@ -893,11 +920,50 @@ function buildMembershipPage() {
     </section>`;
 
   return renderLayout({
+    activeNav: 'boardgame',
+    titleEn: 'Stem City Boardgame — HPA Thailand',
+    titleTh: 'บอร์ดเกมส์ Stem City — สทรร',
+    descEn: sc.desc_en,
+    descTh: sc.desc_th,
+    canonicalPath: '/stem-city-boardgame/',
+    content
+  });
+}
+
+function buildMembershipPage() {
+  const content = `
+    <section class="page-banner">
+      <div class="container">
+        <div class="kicker">${bi('HPA MEMBERSHIP', 'สมาชิกสมาคม สทรร')}</div>
+        <h1>${bi('Membership', 'การสมัครสมาชิกสมาคม')}</h1>
+        <p>${bi(
+          'Online membership registration details are scheduled for the final phase of this website update.',
+          'รายละเอียดและระบบสมัครสมาชิกออนไลน์จะจัดทำเพิ่มเติมในเฟสสุดท้ายของการปรับปรุงเว็บไซต์'
+        )}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice-box">
+          <h3>${bi('Membership Registration — Coming in Final Phase', 'ระบบสมัครสมาชิก — กำลังจัดทำในเฟสสุดท้าย')}</h3>
+          <p>${bi(
+            'For membership inquiries in the meantime, please contact the Heat Pipe and Heat System Association via email or WhatsApp.',
+            'ระหว่างนี้หากต้องการสอบถามข้อมูลการสมัครสมาชิก สามารถติดต่อสมาคมท่อความร้อนและระบบความร้อนได้ทางอีเมลหรือ WhatsApp'
+          )}</p>
+          <div style="margin-top:16px;">
+            <a class="btn btn-cryo" href="/contact-us/">${bi('Contact HPA →', 'ติดต่อสมาคม →')}</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  return renderLayout({
     activeNav: 'membership',
     titleEn: 'Membership — HPA Thailand',
-    titleTh: 'สมาชิกสมาคม — สทรร',
-    descEn: 'Membership categories for the Heat Pipe and Heat System Association (HPA), Thailand.',
-    descTh: 'ประเภทสมาชิกของสมาคมท่อความร้อนและระบบความร้อน (สทรร)',
+    titleTh: 'สมัครสมาชิก — สทรร',
+    descEn: 'Membership information for the Heat Pipe and Heat System Association (HPA), Thailand.',
+    descTh: 'ข้อมูลการสมัครสมาชิกสมาคมท่อความร้อนและระบบความร้อน (สทรร)',
     canonicalPath: '/membership/',
     content
   });
@@ -908,12 +974,9 @@ function buildContactPage() {
   const content = `
     <section class="page-banner">
       <div class="container">
-        <div class="kicker">${bi('CONTACT & HEADQUARTERS', 'ติดต่อสมาคมและสำนักงานใหญ่')}</div>
-        <h1>${bi('Contact HPA Thailand', 'ติดต่อสมาคมท่อความร้อนและระบบความร้อน')}</h1>
-        <p>${bi(
-          'Reach out for academic collaborations, technical consulting, conference inquiries, or association matters.',
-          'ติดต่อสอบถามความร่วมมือทางวิชาการ บริการที่ปรึกษาทางวิศวกรรม งานประชุมวิชาการ หรือข้อมูลทั่วไปของสมาคมฯ'
-        )}</p>
+        <div class="kicker">${bi('CONTACT US · CHIANG MAI, THAILAND', 'ติดต่อสมาคม · เชียงใหม่ ประเทศไทย')}</div>
+        <h1>${bi('Contact Us', 'ติดต่อสมาคมท่อความร้อนและระบบความร้อน')}</h1>
+        <p>${bi(s.name_full_en, s.name_full_th)}</p>
       </div>
     </section>
 
@@ -921,29 +984,29 @@ function buildContactPage() {
       <div class="container">
         <div class="grid-3">
           <div class="card">
-            <div class="card-code">EMAIL</div>
-            <h3>${bi('Official Email', 'อีเมลทางการ')}</h3>
-            <p style="margin-bottom:14px;">${bi('For general inquiries, partnerships, and official correspondence.', 'สำหรับติดต่อประสานงาน ความร่วมมือ และเอกสารทางการ')}</p>
-            <div class="card-foot">
-              <a class="btn btn-primary" href="mailto:${esc(s.email)}">${esc(s.email)}</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-code card-code-cryo">WHATSAPP</div>
-            <h3>${bi('Direct Messaging', 'ติดต่อผ่าน WhatsApp')}</h3>
-            <p style="margin-bottom:14px;">${bi('Quick coordination for international participants and partners.', 'ช่องทางประสานงานรวดเร็วสำหรับผู้ร่วมงานและเครือข่ายต่างประเทศ')}</p>
-            <div class="card-foot">
-              <a class="btn btn-cryo" href="https://wa.me/${esc(s.whatsapp_digits)}" target="_blank" rel="noopener">${esc(s.whatsapp)} ↗</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-code">HEADQUARTERS</div>
-            <h3>${bi('Chiang Mai Office', 'สำนักงานใหญ่ เชียงใหม่')}</h3>
+            <div class="card-code">ADDRESS</div>
+            <h3>${bi('Association Address', 'ที่อยู่สำนักงานใหญ่')}</h3>
             <p style="margin-bottom:14px;">${bi(s.address_en, s.address_th)}</p>
             <div class="card-foot">
               <a class="btn btn-outline" href="${esc(s.maps_url)}" target="_blank" rel="noopener">${bi('Open in Google Maps ↗', 'เปิดใน Google Maps ↗')}</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-code card-code-cryo">EMAIL</div>
+            <h3>${bi('Email', 'อีเมล')}</h3>
+            <p style="margin-bottom:14px;">${esc(s.email)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary" href="mailto:${esc(s.email)}">${bi('Send Email', 'ส่งอีเมล')}</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-code">WHATSAPP</div>
+            <h3>${bi('WhatsApp', 'WhatsApp')}</h3>
+            <p style="margin-bottom:14px;">${esc(s.whatsapp)}</p>
+            <div class="card-foot">
+              <a class="btn btn-cryo" href="https://wa.me/${esc(s.whatsapp_digits)}" target="_blank" rel="noopener">${bi('Message on WhatsApp ↗', 'ติดต่อทาง WhatsApp ↗')}</a>
             </div>
           </div>
         </div>
@@ -952,11 +1015,11 @@ function buildContactPage() {
 
   return renderLayout({
     activeNav: 'contact',
-    titleEn: 'Contact — HPA Thailand',
+    titleEn: 'Contact Us — HPA Thailand',
     titleTh: 'ติดต่อสมาคม — สทรร',
-    descEn: `Contact the Heat Pipe and Heat System Association (HPA), Chiang Mai, Thailand. Email: ${s.email}`,
+    descEn: `Contact Heat Pipe and Heat System Association (HPA), Chiang Mai, Thailand. Email: ${s.email}`,
     descTh: `ติดต่อสมาคมท่อความร้อนและระบบความร้อน (สทรร) เชียงใหม่ อีเมล ${s.email}`,
-    canonicalPath: '/contact/',
+    canonicalPath: '/contact-us/',
     content
   });
 }
@@ -968,44 +1031,40 @@ function writePage(relPath, html) {
 }
 
 function build() {
-  if (fs.existsSync(DIST_DIR)) {
-    fs.rmSync(DIST_DIR, { recursive: true, force: true });
-  }
+  if (fs.existsSync(DIST_DIR)) fs.rmSync(DIST_DIR, { recursive: true, force: true });
   ensureDir(DIST_DIR);
-
   copyDir(ASSETS_DIR, path.join(DIST_DIR, 'assets'));
 
   const pages = [
     ['index.html', buildHomePage(), '/'],
-    ['about/index.html', buildAboutPage(), '/about/'],
-    ['labs/index.html', buildLabsPage(), '/labs/'],
-    ['programs/index.html', buildProgramsPage(), '/programs/'],
+    ['about-us/index.html', buildAboutPage(), '/about-us/'],
+    ['stiswb-conference/index.html', buildStiswbOverviewPage(), '/stiswb-conference/'],
     ['stiswb-conference/proceedings/index.html', buildProceedingsPage(), '/stiswb-conference/proceedings/'],
+    ['stiswb-conference/statistics/index.html', buildStatisticsPage(), '/stiswb-conference/statistics/'],
+    ['stiswb-conference/awards-for-hs-stiswb/index.html', buildHsAwardsPage(), '/stiswb-conference/awards-for-hs-stiswb/'],
+    ['assca2026/index.html', buildAsscaPage(), '/assca2026/'],
+    ['stem-city-boardgame/index.html', buildStemCityPage(), '/stem-city-boardgame/'],
     ['membership/index.html', buildMembershipPage(), '/membership/'],
-    ['contact/index.html', buildContactPage(), '/contact/']
+    ['contact-us/index.html', buildContactPage(), '/contact-us/']
   ];
 
-  for (const [relPath, html] of pages) {
-    writePage(relPath, html);
-  }
+  for (const [relPath, html] of pages) writePage(relPath, html);
 
-  // Legacy Google Sites URL preservation via Cloudflare Pages _redirects
   const redirects = [
-    '# Preserve legacy heatpipethailand.org Google Sites URLs',
+    '# Preserve all legacy heatpipethailand.org URLs',
     '/home / 301',
-    '/about-us /about/ 301',
-    '/sakura-program /programs/#sakura 301',
-    '/contact-us /contact/ 301',
+    '/about /about-us/ 301',
+    '/contact /contact-us/ 301',
+    '/stiswb-conference/stiswb-conference /stiswb-conference/ 301',
+    '/high-school-stiswb /stiswb-conference/#hs-stiswb 301',
+    '/stiswb-conference/high-school-stiswb /stiswb-conference/#hs-stiswb 301',
+    '/stiswb-conference/registration /stiswb-conference/ 301',
     '/registration /membership/ 301',
-    '/stiswb-conference /programs/#stiswb 301',
-    '/stiswb-conference/stiswb-conference /programs/#stiswb 301',
-    '/high-school-stiswb /programs/#hs-stiswb 301',
-    '/stiswb-conference/high-school-stiswb /programs/#hs-stiswb 301',
+    '/sakura-program / 301',
     ''
   ].join('\n');
   fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirects, 'utf8');
 
-  // Sitemap & robots.txt
   const baseUrl = siteData.site.base_url;
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1013,11 +1072,9 @@ ${pages.map(([, , urlPath]) => `  <url><loc>${baseUrl}${urlPath}</loc></url>`).j
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`, 'utf8');
 
-  const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`;
-  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
-
-  console.log(`Built ${pages.length} bilingual pages + assets + _redirects + sitemap.xml into dist/`);
+  console.log(`Built ${pages.length} bilingual pages faithfully matching original heatpipethailand.org`);
 }
 
 build();
