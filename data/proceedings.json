@@ -1,0 +1,30 @@
+{
+  "note_en": "Official archive of past conference editions organized by the Heat Pipe and Heat System Association (HPA) and its academic network. Direct downloadable PDF volumes will be linked progressively in the archive migration phase.",
+  "note_th": "คลังข้อมูลการประชุมวิชาการย้อนหลังของสมาคมท่อความร้อนและระบบความร้อน (สทรร) และเครือข่ายวิชาการ โดยลิงก์ดาวน์โหลดไฟล์ PDF เต็มรูปแบบของแต่ละปีกำลังทยอยย้ายและเชื่อมต่อให้ครบถ้วน",
+  "stiswb": [
+    { "edition": "19th", "year": 2027, "location": "Kumamoto, Japan", "venue": "Kumamoto-jo Hall", "status": "upcoming", "url": "https://stiswb.pages.dev/" },
+    { "edition": "18th", "year": 2026, "location": "Tsukuba, Japan", "venue": "Tsukuba International Congress Center", "status": "published", "url": null },
+    { "edition": "17th", "year": 2025, "location": "Taoyuan & Taipei, Taiwan", "venue": "", "status": "published", "url": null },
+    { "edition": "16th", "year": 2024, "location": "Nha Trang, Vietnam", "venue": "Nha Trang University", "status": "published", "url": null },
+    { "edition": "15th", "year": 2023, "location": "Luang Prabang, Laos", "venue": "", "status": "published", "url": null },
+    { "edition": "14th", "year": 2022, "location": "Pakse, Laos", "venue": "", "status": "published", "url": null },
+    { "edition": "13th", "year": 2021, "location": "Online", "venue": "Virtual Conference", "status": "published", "url": null },
+    { "edition": "12th", "year": 2020, "location": "Online", "venue": "Virtual Conference", "status": "published", "url": null },
+    { "edition": "11th", "year": 2019, "location": "Malaysia & Singapore", "venue": "Universiti Teknologi Malaysia", "status": "published", "url": null },
+    { "edition": "10th", "year": 2018, "location": "Vientiane, Laos", "venue": "Don Chan Palace Hotel & Convention", "status": "published", "url": null },
+    { "edition": "9th", "year": 2017, "location": "Kunming, China", "venue": "Kunming University of Science and Technology", "status": "published", "url": null },
+    { "edition": "8th", "year": 2016, "location": "Yangon, Myanmar", "venue": "", "status": "published", "url": null },
+    { "edition": "7th", "year": 2015, "location": "Nakhon Pathom, Thailand", "venue": "", "status": "published", "url": null },
+    { "edition": "6th", "year": 2014, "location": "Siem Reap, Cambodia", "venue": "Apsara Angkor Resort & Conference", "status": "published", "url": null },
+    { "edition": "5th", "year": 2013, "location": "Luang Prabang, Laos", "venue": "The Grand Luang Prabang Hotel & Resort", "status": "published", "url": null },
+    { "edition": "4th", "year": 2012, "location": "Pattaya, Thailand", "venue": "The Zign Hotel", "status": "published", "url": null },
+    { "edition": "3rd", "year": 2011, "location": "Da Nang, Vietnam", "venue": "The University of Danang", "status": "published", "url": null },
+    { "edition": "2nd", "year": 2010, "location": "Quang Binh, Vietnam", "venue": "Quang Binh University", "status": "published", "url": null },
+    { "edition": "1st", "year": 2009, "location": "Khon Kaen, Thailand", "venue": "Pullman Raja Orchid Hotel", "status": "published", "url": null }
+  ],
+  "hs_stiswb": [
+    { "edition": "3rd", "year": 2027, "location": "Kumamoto, Japan", "venue": "Kumamoto-jo Hall · 16–19 June 2027", "status": "upcoming", "url": "https://stiswb.pages.dev/hs.html" },
+    { "edition": "2nd", "year": 2026, "location": "Tsukuba, Japan", "venue": "Tsukuba International Congress Center · 14–17 June 2026", "status": "published", "url": null },
+    { "edition": "1st", "year": 2025, "location": "Taipei, Taiwan", "venue": "20–23 July 2025", "status": "published", "url": null }
+  ]
+}

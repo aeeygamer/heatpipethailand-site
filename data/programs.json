@@ -1,0 +1,123 @@
+{
+  "heatpipe_labs": {
+    "url": "https://heatpipe-labs.pages.dev/",
+    "badge_en": "LIVE ENGINEERING PLATFORM · FREE PUBLIC ACCESS",
+    "badge_th": "แพลตฟอร์มวิศวกรรมออนไลน์ · เปิดใช้งานฟรีไม่ต้องลงทะเบียน",
+    "title_en": "Heat Pipe Labs",
+    "title_th": "Heat Pipe Labs — ห้องปฏิบัติการเสมือนท่อความร้อน",
+    "desc_en": "An open browser-based engineering workbench built on ESDU thermal resistance methodology. Explore 3D orientation trials, interactive Z1–Z10 resistance circuits, 6-step SI calculation traces, bounded discrete-grid design optimization, and teaching/research benchmarking — with CSV/JSON export and PDF print reports.",
+    "desc_th": "ชุดเครื่องมือวิศวกรรมท่อความร้อนออนไลน์บนเบราว์เซอร์ พัฒนาตามหลักการคำนวณความต้านทานความร้อนมาตรฐาน ESDU รองรับภาพตัดขวาง 3 มิติและการทดลองปรับมุมเอียง วงจรความต้านทานความร้อน Z1–Z10 แบบโต้ตอบ ขั้นตอนการคำนวณละเอียด 6 ขั้น การออกแบบออปติไมซ์ และห้องวิจัย/ใบงานการสอน พร้อมส่งออก CSV/JSON และพิมพ์รายงาน PDF",
+    "highlights": [
+      { "en": "Interactive 3D Cutaway & Orientation Trial", "th": "ภาพตัดขวาง 3 มิติและทดลองวางมุมท่อ" },
+      { "en": "Linked Thermal Map & Z1–Z10 Resistance Circuit", "th": "แผนที่ความร้อนเชื่อมโยงวงจรความต้านทาน Z1–Z10" },
+      { "en": "CSV / JSON Export & Print-Ready PDF Reports", "th": "ส่งออกข้อมูล CSV / JSON และพิมพ์รายงาน PDF" },
+      { "en": "5-Language Interface (EN / TH / JA / ZH)", "th": "รองรับ 5 ภาษา (ไทย อังกฤษ ญี่ปุ่น จีน)" }
+    ],
+    "modules": [
+      {
+        "code": "ESDU 81038 + 80017",
+        "title_en": "Thermosyphon Lab",
+        "title_th": "ห้องทดลองเทอร์โมไซฟอน (Thermosyphon Lab)",
+        "desc_en": "Simulate two-phase closed thermosyphons across inclination angles and evaporator fill fractions, inspect operating limits, and run virtual parameter sweeps.",
+        "desc_th": "จำลองการทำงานของเทอร์โมไซฟอนสองสถานะ ปรับมุมเอียงและอัตราส่วนสารทำงาน ตรวจสอบขีดจำกัดการทำงาน และทดลองกวาดค่าตัวแปรเสมือนจริง",
+        "url": "https://heatpipe-labs.pages.dev/thermosyphon-lab/"
+      },
+      {
+        "code": "ESDU 79012 + 79013 + 80017",
+        "title_en": "Wick Heat Pipe Lab",
+        "title_th": "ห้องทดลองท่อความร้อนแบบมีไส้ (Wick Heat Pipe Lab)",
+        "desc_en": "Evaluate capillary-driven wick heat pipes with thermal resistance breakdown, 6-step transparent calculation traces, and full operating-limit diagnostics.",
+        "desc_th": "วิเคราะห์ท่อความร้อนแบบมีไส้ซินเตอร์และตะแกรง แสดงสัดส่วนความต้านทานความร้อนแต่ละจุด พร้อมการตรวจสอบขีดจำกัดการทำงานครบถ้วน",
+        "url": "https://heatpipe-labs.pages.dev/wick-heat-pipe-lab/"
+      },
+      {
+        "code": "DISCRETE-GRID OPTIMIZER",
+        "title_en": "Design Optimization",
+        "title_th": "การออกแบบและออปติไมซ์ (Design Optimization)",
+        "desc_en": "Run bounded discrete-grid searches to minimize external envelope volume or maximize predicted heat duty under fixed fluid temperatures and model checks.",
+        "desc_th": "ค้นหาขนาดและรูปทรงท่อความร้อนที่เหมาะสมที่สุด เพื่อลดปริมาตรหรือเพิ่มอัตราการถ่ายเทความร้อนสูงสุดภายใต้เงื่อนไขการทำงานจริง",
+        "url": "https://heatpipe-labs.pages.dev/design-optimization/"
+      },
+      {
+        "code": "BENCHMARK & WORKSHEETS",
+        "title_en": "Teaching & Research Studio",
+        "title_th": "สตูดิโอการสอนและงานวิจัย (Research Studio)",
+        "desc_en": "Generate controlled virtual lab worksheets with instructor answer tables and benchmark your measured experimental CSV datasets against the ESDU kernel.",
+        "desc_th": "สร้างใบงานปฏิบัติการเสมือนพร้อมเฉลยสำหรับผู้สอน และเปรียบเทียบข้อมูลผลการทดลองจริง (CSV) กับแบบจำลองมาตรฐาน ESDU",
+        "url": "https://heatpipe-labs.pages.dev/research-studio/"
+      }
+    ]
+  },
+  "conferences": [
+    {
+      "id": "stiswb",
+      "tag_en": "ANNUAL INTERNATIONAL CONFERENCE · 19TH EDITION",
+      "tag_th": "การประชุมวิชาการนานาชาติประจำปี · ครั้งที่ 19",
+      "acronym": "STISWB 2027",
+      "title_en": "The 19th International Conference on Science, Technology and Innovation for Sustainable Well-Being",
+      "title_th": "การประชุมวิชาการนานาชาติด้านวิทยาศาสตร์ เทคโนโลยี และนวัตกรรมเพื่อความเป็นอยู่อย่างยั่งยืน ครั้งที่ 19 (STISWB 2027)",
+      "dates_en": "16–19 June 2027",
+      "dates_th": "16–19 มิถุนายน 2570 (2027)",
+      "venue_en": "Kumamoto-jo Hall · Kumamoto, Japan",
+      "venue_th": "Kumamoto-jo Hall · เมืองคุมาโมโตะ ประเทศญี่ปุ่น",
+      "desc_en": "HPA's flagship interdisciplinary conference for researchers, engineers, academics, and practitioners. Selected full papers are expected to be invited for peer-reviewed publication in the International Energy Journal (IEJ — Scopus & Web of Science ESCI).",
+      "desc_th": "เวทีประชุมวิชาการนานาชาติประจำปีที่จัดโดยสมาคมฯ สำหรับนักวิจัย วิศวกร คณาจารย์ และผู้เชี่ยวชาญ บทความฉบับเต็มที่ผ่านการคัดเลือกมีโอกาสได้รับเชิญตีพิมพ์ในวารสาร International Energy Journal (IEJ — ฐานข้อมูล Scopus และ Web of Science ESCI)",
+      "url": "https://stiswb.pages.dev/",
+      "cta_en": "Visit STISWB 2027 Portal",
+      "cta_th": "เข้าสู่เว็บไซต์ STISWB 2027"
+    },
+    {
+      "id": "hs-stiswb",
+      "tag_en": "INTERNATIONAL HIGH SCHOOL FORUM · 3RD EDITION",
+      "tag_th": "เวทีประชุมวิชาการนานาชาติระดับมัธยมปลาย · ครั้งที่ 3",
+      "acronym": "HS-STISWB 2027",
+      "title_en": "The 3rd International Conference for High School Students on Science, Technology and Innovation for Sustainable Well-Being",
+      "title_th": "การประชุมวิชาการนานาชาติสำหรับนักเรียนมัธยมศึกษาตอนปลาย ครั้งที่ 3 (HS-STISWB 2027)",
+      "dates_en": "16–19 June 2027",
+      "dates_th": "16–19 มิถุนายน 2570 (2027)",
+      "venue_en": "Kumamoto-jo Hall · Kumamoto, Japan",
+      "venue_th": "Kumamoto-jo Hall · เมืองคุมาโมโตะ ประเทศญี่ปุ่น",
+      "desc_en": "A dedicated international academic stage for high school students and teacher advisors to present STEM & innovation projects in English, earn an International Certificate of Presentation, and engage in university visits in Japan.",
+      "desc_th": "เวทีนำเสนอโครงงานวิทยาศาสตร์และนวัตกรรมระดับนานาชาติสำหรับนักเรียนมัธยมศึกษาตอนปลายและครูที่ปรึกษา ฝึกประสบการณ์นำเสนอเป็นภาษาอังกฤษ รับเกียรติบัตรระดับนานาชาติ และทัศนศึกษาดูงานมหาวิทยาลัยในประเทศญี่ปุ่น",
+      "url": "https://stiswb.pages.dev/hs.html",
+      "cta_en": "Visit HS-STISWB 2027 Portal",
+      "cta_th": "เข้าสู่เว็บไซต์ HS-STISWB 2027"
+    }
+  ],
+  "international_programs": [
+    {
+      "id": "sakura",
+      "code": "JAPAN EXCHANGE",
+      "title_en": "Sakura Science Exchange Program",
+      "title_th": "โครงการแลกเปลี่ยน Sakura Science Exchange Program",
+      "desc_en": "International academic and student exchange collaboration connecting Thai students, faculty, and young researchers with partner laboratories and universities in Japan to broaden hands-on research exposure in thermal science and engineering.",
+      "desc_th": "โครงการความร่วมมือแลกเปลี่ยนทางวิชาการและนักศึกษากับสถาบันและห้องปฏิบัติการชั้นนำในประเทศญี่ปุ่น เพื่อเปิดโอกาสให้นักเรียน นักศึกษา คณาจารย์ และนักวิจัยไทยได้เรียนรู้และแลกเปลี่ยนประสบการณ์วิจัยเชิงลึก"
+    },
+    {
+      "id": "assca",
+      "code": "CRYOGENICS & ACCELERATORS",
+      "title_en": "ASSCA — Asian School on Superconducting and Cryogenics for Accelerators",
+      "title_th": "โครงการ ASSCA (Asian School on Superconducting and Cryogenics for Accelerators)",
+      "desc_en": "HPA coordinates Thailand's participation in ASSCA (including the 7th edition, ASSCA 2026 at Korea University), bringing together Thai universities and national research institutes — Chiang Mai University, Silpakorn University, Naresuan University, RMUTL, and SLRI.",
+      "desc_th": "สมาคมฯ ทำหน้าที่ประสานงานคณะผู้แทนประเทศไทยเข้าร่วมโรงเรียนฝึกอบรมระดับนานาชาติด้านตัวนำยิ่งยวดและความเย็นยิ่งยวดสำหรับเครื่องเร่งอนุภาค (เช่น ASSCA 2026 ครั้งที่ 7 ณ Korea University) ร่วมกับเครือข่าย มช. ศิลปากร นเรศวร มทร.ล้านนา และสถาบันวิจัยแสงซินโครตรอน (SLRI)"
+    }
+  ],
+  "outreach_services": [
+    {
+      "id": "stem-city",
+      "code": "STEM OUTREACH",
+      "title_en": "Stem City Boardgame",
+      "title_th": "สื่อการเรียนรู้ Stem City Boardgame",
+      "desc_en": "An interactive STEM education boardgame supported by HPA with downloadable manuals, game rules, and classroom materials designed to help high school students and teachers explore science and engineering concepts through play.",
+      "desc_th": "บอร์ดเกมเสริมทักษะสะเต็มศึกษาที่สมาคมฯ สนับสนุน พร้อมคู่มือ กติกา และสื่อประกอบการสอนสำหรับนักเรียนมัธยมปลายและครูผู้สอน เพื่อจุดประกายการเรียนรู้ด้านวิทยาศาสตร์และวิศวกรรมอย่างสนุกสนาน"
+    },
+    {
+      "id": "training",
+      "code": "INDUSTRY & WORKSHOPS",
+      "title_en": "Professional Training & Technical Consulting",
+      "title_th": "การอบรมเชิงปฏิบัติการและบริการที่ปรึกษาทางวิศวกรรม",
+      "desc_en": "Specialized engineering workshops and expert consulting on heat pipe design, industrial heat exchangers, thermal analysis, and energy management for government agencies, universities, and private industry.",
+      "desc_th": "จัดอบรมเชิงปฏิบัติการเฉพาะทางและให้บริการคำปรึกษาเชิงวิศวกรรมด้านการออกแบบท่อความร้อน เครื่องแลกเปลี่ยนความร้อนอุตสาหกรรม การวิเคราะห์ระบบความร้อน และการจัดการพลังงานสำหรับภาครัฐและเอกชน"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "site": {
+    "domain": "heatpipethailand.org",
+    "base_url": "https://heatpipethailand.pages.dev",
+    "founded": "2022",
+    "founded_th": "2565",
+    "short_en": "HPA Thailand",
+    "short_th": "สทรร",
+    "name_en": "Heat Pipe and Heat System Association",
+    "name_full_en": "Heat Pipe and Heat System Association, Thailand",
+    "name_th": "สมาคมท่อความร้อนและระบบความร้อน",
+    "name_full_th": "สมาคมท่อความร้อนและระบบความร้อน (สทรร)",
+    "email": "heatpipethailand@hotmail.com",
+    "whatsapp": "+66 81 954 9688",
+    "whatsapp_digits": "66819549688",
+    "address_en": "82 Chang Phueak Road, Si Phum, Mueang Chiang Mai, Chiang Mai 50200, Thailand",
+    "address_th": "82 ถนนช้างเผือก ตำบลศรีภูมิ อำเภอเมืองเชียงใหม่ จังหวัดเชียงใหม่ 50200 ประเทศไทย",
+    "maps_url": "https://maps.google.com/?q=82+Chang+Phueak+Rd,+Si+Phum,+Mueang+Chiang+Mai,+Chiang+Mai+50200,+Thailand"
+  },
+  "nav": [
+    { "id": "home", "href": "/", "en": "Home", "th": "หน้าแรก" },
+    { "id": "about", "href": "/about/", "en": "About", "th": "เกี่ยวกับสมาคม" },
+    { "id": "labs", "href": "/labs/", "en": "Heat Pipe Labs", "th": "ห้องปฏิบัติการเสมือน" },
+    { "id": "programs", "href": "/programs/", "en": "Programs", "th": "งานประชุมและโครงการ" },
+    { "id": "proceedings", "href": "/stiswb-conference/proceedings/", "en": "Proceedings", "th": "คลังเอกสาร" },
+    { "id": "contact", "href": "/contact/", "en": "Contact", "th": "ติดต่อ" }
+  ],
+  "hero": {
+    "kicker_en": "EST. 2022 · CHIANG MAI, THAILAND · NON-PROFIT ENGINEERING SOCIETY",
+    "kicker_th": "ก่อตั้ง พ.ศ. 2565 · เชียงใหม่ · สมาคมวิชาชีพวิศวกรรมไม่แสวงหากำไร",
+    "title_en": "Advancing Heat Pipe Science & Thermal Energy Systems",
+    "title_th": "ขับเคลื่อนวิทยาศาสตร์ท่อความร้อนและระบบพลังงานความร้อนสู่อนาคต",
+    "subtitle_en": "Thailand's non-profit professional society connecting academia, researchers, engineers, and industry to pioneer two-phase heat transfer, thermal management, and sustainable energy innovation.",
+    "subtitle_th": "สมาคมวิชาชีพด้านท่อความร้อนและระบบความร้อนแห่งประเทศไทย ศูนย์กลางเชื่อมโยงนักวิชาการ นักวิจัย วิศวกร และภาคอุตสาหกรรม เพื่อยกระดับเทคโนโลยีการถ่ายเทความร้อนและการจัดการพลังงานอย่างยั่งยืน",
+    "cta_primary_en": "Launch Heat Pipe Labs",
+    "cta_primary_th": "เข้าใช้งาน Heat Pipe Labs",
+    "cta_primary_href": "/labs/",
+    "cta_secondary_en": "Explore Conferences & Programs",
+    "cta_secondary_th": "ดูงานประชุมและโครงการสากล",
+    "cta_secondary_href": "/programs/",
+    "metrics": [
+      { "value": "2022", "en": "Established in Thailand", "th": "ปีที่จดทะเบียนก่อตั้ง (พ.ศ. 2565)" },
+      { "value": "4", "en": "Interactive ESDU Virtual Labs", "th": "โมดูลห้องปฏิบัติการเสมือน ESDU" },
+      { "value": "19th", "en": "STISWB Conference Series", "th": "งานประชุมนานาชาติ STISWB" },
+      { "value": "5", "en": "Core Thermal Focus Areas", "th": "สาขาความเชี่ยวชาญหลัก" }
+    ]
+  },
+  "vision_mission": {
+    "summary_en": "The Heat Pipe and Heat System Association (HPA) was established in 2022 as Thailand's premier non-profit professional organization dedicated to the advancement of heat pipe technology, thermal management, and energy systems. The association serves as a central hub connecting academics, engineers, researchers, and industry professionals to drive innovation, foster research, and promote practical industrial and societal applications.",
+    "summary_th": "สมาคมท่อความร้อนและระบบความร้อน (สทรร) ก่อตั้งขึ้นในปี พ.ศ. 2565 ในฐานะองค์กรวิชาชีพไม่แสวงหากำไรชั้นนำของประเทศไทย เพื่อส่งเสริมความก้าวหน้าด้านเทคโนโลยีท่อความร้อน การจัดการความร้อน และระบบพลังงาน ทำหน้าที่เป็นศูนย์กลางเชื่อมโยงนักวิชาการ วิศวกร นักวิจัย และภาคอุตสาหกรรม เพื่อผลักดันงานวิจัย นวัตกรรม และการประยุกต์ใช้จริงเพื่อการพัฒนาอย่างยั่งยืน",
+    "vision_en": "To be a leading national and regional organization, recognized internationally for excellence in the science and technology of heat pipes and energy systems, and to serve as a distinguished center for knowledge and innovation.",
+    "vision_th": "เป็นองค์กรชั้นนำระดับชาติและระดับภูมิภาคที่ได้รับการยอมรับในระดับสากลด้านความเป็นเลิศทางวิทยาศาสตร์และเทคโนโลยีท่อความร้อนและระบบพลังงาน และเป็นศูนย์กลางองค์ความรู้และนวัตกรรมที่โดดเด่น",
+    "missions": [
+      {
+        "code": "01",
+        "en": "Foster and support research and development to create new innovations and thermal technologies.",
+        "th": "ส่งเสริมและสนับสนุนการวิจัยและพัฒนา เพื่อสร้างสรรค์นวัตกรรมและเทคโนโลยีด้านความร้อนใหม่ๆ"
+      },
+      {
+        "code": "02",
+        "en": "Build a strong collaborative network among academia, industry, and government agencies.",
+        "th": "สร้างเครือข่ายความร่วมมือที่เข้มแข็งระหว่างสถาบันการศึกษา ภาคอุตสาหกรรม และหน่วยงานภาครัฐ"
+      },
+      {
+        "code": "03",
+        "en": "Elevate professional standards and enhance the capabilities of engineering personnel.",
+        "th": "ยกระดับมาตรฐานวิชาชีพและพัฒนาศักยภาพบุคลากรในสาขาที่เกี่ยวข้อง"
+      },
+      {
+        "code": "04",
+        "en": "Disseminate and exchange knowledge through national and international academic activities.",
+        "th": "เผยแพร่และแลกเปลี่ยนองค์ความรู้ผ่านกิจกรรมทางวิชาการทั้งในและต่างประเทศ"
+      },
+      {
+        "code": "05",
+        "en": "Provide academic and technical consulting services to support optimal technology application.",
+        "th": "ให้บริการวิชาการและคำปรึกษาเชิงเทคนิค เพื่อสนับสนุนการประยุกต์ใช้เทคโนโลยีอย่างมีประสิทธิภาพสูงสุด"
+      }
+    ],
+    "objectives": [
+      {
+        "title_en": "Professional Advancement",
+        "title_th": "ความก้าวหน้าทางวิชาชีพ",
+        "desc_en": "Support and promote professional excellence, including research and development across thermal engineering disciplines.",
+        "desc_th": "ส่งเสริมความเป็นเลิศทางวิชาชีพ รวมถึงการวิจัยและพัฒนาในศาสตร์วิศวกรรมความร้อน"
+      },
+      {
+        "title_en": "Knowledge Hub",
+        "title_th": "ศูนย์กลางองค์ความรู้",
+        "desc_en": "Act as a central repository for research and development data, communicating knowledge to members and the public.",
+        "desc_th": "เป็นคลังข้อมูลการวิจัยและพัฒนา พร้อมถ่ายทอดองค์ความรู้สู่สมาชิกและสาธารณชน"
+      },
+      {
+        "title_en": "Technical Services",
+        "title_th": "บริการวิชาการและที่ปรึกษา",
+        "desc_en": "Provide academic services and technical consultation to educational institutions, enterprises, and industrial plants.",
+        "desc_th": "ให้บริการวิชาการและคำปรึกษาเชิงวิศวกรรมแก่สถาบันการศึกษา องค์กร และภาคอุตสาหกรรม"
+      },
+      {
+        "title_en": "Events & Academic Forums",
+        "title_th": "การประชุมและอบรมวิชาการ",
+        "desc_en": "Organize international conferences, practical workshops, and seminars for continuous professional development.",
+        "desc_th": "จัดการประชุมวิชาการนานาชาติ การอบรมเชิงปฏิบัติการ และสัมมนาเพื่อพัฒนาบุคลากร"
+      },
+      {
+        "title_en": "Public Benefit & Integrity",
+        "title_th": "ประโยชน์สาธารณะและธรรมาภิบาล",
+        "desc_en": "Operate strictly for non-profit public benefit purposes without political affiliation under a four-year elected Executive Board.",
+        "desc_th": "ดำเนินงานเพื่อสาธารณประโยชน์โดยไม่แสวงหากำไรและไม่เกี่ยวข้องกับการเมือง บริหารโดยคณะกรรมการวาระ 4 ปี"
+      }
+    ]
+  },
+  "focus_areas": [
+    {
+      "code": "HP-01",
+      "en": "Heat Pipe Technology",
+      "th": "เทคโนโลยีท่อความร้อน",
+      "desc_en": "Two-phase closed thermosyphons, sintered/mesh wick heat pipes, pulsating heat pipes, and phase-change heat exchangers.",
+      "desc_th": "เทอร์โมไซฟอนแบบสองสถานะ ท่อความร้อนแบบไส้ซินเตอร์และตะแกรง ท่อความร้อนแบบสั่น และเครื่องแลกเปลี่ยนความร้อนแบบเปลี่ยนสถานะ"
+    },
+    {
+      "code": "TM-02",
+      "en": "Thermal Management Systems",
+      "th": "ระบบการจัดการความร้อน",
+      "desc_en": "High-flux electronics cooling, battery thermal regulation, cryogenics, and industrial waste-heat recovery.",
+      "desc_th": "การระบายความร้อนอิเล็กทรอนิกส์กำลังสูง การควบคุมอุณหภูมิแบตเตอรี่ วิศวกรรมความเย็นยิ่งยวด และการนำความร้อนทิ้งกลับมาใช้ใหม่"
+    },
+    {
+      "code": "ES-03",
+      "en": "Energy Systems",
+      "th": "ระบบพลังงาน",
+      "desc_en": "Sustainable thermal power cycles, renewable solar-thermal integration, and high-efficiency heat transport architecture.",
+      "desc_th": "วัฏจักรพลังงานความร้อนอย่างยั่งยืน การบูรณาการพลังงานแสงอาทิตย์ความร้อน และระบบส่งถ่ายความร้อนประสิทธิภาพสูง"
+    },
+    {
+      "code": "EM-04",
+      "en": "Energy Management",
+      "th": "การจัดการพลังงาน",
+      "desc_en": "System-level energy auditing, pinch analysis, thermal process optimization, and industrial decarbonization strategies.",
+      "desc_th": "การตรวจวิเคราะห์พลังงานระดับระบบ การออกแบบให้เกิดประสิทธิภาพสูงสุด และแนวทางลดการปล่อยคาร์บอนในภาคอุตสาหกรรม"
+    },
+    {
+      "code": "CS-05",
+      "en": "Related Control Systems",
+      "th": "ระบบควบคุมที่เกี่ยวข้อง",
+      "desc_en": "Precision instrumentation, smart thermal sensing, automated experimental rigs, and real-time thermal control loops.",
+      "desc_th": "เครื่องมือวัดความแม่นยำสูง ระบบเซนเซอร์ตรวจวัดความร้อนอัจฉริยะ และวงจรควบคุมระบบความร้อนอัตโนมัติ"
+    }
+  ],
+  "ui": {
+    "menu_en": "Menu",
+    "menu_th": "เมนู",
+    "close_en": "Close",
+    "close_th": "ปิด",
+    "open_external_en": "Open portal",
+    "open_external_th": "เปิดเว็บไซต์",
+    "learn_more_en": "Learn more",
+    "learn_more_th": "ดูรายละเอียด",
+    "footer_org_en": "Heat Pipe and Heat System Association (HPA), Thailand. Non-profit professional society established in 2022.",
+    "footer_org_th": "สมาคมท่อความร้อนและระบบความร้อน (สทรร) องค์กรวิชาชีพไม่แสวงหากำไร ก่อตั้ง พ.ศ. 2565",
+    "footer_nav_en": "Navigation",
+    "footer_nav_th": "เมนูหลัก",
+    "footer_ecosystem_en": "HPA Ecosystem",
+    "footer_ecosystem_th": "แพลตฟอร์มและงานประชุม",
+    "footer_contact_en": "Headquarters & Contact",
+    "footer_contact_th": "สำนักงานใหญ่และช่องทางติดต่อ"
+  }
+}
