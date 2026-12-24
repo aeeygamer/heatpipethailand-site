@@ -363,8 +363,8 @@ function buildHomePage() {
             <div class="kicker kicker-light">${bi('UPCOMING EVENTS', 'กิจกรรมที่กำลังจะจัดขึ้น')}</div>
             <h2>${bi('Upcoming International Conferences', 'งานประชุมวิชาการนานาชาติที่กำลังจะมาถึง')}</h2>
             <p class="section-lead">${bi(
-              'Organized by the Heat Pipe and Heat System Association, Thailand. Each conference has its own dedicated website.',
-              'จัดโดยสมาคมท่อความร้อนและระบบความร้อน ประเทศไทย โดยแยกเว็บไซต์ของแต่ละงานอย่างชัดเจน'
+              'Organized by the Heat Pipe and Heat System Association (HPA), Thailand, in collaboration with partner higher education institutions in Thailand and abroad. Each conference has its own dedicated website.',
+              'ภายใต้การดำเนินงานของสมาคมท่อความร้อนและระบบความร้อน (Heat Pipe and Heat System Association: HPA) ประเทศไทย ร่วมกับเครือข่ายสถาบันอุดมศึกษาทั้งในและต่างประเทศ โดยแยกเว็บไซต์ของแต่ละงานอย่างชัดเจน'
             )}</p>
           </div>
           <a class="btn btn-outline" href="/stiswb-conference/proceedings/">${bi('Past Proceedings & Statistics →', 'คลัง Proceedings และสถิติ →')}</a>
