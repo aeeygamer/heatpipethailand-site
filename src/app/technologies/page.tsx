@@ -11,6 +11,7 @@ import {
   Factory,
   Flame,
   Rocket,
+  ShieldCheck,
   Snowflake,
   Table2,
   Thermometer,
@@ -28,26 +29,50 @@ export default function TechnologiesPage() {
   const { lang } = useLanguage();
   const isTh = lang === 'th';
 
+  const coreBenefits = [
+    {
+      icon: Zap,
+      title: isTh ? 'ถ่ายเทความร้อนสูงมากโดยไม่ใช้พลังงานไฟฟ้า' : 'Passive, Zero-Power Operation',
+      desc: isTh
+        ? 'ทำงานแบบพาสซีฟด้วยความร้อนแฝงของการเปลี่ยนสถานะ ไม่มีปั๊มหรือชิ้นส่วนเคลื่อนไหว จึงประหยัดพลังงานและอายุการใช้งานยาวนาน'
+        : 'Driven purely by latent heat of phase change with no mechanical pumps or moving parts, ensuring high reliability and energy efficiency.',
+    },
+    {
+      icon: Thermometer,
+      title: isTh ? 'กระจายอุณหภูมิสม่ำเสมอ ลดจุดร้อนเฉพาะจุด' : 'Near-Isothermal Temperature Uniformity',
+      desc: isTh
+        ? 'ลดความแตกต่างของอุณหภูมิระหว่างแหล่งความร้อนกับจุดระบายความร้อน ช่วยยืดอายุอุปกรณ์อิเล็กทรอนิกส์และแบตเตอรี่'
+        : 'Minimizes temperature gradients across devices, protecting sensitive electronics, batteries, and precision systems from hotspots.',
+    },
+    {
+      icon: ShieldCheck,
+      title: isTh ? 'ปรับใช้ได้ตั้งแต่ไมโครชิปจนถึงโรงงานและอวกาศ' : 'Scalable from Microchips to Space & Industry',
+      desc: isTh
+        ? 'เลือกโครงสร้างและสารทำงานให้เหมาะกับขนาดและช่วงอุณหภูมิได้หลากหลาย ตั้งแต่อุปกรณ์พกพาจนถึงระบบพลังงานขนาดใหญ่'
+        : 'Adaptable across form factors and operating temperature regimes—from ultrathin mobile electronics to industrial boilers and satellites.',
+    },
+  ];
+
   const applications = [
     {
       icon: Cpu,
       accent: 'from-sky-500 to-cyan-500',
       iconBg: 'bg-sky-100 text-sky-700',
       tags: ['HP', 'VC', 'LHP'],
-      title: isTh ? 'ศูนย์ข้อมูล AI และอิเล็กทรอนิกส์ความหนาแน่นสูง' : 'AI Data Centers & High-Flux Electronics',
+      title: isTh ? 'ศูนย์ข้อมูล AI และอิเล็กทรอนิกส์' : 'Electronics & AI Data Centers',
       desc: isTh
-        ? 'ลดจุดร้อนเฉพาะจุด (Hotspot) บนชิป GPU/CPU, เซิร์ฟเวอร์, โคมไฟ LED กำลังสูง และอุปกรณ์โทรคมนาคม 5G'
-        : 'Spreading concentrated heat flux from AI/GPU chips, server blades, high-power LEDs, and 5G telecom hardware.',
+        ? 'ระบายความร้อนชิปประมวลผล GPU/CPU, โน้ตบุ๊ก, สมาร์ตโฟน, เซิร์ฟเวอร์, โคมไฟ LED กำลังสูง และอุปกรณ์สื่อสาร 5G'
+        : 'Cooling AI/GPU processors, laptops, smartphones, server blades, high-power LEDs, and 5G telecom hardware.',
     },
     {
       icon: BatteryCharging,
       accent: 'from-emerald-500 to-teal-500',
       iconBg: 'bg-emerald-100 text-emerald-700',
       tags: ['PHP', 'HP', 'VC'],
-      title: isTh ? 'แบตเตอรี่รถ EV และอิเล็กทรอนิกส์กำลัง' : 'EV Batteries & Power Electronics',
+      title: isTh ? 'ยานยนต์ไฟฟ้า (EV) และระบบกำลัง' : 'EV Batteries & Power Systems',
       desc: isTh
-        ? 'ควบคุมอุณหภูมิเซลล์แบตเตอรี่ให้สม่ำเสมอ เพิ่มความปลอดภัยและอายุการใช้งาน พร้อมระบายความร้อนโมดูล IGBT/Inverter'
-        : 'Maintaining uniform battery pack temperatures and cooling high-current traction inverters and IGBT modules.',
+        ? 'รักษาอุณหภูมิเซลล์แบตเตอรี่ให้สม่ำเสมอ เพิ่มความปลอดภัยและอายุใช้งาน พร้อมระบายความร้อนอินเวอร์เตอร์และโมดูลกำลัง'
+        : 'Keeping EV battery cells thermally uniform for safety and longevity, while cooling inverters and power electronics.',
     },
     {
       icon: Rocket,
@@ -56,39 +81,39 @@ export default function TechnologiesPage() {
       tags: ['LHP', 'HP', 'PHP'],
       title: isTh ? 'อวกาศ ดาวเทียม และอากาศยาน' : 'Aerospace & Satellite Thermal Control',
       desc: isTh
-        ? 'ทำงานโดยไม่ต้องใช้ปั๊มไฟฟ้า ไม่มีชิ้นส่วนเคลื่อนไหว ทนทานต่อสภาวะไร้น้ำหนักและส่งความร้อนสู่แผงรังสีระยะไกล'
-        : 'Passive, zero-moving-parts thermal buses operating in microgravity to transport heat from payloads to radiators.',
+        ? 'ส่งถ่ายความร้อนจากอุปกรณ์ดาวเทียมไปยังแผงรังสีในสภาวะไร้น้ำหนักได้อย่างเสถียรโดยไม่ต้องบำรุงรักษา'
+        : 'Reliable, maintenance-free heat transport from spacecraft payloads to space radiators in microgravity.',
     },
     {
       icon: Factory,
       accent: 'from-orange-500 to-rose-500',
       iconBg: 'bg-orange-100 text-orange-700',
       tags: ['TS', 'LTS', 'HP'],
-      title: isTh ? 'กู้คืนความร้อนทิ้งอุตสาหกรรมและระบบ HVAC' : 'Industrial Waste-Heat Recovery & HVAC',
+      title: isTh ? 'พลังงาน อุตสาหกรรม และระบบ HVAC' : 'Industrial Recovery, Energy & HVAC',
       desc: isTh
-        ? 'เครื่องแลกเปลี่ยนความร้อนแบบเทอร์โมไซฟอนสำหรับเตาอุตสาหกรรม ระบบลดความชื้นประหยัดพลังงาน และแผงพลังงานแสงอาทิตย์'
-        : 'Thermosyphon heat exchangers for industrial flue gas recovery, energy-saving HVAC dehumidification, and solar collectors.',
+        ? 'นำความร้อนทิ้งจากเตาอุตสาหกรรมกลับมาใช้ใหม่ ลดพลังงานในระบบปรับอากาศ/ลดความชื้น และเพิ่มประสิทธิภาพพลังงานแสงอาทิตย์'
+        : 'Recovering industrial waste heat, improving HVAC dehumidification efficiency, and harvesting solar thermal energy.',
     },
   ];
 
   const workingFluids = [
     {
-      range: isTh ? 'ความเย็นยิ่งยวด (4 – 200 K)' : 'Cryogenic (4 – 200 K)',
+      range: isTh ? 'ช่วงความเย็นยิ่งยวด (Cryogenic)' : 'Cryogenic Regime',
       accent: 'border-t-cyan-500',
-      fluids: isTh ? 'ฮีเลียม (2–4 K), นีออน (27–37 K), ไนโตรเจนเหลว (70–103 K), มีเทน (91–150 K)' : 'Helium (2–4 K), Neon (27–37 K), Nitrogen (70–103 K), Methane (91–150 K)',
-      use: isTh ? 'แม่เหล็กตัวนำยิ่งยวด, เซนเซอร์อินฟราเรด, ดาราศาสตร์อวกาศ' : 'Superconducting magnets, infrared sensors, space telescopes',
+      fluids: isTh ? 'ฮีเลียม, นีออน, ไนโตรเจนเหลว, มีเทน' : 'Helium, Neon, Liquid Nitrogen, Methane',
+      use: isTh ? 'แม่เหล็กตัวนำยิ่งยวด, เซนเซอร์อินฟราเรด และดาราศาสตร์อวกาศ' : 'Superconducting magnets, infrared sensors, and space cryogenics',
     },
     {
-      range: isTh ? 'อุณหภูมิปานกลาง (200 – 550 K)' : 'Moderate Temperature (200 – 550 K)',
+      range: isTh ? 'ช่วงอุณหภูมิทั่วไป–ปานกลาง (Moderate)' : 'Moderate / Ambient Regime',
       accent: 'border-t-sky-600',
-      fluids: isTh ? 'แอมโมเนีย (213–373 K), อะซิโตน (273–393 K), เอทานอล/เมทานอล (273–403 K), น้ำบริสุทธิ์ (303–473 K)' : 'Ammonia (213–373 K), Acetone (273–393 K), Ethanol/Methanol (273–403 K), Water (303–473 K)',
-      use: isTh ? 'อิเล็กทรอนิกส์ (Cu–H₂O), ระบบปรับอากาศ HVAC, แบตเตอรี่ EV, พลังงานแสงอาทิตย์' : 'Electronics (Cu–H₂O), HVAC recovery, EV batteries, solar thermal',
+      fluids: isTh ? 'น้ำบริสุทธิ์, แอมโมเนีย, อะซิโตน, เอทานอล, เมทานอล' : 'Water, Ammonia, Acetone, Ethanol, Methanol',
+      use: isTh ? 'อิเล็กทรอนิกส์, ระบบปรับอากาศ HVAC, แบตเตอรี่ EV และพลังงานแสงอาทิตย์' : 'Electronics cooling, HVAC heat recovery, EV batteries, and solar collectors',
     },
     {
-      range: isTh ? 'อุณหภูมิสูง (> 600 K)' : 'High Temperature (> 600 K)',
+      range: isTh ? 'ช่วงอุณหภูมิสูง (High Temperature)' : 'High-Temperature Regime',
       accent: 'border-t-orange-500',
-      fluids: isTh ? 'แนฟทาลีน (400–620 K), โพแทสเซียมเหลว (773–1,273 K), โซเดียมเหลว (873–1,473 K), ลิเทียม (1,273–2,073 K)' : 'Naphthalene (400–620 K), Potassium (773–1,273 K), Sodium (873–1,473 K), Lithium (1,273–2,073 K)',
-      use: isTh ? 'เตาหลอมอุตสาหกรรม, กังหันความร้อน, พลังงานความร้อนเข้มข้น และนิวเคลียร์' : 'Industrial furnaces, concentrated solar power (CSP), nuclear thermal systems',
+      fluids: isTh ? 'สารอินทรีย์ทนความร้อน และโลหะเหลว (โซเดียม, โพแทสเซียม, ลิเทียม)' : 'Thermal organic fluids & liquid metals (Sodium, Potassium, Lithium)',
+      use: isTh ? 'เตาหลอมอุตสาหกรรม, พลังงานความร้อนเข้มข้น และระบบพลังงานขั้นสูง' : 'Industrial furnaces, concentrated solar thermal, and high-temperature energy systems',
     },
   ];
 
@@ -103,16 +128,16 @@ export default function TechnologiesPage() {
           </div>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             {isTh
-              ? 'ท่อความร้อนและเทคโนโลยีสองสถานะ 6 รูปแบบ'
+              ? 'ท่อความร้อนและเทคโนโลยีสองสถานะ'
               : 'Heat Pipe & Two-Phase Thermal Technologies'}
           </h1>
           <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {isTh
-              ? 'อุปกรณ์ถ่ายเทความร้อนแบบพาสซีฟประสิทธิภาพสูงที่อาศัยความร้อนแฝงจากการเปลี่ยนสถานะ (ระเหย–ควบแน่น) ภายในระบบปิดสุญญากาศ ทำให้มีค่าการนำความร้อนประสิทธิผลสูงกว่าโลหะแข็งอย่างทองแดงหลายร้อยถึงหลายพันเท่าโดยไม่ต้องใช้ปั๊มไฟฟ้า'
-              : 'Passive two-phase heat transfer devices utilizing latent heat of vaporization and condensation inside a sealed evacuated enclosure, achieving effective thermal conductivities orders of magnitude higher than solid copper without mechanical pumps.'}
+              ? 'ท่อความร้อน (Heat Pipes) และเทอร์โมไซฟอน (Thermosyphons) เป็นอุปกรณ์ถ่ายเทความร้อนประสิทธิภาพสูงที่อาศัยการเปลี่ยนสถานะของสารทำงาน (ระเหย–ควบแน่น) ภายในระบบปิดสุญญากาศ สามารถถ่ายเทความร้อนได้รวดเร็วและสม่ำเสมอโดยไม่ต้องใช้ปั๊มไฟฟ้า'
+              : 'Heat pipes and thermosyphons are highly efficient passive heat transfer devices operating on a sealed two-phase evaporation–condensation cycle, providing rapid heat transport and uniform temperature distribution without mechanical pumps.'}
           </p>
 
-          {/* Compact 3-Step Two-Phase Physics Strip (No giant stacked wall on mobile!) */}
+          {/* Compact 3-Step Two-Phase Physics Strip */}
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <div className="flex items-start gap-3 rounded-2xl border border-orange-200/80 bg-white/90 p-3.5 shadow-xs">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
@@ -120,10 +145,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-orange-700">
-                  {isTh ? '1. ระเหย (Evaporator)' : '1. Evaporation (Q_in)'}
+                  {isTh ? '1. ส่วนระเหย (Evaporator)' : '1. Evaporation (Heat In)'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'สารทำงานดูดซับความร้อนแฝงและเปลี่ยนสถานะเป็นไอ' : 'Working fluid absorbs latent heat and vaporizes.'}
+                  {isTh ? 'สารทำงานดูดซับความร้อนแฝงและเปลี่ยนสถานะเป็นไอ' : 'Working fluid absorbs heat and vaporizes.'}
                 </p>
               </div>
             </div>
@@ -134,10 +159,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-indigo-700">
-                  {isTh ? '2. ถ่ายเทไอ (Vapor Flow)' : '2. Vapor Transport'}
+                  {isTh ? '2. การถ่ายเทไอ (Vapor Flow)' : '2. Vapor Transport'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'ความต่างความดันผลักไอไปยังด้านเย็นด้วยอุณหภูมิเกือบคงที่' : 'Pressure gradient drives vapor to condenser near-isothermally.'}
+                  {isTh ? 'ความต่างความดันผลักไอไปยังด้านเย็นอย่างรวดเร็ว' : 'Vapor flows rapidly to the cooler section with minimal temperature drop.'}
                 </p>
               </div>
             </div>
@@ -148,10 +173,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-sky-700">
-                  {isTh ? '3. ควบแน่นและไหลกลับ' : '3. Condensation & Return'}
+                  {isTh ? '3. ส่วนควบแน่นและไหลกลับ' : '3. Condensation & Return'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'คายความร้อนแฝงแล้วไหลกลับด้วยแรงคาปิลลารี แรงโน้มถ่วง หรือแรงสั่น' : 'Releases latent heat and returns via wick, gravity, or oscillation.'}
+                  {isTh ? 'คายความร้อนออกและไหลกลับด้วยแรงคาปิลลารี แรงโน้มถ่วง หรือแรงสั่น' : 'Releases heat and returns via capillary wick, gravity, or oscillation.'}
                 </p>
               </div>
             </div>
@@ -159,25 +184,25 @@ export default function TechnologiesPage() {
         </div>
       </section>
 
-      {/* 2. SINGLE UNIFIED INTERACTIVE LAB VIEWER (No duplicate 6 cards!) */}
+      {/* 2. SINGLE UNIFIED INTERACTIVE OVERVIEW VIEWER */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <MultiHeatPipeShowcase />
       </section>
 
-      {/* 3. ENGINEERING COMPARISON MATRIX (Soft Sky Tint Band) */}
+      {/* 3. QUALITATIVE COMPARISON OVERVIEW (Soft Sky Tint Band — Zero volatile numbers!) */}
       <section className="border-y border-sky-200/70 bg-gradient-to-b from-sky-50/85 to-indigo-50/40 py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-sky-800">
             <Table2 className="h-4 w-4" />
-            {isTh ? 'ตารางเปรียบเทียบทางวิศวกรรมทั้ง 6 เทคโนโลยี' : 'ENGINEERING COMPARISON MATRIX'}
+            {isTh ? 'ภาพรวมเปรียบเทียบทั้ง 6 รูปแบบ' : 'OVERVIEW COMPARISON'}
           </div>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900">
-            {isTh ? 'เลือกใช้เทคโนโลยีท่อความร้อนให้เหมาะกับงาน' : 'Comparing Two-Phase Architectures Side by Side'}
+            {isTh ? 'ความแตกต่างและจุดเด่นของแต่ละประเภท' : 'Comparing Configurations & Key Strengths'}
           </h2>
           <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
             {isTh
-              ? 'สรุปกลไกการขับเคลื่อน การใช้ไส้พรุน ความสามารถต้านแรงโน้มถ่วง และระยะส่งความร้อนมาตรฐาน (เลื่อนตารางด้านข้างได้บนมือถือ)'
-              : 'Summary of driving mechanisms, wick requirements, anti-gravity capability, and typical transport distances.'}
+              ? 'เปรียบเทียบกลไกหลัก การใช้ไส้พรุน ความยืดหยุ่นในการติดตั้ง และจุดเด่นสำคัญเพื่อเลือกใช้ให้เหมาะกับงาน'
+              : 'A clear overview of driving mechanisms, wick structures, orientation flexibility, and primary advantages.'}
           </p>
 
           <div className="mt-6 overflow-hidden rounded-2xl border border-white/90 bg-white shadow-sm">
@@ -186,10 +211,10 @@ export default function TechnologiesPage() {
                 <thead className="border-b border-slate-200 bg-slate-50 font-mono-tech text-[11px] uppercase tracking-wider text-slate-600">
                   <tr>
                     <th className="px-4 py-3.5">{isTh ? 'เทคโนโลยี' : 'Technology'}</th>
-                    <th className="px-4 py-3.5">{isTh ? 'แรงขับเคลื่อนหลัก' : 'Driving Force'}</th>
+                    <th className="px-4 py-3.5">{isTh ? 'กลไกขับเคลื่อน' : 'Driving Force'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'ไส้พรุน (Wick)' : 'Wick'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'ต้านแรงโน้มถ่วง' : 'Anti-Gravity'}</th>
-                    <th className="px-4 py-3.5">{isTh ? 'ระยะส่งความร้อน' : 'Typical Distance'}</th>
+                    <th className="px-4 py-3.5">{isTh ? 'จุดเด่นและประโยชน์หลัก' : 'Primary Benefit'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/80">
@@ -208,20 +233,20 @@ export default function TechnologiesPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         {tech.wickRequired === 'yes' ? (
-                          <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
-                            {isTh ? 'ใช้ตลอดแนวท่อ' : 'Full-length'}
+                          <span className="whitespace-nowrap rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
+                            {isTh ? 'ใช้ตลอดแนว' : 'Full-length'}
                           </span>
                         ) : tech.wickRequired === 'partial' ? (
-                          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
+                          <span className="whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
                             {isTh ? 'เฉพาะส่วนระเหย' : 'Evaporator only'}
                           </span>
                         ) : (
-                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                          <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                             {isTh ? 'ไม่ใช้ไส้พรุน' : 'Wickless'}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-3.5 whitespace-nowrap">
                         {tech.antiGravity === 'yes' ? (
                           <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                             <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -230,17 +255,17 @@ export default function TechnologiesPage() {
                         ) : tech.antiGravity === 'conditional' ? (
                           <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
                             <AlertCircle className="h-4 w-4 shrink-0" />
-                            {isTh ? 'ตามเงื่อนไข' : 'Conditional'}
+                            {isTh ? 'ตามการออกแบบ' : 'Design-dependent'}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 font-semibold text-slate-500">
                             <XCircle className="h-4 w-4 shrink-0" />
-                            {isTh ? 'ไม่ได้ (ต้องมี g)' : 'No (Gravity)'}
+                            {isTh ? 'อาศัยแรงโน้มถ่วง' : 'Gravity-assisted'}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 font-mono-tech font-semibold text-slate-800">
-                        {isTh ? tech.distanceTh : tech.distanceEn}
+                      <td className="px-4 py-3.5 text-slate-700">
+                        {isTh ? tech.benefitTh : tech.benefitEn}
                       </td>
                     </tr>
                   ))}
@@ -251,14 +276,39 @@ export default function TechnologiesPage() {
         </div>
       </section>
 
-      {/* 4. REAL-WORLD ENGINEERING APPLICATIONS + WORKING FLUIDS */}
+      {/* 4. KEY BENEFITS & REAL-WORLD APPLICATIONS */}
       <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        {/* Why Heat Pipes? 3 Clear Value Propositions */}
         <div>
-          <div className="font-mono-tech text-xs font-bold uppercase tracking-wider text-orange-600">
-            {isTh ? 'การประยุกต์ใช้งานจริงในอุตสาหกรรมและอวกาศ' : 'REAL-WORLD ENGINEERING APPLICATIONS'}
+          <div className="font-mono-tech text-xs font-bold uppercase tracking-wider text-sky-700">
+            {isTh ? 'ประโยชน์สำคัญของเทคโนโลยีท่อความร้อน' : 'WHY TWO-PHASE HEAT PIPES?'}
           </div>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900">
-            {isTh ? 'ท่อความร้อนถูกนำไปใช้งานจริงที่ไหนบ้าง?' : 'Where Two-Phase Thermal Systems Power Modern Engineering'}
+            {isTh ? 'จุดเด่นที่ทำให้ภาคอุตสาหกรรมและงานวิจัยเลือกใช้' : 'Core Advantages in Real-World Thermal Management'}
+          </h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {coreBenefits.map((b) => {
+              const Icon = b.icon;
+              return (
+                <div key={b.title} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3 font-display text-base font-bold text-slate-900">{b.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{b.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 4 Industry Application Cards */}
+        <div>
+          <div className="font-mono-tech text-xs font-bold uppercase tracking-wider text-orange-600">
+            {isTh ? 'การนำไปประยุกต์ใช้งานจริง' : 'REAL-WORLD APPLICATIONS'}
+          </div>
+          <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900">
+            {isTh ? 'ท่อความร้อนถูกนำไปใช้งานจริงในด้านใดบ้าง?' : 'Where Heat Pipe Technologies Make an Impact'}
           </h2>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -295,16 +345,16 @@ export default function TechnologiesPage() {
           </div>
         </div>
 
-        {/* Working Fluids Temperature Regimes (Accurate Textbook Ranges) */}
+        {/* Qualitative Working Fluids Overview (Zero volatile Kelvin numbers!) */}
         <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
           <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-indigo-700">
             <Atom className="h-4 w-4" />
-            {isTh ? 'สารทำงานตามช่วงอุณหภูมิใช้งาน (Working Fluids)' : 'WORKING FLUIDS BY OPERATING TEMPERATURE REGIME'}
+            {isTh ? 'ภาพรวมสารทำงานตามช่วงอุณหภูมิ (Working Fluids)' : 'WORKING FLUIDS OVERVIEW'}
           </div>
           <p className="mt-1.5 text-xs text-slate-500 sm:text-sm">
             {isTh
-              ? 'การเลือกสารทำงานต้องคำนึงถึงช่วงอุณหภูมิใช้งาน ความเข้ากันได้ทางเคมีกับวัสดุผนังท่อ (Compatibility) เพื่อป้องกันก๊าซไม่ควบแน่น (NCG) และค่า Merit Number'
-              : 'Working fluid selection requires matching the operating temperature band, container chemical compatibility (preventing non-condensable gas generation), and liquid transport Merit number.'}
+              ? 'การเลือกสารทำงานขึ้นอยู่กับช่วงอุณหภูมิของงานและความเข้ากันได้กับวัสดุผนังท่อ เพื่อให้เกิดการเปลี่ยนสถานะที่มีประสิทธิภาพและใช้งานได้ยาวนาน'
+              : 'Working fluids are selected according to the target operating temperature range and compatibility with the container material to ensure efficient, long-term phase-change operation.'}
           </p>
 
           <div className="mt-5 grid gap-4 md:grid-cols-3">
