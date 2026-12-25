@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { PhotoGallery } from '@/components/PhotoGallery';
-import { HEAT_PIPE_TECHNOLOGIES } from '@/components/MultiHeatPipeShowcase';
 import { ASSCA_GALLERY, BRAND_MEDIA, HOME_GALLERY, STEM_CITY_GALLERY } from '@/data/media';
 
 const fadeUp = {
@@ -166,25 +165,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-
-          {/* Concise Impact Metrics */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {t.home.metrics.map((m, i) => (
-              <motion.div
-                key={m.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: i * 0.05 }}
-                className="glass-card rounded-2xl p-4 sm:p-5"
-              >
-                <div className="font-mono-tech text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  {m.value}
-                </div>
-                <div className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">{m.label}</div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -235,60 +215,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. HEAT PIPE TECHNOLOGIES KNOWLEDGE GATEWAY (LINKS TO DEDICATED /technologies PAGE) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
-              <Thermometer className="h-3.5 w-3.5" />
-              {isTh ? 'คลังความรู้วิศวกรรมท่อความร้อน' : 'TWO-PHASE THERMAL SCIENCE'}
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              {isTh ? 'ท่อความร้อนคืออะไร? & เทคโนโลยีทั้ง 6 รูปแบบ' : 'Heat Pipe Technologies Overview'}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              {isTh
-                ? 'สำรวจกลไกการถ่ายเทความร้อนสองสถานะของท่อความร้อนทั้ง 6 ประเภทหลัก พร้อมแผนภาพจำลองการไหลเชิงวิชาการ'
-                : 'Explore the 6 canonical two-phase heat transfer architectures with interactive engineering schematics.'}
-            </p>
-          </div>
-          <Link
-            href="/technologies/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-sky-700"
-          >
-            {isTh ? 'เข้าสู่หน้าเทคโนโลยีท่อความร้อน' : 'Explore All 6 Technologies'}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
-          {HEAT_PIPE_TECHNOLOGIES.map((tech) => (
-            <Link
-              key={tech.id}
-              href={`/technologies/#${tech.id}`}
-              className="glass-card glass-card-hover group flex flex-col justify-between rounded-2xl p-4"
-            >
-              <div>
-                <span className="inline-flex rounded-md bg-sky-50 px-2 py-0.5 font-mono-tech text-[11px] font-bold text-sky-700">
-                  {tech.abbr}
-                </span>
-                <div className="mt-2.5 font-display text-sm font-bold text-slate-900 group-hover:text-sky-700">
-                  {isTh ? tech.nameTh : tech.nameEn}
-                </div>
-                <div className="mt-1 text-xs leading-snug text-slate-500">
-                  {isTh ? tech.drivingForceTh : tech.drivingForceEn}
-                </div>
-              </div>
-              <span className="mt-3 inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold text-sky-700">
-                {isTh ? 'ดูแผนภาพ' : 'View schematic'} <ArrowRight className="h-3 w-3" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. ACTIVITIES & PAST PROJECTS + MEMBERSHIP CALLOUT */}
-      <section className="border-y border-slate-200/80 bg-white/80 py-16 backdrop-blur-sm">
+      {/* 3. ACTIVITIES & PAST PROJECTS + MEMBERSHIP CALLOUT */}
+      <section className="border-b border-slate-200/80 bg-transparent py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
