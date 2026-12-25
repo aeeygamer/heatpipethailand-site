@@ -440,10 +440,6 @@ export const EXTERNAL_LINKS = {
   stemCityCardsPdf: 'https://drive.google.com/file/d/1hSHGtPz54bTnAZDJunWNWV677oEn1aBe/view?usp=sharing',
 } as const;
 
-// Optional Google Sheet CSV URL for zero-code news updates (File -> Share -> Publish to web -> CSV)
-// Set NEXT_PUBLIC_NEWS_SHEET_CSV_URL in Cloudflare Pages / .env.local to activate live news rows.
-export const NEWS_SHEET_CSV_URL = process.env.NEXT_PUBLIC_NEWS_SHEET_CSV_URL || '';
-
 // Verified Thai & International Academic Partner Network (sourced from HPA records, ASSCA 2026, & STISWB)
 export const PARTNER_INSTITUTIONS = {
   thailand: [

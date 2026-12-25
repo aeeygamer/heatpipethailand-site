@@ -1,106 +1,14 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Newspaper } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { NEWS_SHEET_CSV_URL } from '@/data/shared';
-
-interface NewsRow {
-  badge: string;
-  title: string;
-  desc: string;
-  href: string | null;
-  cta: string | null;
-  external: boolean;
-}
-
-// Lightweight RFC-4180 CSV parser (zero external dependencies)
-function parseCsv(text: string): Record<string, string>[] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const next = text[i + 1];
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      row.push(cell.trim());
-      cell = '';
-    } else if (ch === '\n' || (ch === '\r' && next === '\n')) {
-      if (ch === '\r') i++;
-      row.push(cell.trim());
-      if (row.some((v) => v.length > 0)) rows.push(row);
-      row = [];
-      cell = '';
-    } else {
-      cell += ch;
-    }
-  }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell.trim());
-    if (row.some((v) => v.length > 0)) rows.push(row);
-  }
-  if (rows.length < 2) return [];
-  const headers = rows[0].map((h) => h.toLowerCase().trim());
-  return rows.slice(1).map((r) => {
-    const obj: Record<string, string> = {};
-    headers.forEach((h, idx) => {
-      obj[h] = r[idx] || '';
-    });
-    return obj;
-  });
-}
 
 export function LiveNewsSection() {
   const { lang, t } = useLanguage();
   const isTh = lang === 'th';
-  const [sheetRows, setSheetRows] = useState<Record<string, string>[] | null>(null);
-
-  useEffect(() => {
-    if (!NEWS_SHEET_CSV_URL) return;
-    let active = true;
-    fetch(NEWS_SHEET_CSV_URL)
-      .then((res) => (res.ok ? res.text() : ''))
-      .then((csv) => {
-        if (!active || !csv) return;
-        const parsed = parseCsv(csv).filter((r) => (r.title_en || r.title_th) && (r.published || 'yes').toLowerCase() !== 'no');
-        if (parsed.length > 0) setSheetRows(parsed);
-      })
-      .catch(() => {
-        // Silently fall back to static local news items
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const items: NewsRow[] = sheetRows
-    ? sheetRows.slice(0, 6).map((r) => {
-        const href = r.url || null;
-        const external = Boolean(href && /^https?:\/\//i.test(href));
-        return {
-          badge: (isTh ? r.badge_th || r.badge_en : r.badge_en || r.badge_th) || r.date || 'NEWS',
-          title: isTh ? r.title_th || r.title_en : r.title_en || r.title_th,
-          desc: isTh ? r.desc_th || r.desc_en : r.desc_en || r.desc_th,
-          href,
-          cta: href ? (isTh ? r.cta_th || 'อ่านเพิ่มเติม' : r.cta_en || 'Read more') : null,
-          external,
-        };
-      })
-    : t.home.newsItems.slice(0, 3);
+  const items = t.home.newsItems.slice(0, 3);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

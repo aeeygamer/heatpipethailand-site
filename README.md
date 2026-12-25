@@ -17,13 +17,6 @@ To update content or add future conferences (e.g., STISWB 2028), edit only the c
 - `src/data/th.ts` — Thai secondary copy.
 - `src/data/media.ts` — Typed local WebP media catalog.
 
-## Zero-Code News Updates via Google Sheets (Optional)
-You can publish association news directly from a Google Sheet without editing code:
-1. Create a Google Sheet with row 1 headers:
-   `date, badge_en, badge_th, title_en, title_th, desc_en, desc_th, url, cta_en, cta_th, published`
-2. Go to **File → Share → Publish to web → Sheet1 → Comma-separated values (.csv)** and copy the public CSV URL.
-3. Add `NEXT_PUBLIC_NEWS_SHEET_CSV_URL=<your-csv-url>` in Cloudflare Pages → Settings → Environment variables (and trigger one rebuild). Thereafter, every row you edit in Google Sheets updates live on the Home page automatically!
-
 ## Local Development & Build
 ```bash
 npm install
