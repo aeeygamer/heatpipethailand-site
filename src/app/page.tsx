@@ -57,76 +57,14 @@ export default function HomePage() {
             <div className="h-1.5 w-full thermal-bar" aria-hidden="true" />
 
             <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
-              {/* Left: Official Identity & Mission */}
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                className="lg:col-span-8"
-              >
-                <motion.div
-                  custom={0}
-                  variants={fadeUp}
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-800"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-sky-600" />
-                  <span>{t.home.kicker}</span>
-                </motion.div>
-
-                <motion.h1
-                  custom={1}
-                  variants={fadeUp}
-                  className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.1]"
-                >
-                  {t.home.heroTitle}{' '}
-                  <span className="thermal-text">{t.home.heroHighlight}</span>
-                </motion.h1>
-
-                <motion.p
-                  custom={2}
-                  variants={fadeUp}
-                  className="mt-2 font-display text-sm font-semibold text-slate-500 sm:text-base"
-                >
-                  {t.brand.thaiSubtitle}
-                </motion.p>
-
-                <motion.p
-                  custom={3}
-                  variants={fadeUp}
-                  className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600"
-                >
-                  {t.home.heroSubtitle}
-                </motion.p>
-
-                <motion.div
-                  custom={4}
-                  variants={fadeUp}
-                  className="mt-7 flex flex-wrap items-center gap-3"
-                >
-                  <Link
-                    href="/about-us/"
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sky-700"
-                  >
-                    {t.home.ctaPrimary}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/technologies/"
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-sky-500 hover:text-sky-700"
-                  >
-                    <Thermometer className="h-4 w-4 text-orange-600" />
-                    {isTh ? 'รู้จักเทคโนโลยีท่อความร้อน' : 'Heat Pipe Technologies'}
-                  </Link>
-                </motion.div>
-              </motion.div>
-
-              {/* Right: Official Association Crest Showcase */}
+              {/* Top on Mobile / Left on Desktop: Official Association Crest Showcase */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.14 }}
+                transition={{ duration: 0.45 }}
                 className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/90 via-white to-sky-50/50 p-6 text-center lg:col-span-4"
               >
-                <div className="relative flex h-36 w-36 items-center justify-center rounded-full bg-white p-2 shadow-md ring-1 ring-slate-200/90 sm:h-40 sm:w-40">
+                <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-white p-2 shadow-md ring-1 ring-slate-200/90 sm:h-40 sm:w-40">
                   <img
                     src={BRAND_MEDIA.logo}
                     alt="Official Emblem of Heat Pipe and Heat System Association (HPA), Thailand"
@@ -143,9 +81,71 @@ export default function HomePage() {
                 </div>
                 <div className="mt-4 flex w-full max-w-[220px] items-center gap-2">
                   <span className="font-mono-tech text-[10px] font-semibold text-orange-600">EVAP</span>
-                  <span className="h-1.5 flex-1 rounded-full thermal-bar" />
+                  <span className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-orange-500 via-indigo-500 to-sky-500" />
                   <span className="font-mono-tech text-[10px] font-semibold text-sky-600">COND</span>
                 </div>
+              </motion.div>
+
+              {/* Below Logo on Mobile / Right on Desktop: Official Identity & Mission */}
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                className="text-center lg:col-span-8 lg:text-left"
+              >
+                <motion.div
+                  custom={0}
+                  variants={fadeUp}
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-800"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-sky-600" />
+                  <span>{t.home.kicker}</span>
+                </motion.div>
+
+                <motion.h1
+                  custom={1}
+                  variants={fadeUp}
+                  className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.1]"
+                >
+                  {t.home.heroTitle}{' '}
+                  <span className="thermal-text">{t.home.heroHighlight}</span>
+                </motion.h1>
+
+                <motion.p
+                  custom={2}
+                  variants={fadeUp}
+                  className="mt-2 font-display text-sm font-semibold text-slate-500 sm:text-base"
+                >
+                  {t.brand.thaiSubtitle}
+                </motion.p>
+
+                <motion.p
+                  custom={3}
+                  variants={fadeUp}
+                  className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 lg:mx-0"
+                >
+                  {t.home.heroSubtitle}
+                </motion.p>
+
+                <motion.div
+                  custom={4}
+                  variants={fadeUp}
+                  className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                >
+                  <Link
+                    href="/about-us/"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sky-700"
+                  >
+                    {t.home.ctaPrimary}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/technologies/"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-sky-500 hover:text-sky-700"
+                  >
+                    <Thermometer className="h-4 w-4 text-orange-600" />
+                    {isTh ? 'รู้จักเทคโนโลยีท่อความร้อน' : 'Heat Pipe Technologies'}
+                  </Link>
+                </motion.div>
               </motion.div>
             </div>
           </div>
