@@ -31,7 +31,7 @@ export const enData = {
     noResults: 'No matching pages or records found.',
   },
   home: {
-    kicker: 'REGISTERED UNDER THAI LAW IN 2022 · NON-PROFIT ENGINEERING SOCIETY',
+    kicker: 'REGISTERED UNDER THAI LAW IN 2022 · ENGINEERING ASSOCIATION',
     heroTitle: 'Heat Pipe and Heat System Association',
     heroHighlight: 'Thailand',
     heroSubtitle:
@@ -77,7 +77,7 @@ export const enData = {
     aboutKicker: 'ABOUT HPA',
     aboutTitle: 'Advancing Thermal Science & Energy Engineering',
     aboutBody:
-      'The Heat Pipe and Heat System Association (HPA), Thailand (สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย) is a non-profit professional organization registered under Thai law in 2022. Its core mission is to promote research, innovation, and knowledge dissemination in the fields of heat pipe technologies, thermal systems, energy management, and control engineering.',
+      'The Heat Pipe and Heat System Association (HPA), Thailand (สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย) is a professional engineering association registered under Thai law in 2022. Its core mission is to promote research, innovation, and knowledge dissemination in the fields of heat pipe technologies, thermal systems, energy management, and control engineering.',
     objectivesTitle: 'Key Objectives',
     objectives: [
       'Supporting research, development, and application of thermal and energy systems',
@@ -372,7 +372,7 @@ export const enData = {
   },
   footer: {
     aboutText:
-      'Heat Pipe and Heat System Association (HPA), Thailand — a non-profit professional organization registered under Thai law in 2022 dedicated to heat pipe science, thermal management, and energy systems.',
+      'Heat Pipe and Heat System Association (HPA), Thailand — a professional engineering association registered under Thai law in 2022 dedicated to heat pipe science, thermal management, and energy systems.',
     colExplore: 'Explore HPA',
     colStiswb: 'STISWB Ecosystem',
     colContact: 'Headquarters & Contact',

@@ -36,6 +36,8 @@ const FORBIDDEN_PATTERNS = [
   { label: 'Typo: Template downoad', regex: /Template downoad/i },
   { label: 'Typo: STSIWB IV', regex: /STSIWB IV/i },
   { label: 'Duplicate/typo committee member Thanad Katpraidt', regex: /Thanad Katpraidt/i },
+  { label: 'Removed phrase: non-profit', regex: /non-?profit/i },
+  { label: 'Removed phrase: ไม่แสวงหากำไร', regex: /ไม่แสวงหา/ },
 ];
 
 function walk(dir, acc = []) {

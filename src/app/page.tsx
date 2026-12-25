@@ -52,19 +52,20 @@ export default function HomePage() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Prestige Association Banner Frame */}
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
+          {/* Official Horizontal Split Association Banner: Logo Left | Name & Identity Right */}
+          <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
             <div className="h-1.5 w-full thermal-bar" aria-hidden="true" />
 
-            <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
-              {/* Top on Mobile / Left on Desktop: Official Association Crest Showcase */}
+            {/* Top Split Row: Logo on Left, Association Title on Right (works side-by-side on mobile & desktop!) */}
+            <div className="flex flex-row items-center gap-4 bg-gradient-to-r from-sky-50/70 via-white to-orange-50/40 p-5 sm:gap-8 sm:p-8 lg:gap-10 lg:px-12 lg:py-10">
+              {/* Left: Official Crest */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45 }}
-                className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/90 via-white to-sky-50/50 p-6 text-center lg:col-span-4"
+                className="flex shrink-0 flex-col items-center"
               >
-                <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-white p-2 shadow-md ring-1 ring-slate-200/90 sm:h-40 sm:w-40">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white p-1.5 shadow-md ring-1 ring-slate-200/90 sm:h-32 sm:w-32 sm:p-2 lg:h-40 lg:w-40">
                   <img
                     src={BRAND_MEDIA.logo}
                     alt="Official Emblem of Heat Pipe and Heat System Association (HPA), Thailand"
@@ -73,30 +74,30 @@ export default function HomePage() {
                     className="h-full w-full shrink-0 rounded-full object-contain"
                   />
                 </div>
-                <div className="mt-4 font-mono-tech text-xs font-bold uppercase tracking-widest text-sky-700">
+                <div className="mt-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-sky-700 sm:mt-3 sm:text-xs">
                   EST. 2022
                 </div>
               </motion.div>
 
-              {/* Below Logo on Mobile / Right on Desktop: Official Identity & Mission */}
+              {/* Right: Association Name & Official Identity */}
               <motion.div
                 initial="hidden"
                 animate="visible"
-                className="text-center lg:col-span-8 lg:text-left"
+                className="min-w-0 flex-1 text-left"
               >
                 <motion.div
                   custom={0}
                   variants={fadeUp}
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-800"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/80 bg-white/90 px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-sky-800 sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-sky-600" />
-                  <span>{t.home.kicker}</span>
+                  <ShieldCheck className="h-3 w-3 shrink-0 text-sky-600 sm:h-3.5 sm:w-3.5" />
+                  <span className="truncate">{t.home.kicker}</span>
                 </motion.div>
 
                 <motion.h1
                   custom={1}
                   variants={fadeUp}
-                  className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.1]"
+                  className="mt-2.5 font-display text-xl font-bold leading-snug tracking-tight text-slate-900 sm:mt-4 sm:text-4xl lg:text-5xl lg:leading-[1.1]"
                 >
                   {t.home.heroTitle}{' '}
                   <span className="thermal-text">{t.home.heroHighlight}</span>
@@ -105,15 +106,16 @@ export default function HomePage() {
                 <motion.p
                   custom={2}
                   variants={fadeUp}
-                  className="mt-2 font-display text-sm font-semibold text-slate-500 sm:text-base"
+                  className="mt-1.5 font-display text-xs font-semibold text-slate-500 sm:mt-2 sm:text-base"
                 >
                   {t.brand.thaiSubtitle}
                 </motion.p>
 
+                {/* Desktop Mission + CTAs right inside the right column */}
                 <motion.p
                   custom={3}
                   variants={fadeUp}
-                  className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 lg:mx-0"
+                  className="mt-4 hidden max-w-2xl text-base leading-relaxed text-slate-600 lg:block"
                 >
                   {t.home.heroSubtitle}
                 </motion.p>
@@ -121,7 +123,7 @@ export default function HomePage() {
                 <motion.div
                   custom={4}
                   variants={fadeUp}
-                  className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                  className="mt-6 hidden flex-wrap items-center gap-3 lg:flex"
                 >
                   <Link
                     href="/about-us/"
@@ -139,6 +141,29 @@ export default function HomePage() {
                   </Link>
                 </motion.div>
               </motion.div>
+            </div>
+
+            {/* Mobile / Tablet Mission & CTA Strip neatly below the split banner */}
+            <div className="border-t border-slate-200/80 bg-white/90 px-5 py-5 sm:px-8 lg:hidden">
+              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t.home.heroSubtitle}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/about-us/"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700"
+                >
+                  {t.home.ctaPrimary}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/technologies/"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-sky-500 hover:text-sky-700"
+                >
+                  <Thermometer className="h-4 w-4 text-orange-600" />
+                  {isTh ? 'รู้จักเทคโนโลยีท่อความร้อน' : 'Heat Pipe Technologies'}
+                </Link>
+              </div>
             </div>
           </div>
 
