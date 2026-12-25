@@ -176,7 +176,7 @@ export default function HighSchoolStiswbPage() {
                 <span>14–17 June 2026</span>
               </div>
               <div className="pt-2 border-t border-slate-200">
-                Contact: {CONTACT.conferencePhoneDisplay} ({CONTACT.conferenceContactPerson}) · {CONTACT.email}
+                Contact: {CONTACT.conferencePhoneDisplay} ({lang === 'th' ? CONTACT.conferenceContactPersonTh : CONTACT.conferenceContactPerson}) · {CONTACT.email}
               </div>
             </div>
           </div>

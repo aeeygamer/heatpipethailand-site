@@ -103,7 +103,9 @@ export default function AboutUsPage() {
                   <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
                     {isTh ? 'สมาชิกกิตติมศักดิ์' : 'Honorary Member'}
                   </div>
-                  <div className="mt-1.5 font-display text-xl font-bold text-slate-900">{m.name}</div>
+                  <div className="mt-1.5 font-display text-xl font-bold text-slate-900">
+                    {isTh ? m.nameTh : m.name}
+                  </div>
                   <div className="mt-1 text-sm text-slate-600">{isTh ? m.expertiseTh : m.expertiseEn}</div>
                 </motion.div>
               ))}
@@ -129,7 +131,9 @@ export default function AboutUsPage() {
                   <Crown className="h-3.5 w-3.5" />
                   {isTh ? president.roleTh : president.roleEn}
                 </div>
-                <div className="mt-3 font-display text-lg font-bold text-slate-900">{president.name}</div>
+                <div className="mt-3 font-display text-lg font-bold text-slate-900">
+                  {isTh ? president.nameTh : president.name}
+                </div>
               </motion.div>
             </div>
 
@@ -154,7 +158,9 @@ export default function AboutUsPage() {
                     <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
                       {isTh ? m.roleTh : m.roleEn}
                     </div>
-                    <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">{m.name}</div>
+                    <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">
+                      {isTh ? m.nameTh : m.name}
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -183,7 +189,9 @@ export default function AboutUsPage() {
                     <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-700">
                       {isTh ? m.roleTh : m.roleEn}
                     </div>
-                    <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">{m.name}</div>
+                    <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">
+                      {isTh ? m.nameTh : m.name}
+                    </div>
                   </motion.div>
                 ))}
               </div>

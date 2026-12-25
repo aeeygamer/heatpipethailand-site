@@ -176,7 +176,7 @@ export default function ArchiveStiswb2026Page() {
                 <br />
                 Phone: +81 29-861-0001
                 <br />
-                Contact: {CONTACT.conferencePhoneDisplay} ({CONTACT.conferenceContactPerson})
+                Contact: {CONTACT.conferencePhoneDisplay} ({isTh ? CONTACT.conferenceContactPersonTh : CONTACT.conferenceContactPerson})
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
@@ -313,8 +313,8 @@ export default function ArchiveStiswb2026Page() {
               <ul className="mt-4 divide-y divide-slate-200/80">
                 {STISWB_2026_COMMITTEES.international.map((c) => (
                   <li key={c.name} className="py-3">
-                    <div className="text-sm font-bold text-slate-900">{c.name}</div>
-                    <div className="text-xs text-slate-500">{c.affiliation}</div>
+                    <div className="text-sm font-bold text-slate-900">{isTh ? c.nameTh : c.name}</div>
+                    <div className="text-xs text-slate-500">{isTh ? c.affiliationTh : c.affiliation}</div>
                   </li>
                 ))}
               </ul>
@@ -327,8 +327,8 @@ export default function ArchiveStiswb2026Page() {
               <ul className="mt-4 divide-y divide-slate-200/80">
                 {STISWB_2026_COMMITTEES.local.map((c) => (
                   <li key={c.name} className="py-3">
-                    <div className="text-sm font-bold text-slate-900">{c.name}</div>
-                    <div className="text-xs text-slate-500">{c.affiliation}</div>
+                    <div className="text-sm font-bold text-slate-900">{isTh ? c.nameTh : c.name}</div>
+                    <div className="text-xs text-slate-500">{isTh ? c.affiliationTh : c.affiliation}</div>
                   </li>
                 ))}
               </ul>

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, ArrowRight, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { EXECUTIVE_BOARD, PROCEEDINGS_ARCHIVE, STISWB_TOPICS } from '@/data/shared';
+import { EXECUTIVE_BOARD, HONORARY_MEMBERS, PROCEEDINGS_ARCHIVE, STISWB_TOPICS } from '@/data/shared';
 
 interface QuickSearchProps {
   open: boolean;
@@ -89,14 +89,25 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
       });
     }
 
+    for (const h of HONORARY_MEMBERS) {
+      list.push({
+        id: `hm-${h.name}`,
+        group: boardGroup,
+        title: lang === 'th' ? h.nameTh : h.name,
+        subtitle: lang === 'th' ? h.expertiseTh : h.expertiseEn,
+        href: '/about-us/#committee',
+        keywords: `${h.name} ${h.nameTh} ${h.expertiseEn} ${h.expertiseTh} honorary committee board`,
+      });
+    }
+
     for (const m of EXECUTIVE_BOARD) {
       list.push({
         id: `bm-${m.no}`,
         group: boardGroup,
-        title: m.name,
+        title: lang === 'th' ? m.nameTh : m.name,
         subtitle: lang === 'th' ? m.roleTh : m.roleEn,
         href: '/about-us/#committee',
-        keywords: `${m.name} ${m.roleEn} ${m.roleTh} committee board`,
+        keywords: `${m.name} ${m.nameTh} ${m.roleEn} ${m.roleTh} committee board`,
       });
     }
 

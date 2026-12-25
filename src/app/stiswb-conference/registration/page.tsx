@@ -172,7 +172,7 @@ export default function StiswbRegistrationPage() {
               <a href={CONTACT.conferencePhoneHref} className="font-semibold text-sky-700">
                 {CONTACT.conferencePhoneDisplay}
               </a>{' '}
-              ({CONTACT.conferenceContactPerson})
+              ({lang === 'th' ? CONTACT.conferenceContactPersonTh : CONTACT.conferenceContactPerson})
             </div>
           </div>
         </section>
