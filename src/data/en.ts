@@ -31,7 +31,7 @@ export const enData = {
     noResults: 'No matching pages or records found.',
   },
   home: {
-    kicker: 'ENGINEERING ASSOCIATION · EST. 2022',
+    kicker: 'ENGINEERING ASSOCIATION · EST. 2024',
     heroTitle: 'Heat Pipe and Heat System Association',
     heroHighlight: 'Thailand',
     heroSubtitle:
@@ -39,7 +39,7 @@ export const enData = {
     ctaPrimary: 'About HPA & Mission',
     ctaSecondary: 'Activities & Projects',
     metrics: [
-      { value: '2022', label: 'Registered under Thai Law' },
+      { value: '2024', label: 'Registered 1 August 2024 (No. 9/2567)' },
       { value: '11', label: 'Executive Board Members' },
       { value: '5', label: 'Core Association Objectives' },
       { value: '6', label: 'Heat Pipe Technologies Covered' },
@@ -77,7 +77,7 @@ export const enData = {
     aboutKicker: 'ABOUT HPA',
     aboutTitle: 'Advancing Thermal Science & Energy Engineering',
     aboutBody:
-      'The Heat Pipe and Heat System Association (HPA), Thailand (สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย) is a professional engineering association registered under Thai law in 2022. Its core mission is to promote research, innovation, and knowledge dissemination in the fields of heat pipe technologies, thermal systems, energy management, and control engineering.',
+      'The Heat Pipe and Heat System Association (HPA), Thailand (สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย) is a professional engineering association registered under Thai law on 1 August 2024 (Chiang Mai Association Registration No. 9/2567). Its core mission is to promote research, innovation, and knowledge dissemination in the fields of heat pipe technologies, thermal systems, energy management, and control engineering.',
     objectivesTitle: 'Key Objectives',
     objectives: [
       'Supporting research, development, and application of thermal and energy systems',
@@ -372,7 +372,7 @@ export const enData = {
   },
   footer: {
     aboutText:
-      'Heat Pipe and Heat System Association (HPA), Thailand — a professional engineering association registered under Thai law in 2022 dedicated to heat pipe science, thermal management, and energy systems.',
+      'Heat Pipe and Heat System Association (HPA), Thailand — a professional engineering association registered under Thai law on 1 August 2024 (Reg. No. 9/2567), dedicated to heat pipe science, thermal management, and energy systems.',
     colExplore: 'Explore HPA',
     colStiswb: 'STISWB Ecosystem',
     colContact: 'Headquarters & Contact',

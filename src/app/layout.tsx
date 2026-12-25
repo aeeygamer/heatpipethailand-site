@@ -71,7 +71,7 @@ const orgJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/images/hpa-logo-transparent.png`,
   email: 'heatpipethailand@hotmail.com',
-  foundingDate: '2022',
+  foundingDate: '2024-08-01',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'No. 82 Chang Phueak Road, Si Phum Subdistrict, Mueang Chiang Mai',

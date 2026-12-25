@@ -26,6 +26,14 @@ export default function AboutUsPage() {
             {t.about.title}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">{t.about.subtitle}</p>
+          <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl border border-sky-200/80 bg-sky-50/80 px-3.5 py-2 text-xs font-semibold text-sky-900">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-sky-600" />
+            <span>
+              {isTh
+                ? 'ประกาศจดทะเบียนจัดตั้งสมาคมจังหวัดเชียงใหม่ เลขทะเบียนลำดับที่ 9/2567 ตั้งแต่วันที่ 1 สิงหาคม พ.ศ. 2567'
+                : 'Officially Registered under Thai Law · Chiang Mai Association Reg. No. 9/2567 · Effective 1 August 2024'}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -176,8 +184,8 @@ export default function AboutUsPage() {
             <div>
               <div className="mb-3 text-center font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {isTh
-                  ? 'กรรมการบริหารและฝ่ายดำเนินงานหลัก (ปฏิบัติการ · ประชาสัมพันธ์ · นายทะเบียน · เหรัญญิก · เลขานุการ)'
-                  : 'FUNCTIONAL DIRECTORS (OPERATIONS · PR · REGISTRAR · TREASURER · SECRETARY)'}
+                  ? 'กรรมการบริหารและฝ่ายดำเนินงานหลัก (ปฏิคม · ประชาสัมพันธ์ · นายทะเบียน · เหรัญญิก · เลขานุการ)'
+                  : 'FUNCTIONAL DIRECTORS (PROTOCOL · PR · REGISTRAR · TREASURER · SECRETARY)'}
               </div>
               <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
                 {directors.map((m, idx) => (

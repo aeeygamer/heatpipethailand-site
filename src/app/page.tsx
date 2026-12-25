@@ -95,7 +95,7 @@ export default function HomePage() {
               animate="visible"
               className="lg:col-span-6"
             >
-              {/* Official Crest + EST. 2022 */}
+              {/* Official Crest + EST. 2024 */}
               <motion.div custom={0} variants={fadeUp} className="flex items-center gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1.5 shadow-md ring-1 ring-sky-200/80 sm:h-20 sm:w-20">
                   <img
@@ -108,7 +108,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50/90 px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-widest text-sky-800">
-                    EST. 2022
+                    EST. 2024
                   </span>
                   <div className="mt-1.5 text-xs font-semibold text-slate-500 sm:text-sm">
                     {t.brand.thaiSubtitle}

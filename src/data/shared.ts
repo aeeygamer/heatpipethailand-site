@@ -116,8 +116,8 @@ export const EXECUTIVE_BOARD = [
     no: 7,
     name: 'Dr. Nat Thuchayapong',
     nameTh: 'อ.ดร.ณัฐ ธัชยะพงษ์',
-    roleEn: 'Committee Member (Operations)',
-    roleTh: 'กรรมการฝ่ายปฏิบัติการ',
+    roleEn: 'Committee Member (Protocol)',
+    roleTh: 'กรรมการฝ่ายปฏิคม',
     lead: false,
   },
   {

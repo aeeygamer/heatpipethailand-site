@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500">
-          <span>© 2022–2027 {t.brand.name}</span>
+          <span>© 2024–2027 {t.brand.name}</span>
           <span className="font-mono-tech">heatpipethailand.org</span>
         </div>
       </div>
