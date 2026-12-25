@@ -310,11 +310,11 @@ export default function HomePage() {
                 width={1200}
                 height={902}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/5"
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5"
               />
               <div className="relative z-10 p-6 sm:p-8">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/95 px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-white shadow-xs">
@@ -374,12 +374,12 @@ export default function HomePage() {
                 className="group relative flex min-h-[220px] flex-1 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 shadow-md transition-all hover:shadow-xl"
               >
                 <img
-                  src="/images/home-03.webp"
-                  alt="Joint 22nd IHPC and 16th IHPS official ceremony in Thailand"
-                  width={1280}
-                  height={704}
+                  src="/images/home-07.webp"
+                  alt="Joint 22nd IHPC and 16th IHPS international session in Thailand"
+                  width={1200}
+                  height={800}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"

@@ -82,20 +82,20 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             className="h-11 w-11 shrink-0 rounded-full object-contain ring-1 ring-slate-200/90 transition-transform duration-200 group-hover:scale-105"
           />
           <div className="min-w-0">
-            <div className="truncate font-display text-sm font-bold tracking-tight text-slate-900 sm:text-base">
+            <div className="whitespace-nowrap font-display text-sm font-bold tracking-tight text-slate-900 sm:text-base">
               {t.brand.short}
             </div>
-            <div className="hidden truncate text-[11px] font-medium text-slate-500 xl:block">
+            <div className="hidden max-w-[200px] truncate text-[11px] font-medium text-slate-500 2xl:block">
               {t.brand.name}
             </div>
           </div>
         </Link>
 
-        {/* Desktop Nav — Association Core First, STISWB Supporting Behind Activities */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
+        {/* Desktop Nav — Single-Line, Association Core First, STISWB Supporting Behind Activities */}
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
           <Link
             href="/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -103,7 +103,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </Link>
           <Link
             href="/about-us/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/about-us/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -111,7 +111,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </Link>
           <Link
             href="/technologies/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/technologies/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -119,7 +119,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </Link>
           <Link
             href="/activities/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/activities/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -132,14 +132,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               type="button"
               onClick={() => setMegaOpen((v) => !v)}
               aria-expanded={megaOpen}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
                 isActive('/stiswb-conference/')
                   ? 'bg-sky-50 text-sky-700'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
               {t.nav.stiswb}
-              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`h-4 w-4 shrink-0 transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
             </button>
 
             <AnimatePresence>
@@ -202,7 +202,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
           <Link
             href="/membership/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/membership/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -210,7 +210,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </Link>
           <Link
             href="/contact-us/"
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
               isActive('/contact-us/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -227,7 +227,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3 text-xs font-medium text-slate-600 transition-colors hover:border-sky-300 hover:bg-white hover:text-slate-900"
           >
             <Search className="h-4 w-4 text-slate-500" />
-            <span className="hidden xl:inline">{t.nav.searchShortcut}</span>
+            <span className="hidden 2xl:inline">{t.nav.searchShortcut}</span>
             <kbd className="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-500 sm:inline">
               Ctrl K
             </kbd>
