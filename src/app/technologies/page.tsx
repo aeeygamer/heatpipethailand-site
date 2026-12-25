@@ -32,10 +32,10 @@ export default function TechnologiesPage() {
   const coreBenefits = [
     {
       icon: Zap,
-      title: isTh ? 'ถ่ายเทความร้อนสูงมากโดยไม่ใช้พลังงานไฟฟ้า' : 'Passive, Zero-Power Operation',
+      title: isTh ? 'ถ่ายเทความร้อนสูงโดยไม่ใช้พลังงานภายนอก' : 'Passive, Zero-Power Operation',
       desc: isTh
-        ? 'ทำงานแบบพาสซีฟด้วยความร้อนแฝงของการเปลี่ยนสถานะ ไม่มีปั๊มหรือชิ้นส่วนเคลื่อนไหว จึงประหยัดพลังงานและอายุการใช้งานยาวนาน'
-        : 'Driven purely by latent heat of phase change with no mechanical pumps or moving parts, ensuring high reliability and energy efficiency.',
+        ? 'ทำงานด้วยความร้อนแฝงของการเปลี่ยนสถานะโดยไม่ต้องใช้ปั๊มหรือชิ้นส่วนเคลื่อนไหว ช่วยประหยัดพลังงานและมีความน่าเชื่อถือสูง'
+        : 'Driven by latent heat of phase change with no mechanical pumps or moving parts, ensuring energy efficiency and long-term reliability.',
     },
     {
       icon: Thermometer,
@@ -145,10 +145,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-orange-700">
-                  {isTh ? '1. ส่วนระเหย (Evaporator)' : '1. Evaporation (Heat In)'}
+                  {isTh ? '1. ส่วนทำระเหย (Evaporator Section)' : '1. Evaporator Section'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'สารทำงานดูดซับความร้อนแฝงและเปลี่ยนสถานะเป็นไอ' : 'Working fluid absorbs heat and vaporizes.'}
+                  {isTh ? 'สารทำงานดูดซับความร้อนแฝงของการกลายเป็นไอและเปลี่ยนสถานะเป็นไอ' : 'Working fluid absorbs latent heat of vaporization and vaporizes.'}
                 </p>
               </div>
             </div>
@@ -159,10 +159,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-indigo-700">
-                  {isTh ? '2. การถ่ายเทไอ (Vapor Flow)' : '2. Vapor Transport'}
+                  {isTh ? '2. ส่วนกันความร้อน (Adiabatic Section)' : '2. Adiabatic Section'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'ความต่างความดันผลักไอไปยังด้านเย็นอย่างรวดเร็ว' : 'Vapor flows rapidly to the cooler section with minimal temperature drop.'}
+                  {isTh ? 'ช่วงลำเลียงไอจากส่วนทำระเหยไปยังส่วนควบแน่นด้วยความต่างความดันไอ' : 'Transports vapor to the condenser section with minimal temperature drop.'}
                 </p>
               </div>
             </div>
@@ -173,10 +173,10 @@ export default function TechnologiesPage() {
               </span>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[11px] font-bold uppercase text-sky-700">
-                  {isTh ? '3. ส่วนควบแน่นและไหลกลับ' : '3. Condensation & Return'}
+                  {isTh ? '3. ส่วนควบแน่น (Condenser Section)' : '3. Condenser Section'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                  {isTh ? 'คายความร้อนออกและไหลกลับด้วยแรงคาปิลลารี แรงโน้มถ่วง หรือแรงสั่น' : 'Releases heat and returns via capillary wick, gravity, or oscillation.'}
+                  {isTh ? 'คายความร้อนออกและควบแน่นเป็นของเหลวไหลกลับด้วยแรงแคปิลลารี แรงโน้มถ่วง หรือแรงสั่น' : 'Releases latent heat and returns condensate via wick, gravity, or oscillation.'}
                 </p>
               </div>
             </div>
@@ -212,7 +212,7 @@ export default function TechnologiesPage() {
                   <tr>
                     <th className="px-4 py-3.5">{isTh ? 'เทคโนโลยี' : 'Technology'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'กลไกขับเคลื่อน' : 'Driving Force'}</th>
-                    <th className="px-4 py-3.5">{isTh ? 'ไส้พรุน (Wick)' : 'Wick'}</th>
+                    <th className="px-4 py-3.5">{isTh ? 'โครงสร้างไส้ (Wick)' : 'Wick Structure'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'ต้านแรงโน้มถ่วง' : 'Anti-Gravity'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'จุดเด่นและประโยชน์หลัก' : 'Primary Benefit'}</th>
                   </tr>
@@ -242,7 +242,7 @@ export default function TechnologiesPage() {
                           </span>
                         ) : (
                           <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                            {isTh ? 'ไม่ใช้ไส้พรุน' : 'Wickless'}
+                            {isTh ? 'ไม่มีโครงสร้างไส้' : 'Wickless'}
                           </span>
                         )}
                       </td>

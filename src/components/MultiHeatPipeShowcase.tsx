@@ -30,131 +30,133 @@ export interface HeatPipeTechSpec {
   appsTh: string;
 }
 
+// Terminology verified against standard heat pipe textbooks (Faghri; Reay, Kew & McGlen),
+// IHPC&S classifications, and Thai mechanical engineering conventions (CMU Heat Pipe Lab / ThaiJO).
 export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
   {
     id: 'hp',
     abbr: 'HP',
     code: '01 · HP',
     nameEn: 'Conventional Heat Pipe',
-    nameTh: 'ท่อความร้อนแบบไส้ดูดซับ',
+    nameTh: 'ท่อความร้อนแบบทั่วไป',
     shortEn: 'Heat Pipe',
-    shortTh: 'ท่อไส้ดูดซับ',
-    drivingForceEn: 'Capillary Pumping (Internal Wick)',
-    drivingForceTh: 'แรงคาปิลลารีผ่านชั้นไส้พรุน',
-    wickEn: 'Porous internal wick (sintered powder, wire mesh, or micro-grooves)',
-    wickTh: 'ชั้นไส้พรุนด้านใน (ผงโลหะซินเตอร์ ตะแกรงลวด หรือร่องจุลภาค)',
+    shortTh: 'ท่อความร้อน',
+    drivingForceEn: 'Capillary Force (Wick Structure)',
+    drivingForceTh: 'แรงแคปิลลารีผ่านโครงสร้างไส้ (Wick)',
+    wickEn: 'Internal porous wick structure (sintered powder, wire screen mesh, or axial grooves)',
+    wickTh: 'โครงสร้างไส้พรุนภายในท่อ (ผงโลหะซินเตอร์ ตะแกรงลวด หรือร่องตามแนวแกน)',
     wickRequired: 'yes',
     antiGravity: 'yes',
-    orientationEn: 'Operates in any orientation, including against gravity',
-    orientationTh: 'ทำงานได้ทุกมุมวาง รวมถึงทิศทางต้านแรงโน้มถ่วง',
-    benefitEn: 'Compact, versatile, and reliable passive heat transfer',
-    benefitTh: 'กะทัดรัด ใช้งานอเนกประสงค์ และถ่ายเทความร้อนได้เสถียรโดยไม่ใช้ปั๊ม',
+    orientationEn: 'Capable of operating in any orientation, including against gravity',
+    orientationTh: 'ทำงานได้หลายมุมเอียง รวมถึงการทำงานต้านแรงโน้มถ่วง',
+    benefitEn: 'Compact, versatile, and reliable passive heat transfer without moving parts',
+    benefitTh: 'กะทัดรัด ใช้งานได้หลากหลาย และถ่ายเทความร้อนได้เสถียรโดยไม่ใช้พลังงานภายนอก',
     descEn:
-      'A sealed, evacuated tube lined internally with a porous wick saturated with working fluid. Heat at the evaporator vaporizes the fluid; vapor flows through the central core to the condenser, releases latent heat, and returns to the evaporator through the wick via capillary action.',
+      'A sealed, evacuated container lined internally with a porous wick structure saturated with working fluid. Heat applied at the evaporator section vaporizes the working fluid; vapor flows through the adiabatic core to the condenser section, releases latent heat of vaporization, and returns as liquid through the wick structure by capillary action.',
     descTh:
-      'ท่อปิดสุญญากาศที่บุผิวด้านในด้วยชั้นไส้พรุนอิ่มตัวด้วยสารทำงาน เมื่อรับความร้อนที่ส่วนระเหย ของเหลวจะกลายเป็นไอไหลผ่านแกนกลางไปยังส่วนควบแน่นเพื่อคายความร้อนแฝง แล้วกลั่นตัวไหลกลับตามชั้นไส้พรุนด้วยแรงคาปิลลารี',
-    appsEn: 'Laptops & servers, LED lighting, aerospace thermal control, and compact heat exchangers',
-    appsTh: 'ระบายความร้อนคอมพิวเตอร์/เซิร์ฟเวอร์ โคมไฟ LED ดาวเทียม และเครื่องแลกเปลี่ยนความร้อน',
+      'ภาชนะปิดสุญญากาศที่บุผนังด้านในด้วยโครงสร้างไส้พรุน (Wick structure) ซึ่งอิ่มตัวด้วยสารทำงาน เมื่อรับความร้อนที่ส่วนทำระเหย สารทำงานจะดูดซับความร้อนแฝงของการกลายเป็นไอและไหลผ่านส่วนกันความร้อนไปยังส่วนควบแน่นเพื่อคายความร้อนออก จากนั้นของเหลวจะไหลกลับสู่ส่วนทำระเหยตามโครงสร้างไส้ด้วยแรงแคปิลลารี',
+    appsEn: 'Computers and servers, LED lighting, aerospace thermal control, and compact heat exchangers',
+    appsTh: 'ระบายความร้อนคอมพิวเตอร์และเซิร์ฟเวอร์ โคมไฟ LED ระบบควบคุมอุณหภูมิอวกาศ และเครื่องแลกเปลี่ยนความร้อน',
   },
   {
     id: 'ts',
     abbr: 'TS',
     code: '02 · TPCT / TS',
     nameEn: 'Two-Phase Closed Thermosyphon',
-    nameTh: 'เทอร์โมไซฟอนสองสถานะแบบปิด',
+    nameTh: 'เทอร์โมไซฟอนแบบปิดสองสถานะ',
     shortEn: 'Thermosyphon',
     shortTh: 'เทอร์โมไซฟอน',
-    drivingForceEn: 'Gravity & Buoyancy (Wickless)',
-    drivingForceTh: 'แรงโน้มถ่วงและแรงลอยตัว (ไม่มีไส้พรุน)',
+    drivingForceEn: 'Gravity and Buoyancy (Wickless)',
+    drivingForceTh: 'แรงโน้มถ่วงและแรงลอยตัว (ไม่มีโครงสร้างไส้)',
     wickEn: 'Wickless sealed tube (smooth or internally grooved wall)',
-    wickTh: 'ท่อปิดไร้ไส้ดูดซับ (ผนังเรียบหรือมีร่องช่วยกลั่นตัว)',
+    wickTh: 'ท่อปิดไร้โครงสร้างไส้ (ผนังท่อเรียบหรือเซาะร่องภายใน)',
     wickRequired: 'no',
     antiGravity: 'no',
-    orientationEn: 'Gravity-assisted — evaporator positioned below condenser',
-    orientationTh: 'อาศัยแรงโน้มถ่วง — ส่วนระเหยต้องอยู่ต่ำกว่าส่วนควบแน่น',
-    benefitEn: 'Simple structure, cost-effective, and high heat-transfer capacity',
-    benefitTh: 'โครงสร้างเรียบง่าย ต้นทุนคุ้มค่า และถ่ายเทความร้อนปริมาณสูงได้ดี',
+    orientationEn: 'Gravity-assisted — evaporator section must be located below the condenser section',
+    orientationTh: 'อาศัยแรงโน้มถ่วง — ส่วนทำระเหยต้องอยู่ต่ำกว่าส่วนควบแน่น',
+    benefitEn: 'Simple construction, cost-effective, and high heat transfer capacity',
+    benefitTh: 'โครงสร้างเรียบง่าย ต้นทุนคุ้มค่า และมีสมรรถนะการถ่ายเทความร้อนสูง',
     descEn:
-      'A wickless two-phase closed tube driven by gravity. Working fluid boils in the lower evaporator pool; buoyant vapor rises through the central core to the upper condenser, condenses on the cooled inner wall, and drains back down as a liquid film under gravity.',
+      'A wickless, gravity-assisted two-phase closed tube. Working fluid boils in the liquid pool at the lower evaporator section; vapor rises upward through the central vapor space to the upper condenser section, condenses on the cooled inner wall, and drains back down as a liquid film under gravity.',
     descTh:
-      'ท่อปิดสองสถานะที่ไม่ใช้ไส้ดูดซับ อาศัยแรงโน้มถ่วงเป็นหลัก สารทำงานในส่วนระเหยด้านล่างเดือดเป็นไอลอยขึ้นสู่ส่วนควบแน่นด้านบน กลั่นตัวเป็นฟิล์มของเหลวแล้วไหลกลับลงตามผนังท่อด้านใน',
-    appsEn: 'Industrial waste-heat recovery, HVAC heat-pipe dehumidifiers, solar collectors, and thermal energy systems',
-    appsTh: 'การนำความร้อนทิ้งกลับมาใช้ในโรงงาน ระบบลดความชื้น HVAC แผงรับแสงอาทิตย์ และระบบพลังงาน',
+      'ท่อปิดสองสถานะแบบไม่มีโครงสร้างไส้ อาศัยแรงโน้มถ่วงในการหมุนเวียนสารทำงาน โดยสารทำงานในส่วนทำระเหยด้านล่างจะเดือดกลายเป็นไอลอยขึ้นสู่ส่วนควบแน่นด้านบน คายความร้อนและกลั่นตัวเป็นฟิล์มของเหลวไหลกลับลงตามผนังท่อด้านในสู่ส่วนทำระเหย',
+    appsEn: 'Industrial waste-heat recovery, HVAC heat-pipe heat exchangers, solar collectors, and thermal energy systems',
+    appsTh: 'การนำความร้อนทิ้งกลับมาใช้ในอุตสาหกรรม เครื่องแลกเปลี่ยนความร้อนในระบบปรับอากาศ HVAC และแผงรับความร้อนแสงอาทิตย์',
   },
   {
     id: 'lhp',
     abbr: 'LHP',
     code: '03 · LHP',
     nameEn: 'Loop Heat Pipe',
-    nameTh: 'ท่อความร้อนแบบวงรอบแยกท่อ',
+    nameTh: 'ท่อความร้อนแบบวงรอบ',
     shortEn: 'Loop Heat Pipe',
-    shortTh: 'ลูปฮีตไพป์',
-    drivingForceEn: 'High-Pressure Fine-Pore Wick',
-    drivingForceTh: 'แรงคาปิลลารีความดันสูง (แยกท่อไอ–ของเหลว)',
-    wickEn: 'Fine-pore wick localized in the evaporator paired with a Compensation Chamber (CC)',
-    wickTh: 'ไส้พรุนละเอียดเฉพาะในส่วนระเหย เชื่อมต่อกับห้องชดเชย (Compensation Chamber)',
+    shortTh: 'ท่อแบบวงรอบ',
+    drivingForceEn: 'Capillary Force (Fine-Pore Evaporator Wick)',
+    drivingForceTh: 'แรงแคปิลลารีความดันสูง (ไส้พรุนละเอียดในส่วนทำระเหย)',
+    wickEn: 'Fine-pore primary wick localized in the evaporator, coupled with a Compensation Chamber (CC)',
+    wickTh: 'โครงสร้างไส้พรุนละเอียดเฉพาะในส่วนทำระเหย เชื่อมต่อกับห้องชดเชยปริมาตร (Compensation Chamber)',
     wickRequired: 'partial',
     antiGravity: 'yes',
     orientationEn: 'Long-distance, flexible routing, and anti-gravity capable',
-    orientationTh: 'ส่งความร้อนระยะไกล เดินท่ออ้อมได้ยืดหยุ่น และต้านแรงโน้มถ่วงได้ดีเยี่ยม',
-    benefitEn: 'Passive long-distance heat transport with low flow resistance',
-    benefitTh: 'ส่งถ่ายความร้อนระยะไกลได้โดยไม่ใช้ปั๊ม พร้อมแรงเสียดทานในท่อต่ำมาก',
+    orientationTh: 'ส่งถ่ายความร้อนระยะไกล เดินท่อได้ยืดหยุ่น และทำงานต้านแรงโน้มถ่วงได้ดีเยี่ยม',
+    benefitEn: 'Passive long-distance heat transport with low pressure drop in separate vapor and liquid lines',
+    benefitTh: 'ส่งถ่ายความร้อนระยะไกลโดยไม่ใช้ปั๊ม ลดความดันตกด้วยการแยกท่อไอและท่อของเหลวออกจากกัน',
     descEn:
-      'A unidirectional two-phase closed loop with separate smooth vapor and liquid transport lines. A fine-pore primary wick inside the evaporator generates strong capillary pumping while the coupled Compensation Chamber (CC) regulates fluid inventory and operating stability.',
+      'A unidirectional two-phase closed loop with separate smooth-walled vapor and liquid transport lines. A fine-pore wick localized inside the evaporator generates high capillary pressure, while the integrally coupled Compensation Chamber (CC) regulates working fluid inventory and operating stability.',
     descTh:
-      'ระบบท่อวงรอบทิศทางเดียวที่แยกท่อส่งไอและท่อส่งของเหลวผนังเรียบออกจากกันอย่างสมบูรณ์ ใช้ไส้พรุนละเอียดเฉพาะในส่วนระเหยคู่กับห้องชดเชย (CC) เพื่อรักษาสมดุลสารทำงาน ทำให้ส่งความร้อนได้ไกลและยืดหยุ่นต่อการจัดวาง',
-    appsEn: 'Satellites & spacecraft thermal buses, avionics, and remote high-power electronics cooling',
-    appsTh: 'ดาวเทียม ระบบควบคุมอุณหภูมิยานอวกาศ อากาศยาน และศูนย์ข้อมูลที่ต้องส่งความร้อนระยะไกล',
+      'ท่อความร้อนแบบวงรอบทิศทางเดียวที่แยกท่อส่งไอ (Vapor line) และท่อส่งของเหลวกลับ (Liquid line) ผนังเรียบออกจากกันอย่างสมบูรณ์ ใช้โครงสร้างไส้พรุนละเอียดเฉพาะในส่วนทำระเหยคู่กับห้องชดเชยปริมาตร (Compensation Chamber) เพื่อรักษาสมดุลสารทำงานและเสถียรภาพของระบบ',
+    appsEn: 'Satellites and spacecraft thermal control, avionics, and remote high-power electronics cooling',
+    appsTh: 'ดาวเทียมและระบบควบคุมอุณหภูมิยานอวกาศ อากาศยาน และระบบระบายความร้อนอิเล็กทรอนิกส์ระยะไกล',
   },
   {
     id: 'lts',
     abbr: 'LTS',
     code: '04 · LTS',
     nameEn: 'Loop Thermosyphon',
-    nameTh: 'ลูปเทอร์โมไซฟอน',
+    nameTh: 'เทอร์โมไซฟอนแบบวงรอบ',
     shortEn: 'Loop Thermosyphon',
-    shortTh: 'ลูปเทอร์โมไซฟอน',
+    shortTh: 'เทอร์โมไซฟอนวงรอบ',
     drivingForceEn: 'Gravity Natural Circulation (Wickless Loop)',
-    drivingForceTh: 'การหมุนเวียนธรรมชาติด้วยแรงโน้มถ่วง (ไร้ไส้พรุน)',
+    drivingForceTh: 'การหมุนเวียนตามธรรมชาติด้วยแรงโน้มถ่วง (วงรอบไร้ไส้)',
     wickEn: 'Wickless closed loop with separate vapor riser and liquid downcomer',
-    wickTh: 'วงรอบปิดไร้ไส้ดูดซับ แยกท่อไอขาขึ้น (Riser) และท่อของเหลวขาลง (Downcomer)',
+    wickTh: 'วงรอบปิดไร้โครงสร้างไส้ แยกท่อไอขาขึ้น (Vapor riser) และท่อของเหลวขาลง (Liquid downcomer)',
     wickRequired: 'no',
     antiGravity: 'no',
-    orientationEn: 'Gravity-assisted — condenser elevated above evaporator',
-    orientationTh: 'อาศัยแรงโน้มถ่วง — ส่วนควบแน่นติดตั้งสูงกว่าส่วนระเหย',
-    benefitEn: 'Very high heat load without counter-current vapor–liquid shear',
-    benefitTh: 'รองรับภาระความร้อนสูงมากโดยไม่เกิดแรงต้านสวนทางระหว่างไอกับของเหลว',
+    orientationEn: 'Gravity-assisted — condenser section elevated above the evaporator section',
+    orientationTh: 'อาศัยแรงโน้มถ่วง — ส่วนควบแน่นติดตั้งในระดับสูงกว่าส่วนทำระเหย',
+    benefitEn: 'High heat transfer capacity without counter-current vapor–liquid flow interaction',
+    benefitTh: 'ถ่ายเทความร้อนได้สูงและขจัดปัญหาการไหลสวนทางกันระหว่างไอกับของเหลว',
     descEn:
-      'A gravity-driven two-phase closed loop that separates the upward vapor riser from the downward liquid downcomer. Separating vapor and condensate streams eliminates counter-current shear and enables high thermal transport over flexible layouts.',
+      'A gravity-driven two-phase closed loop that separates the upward vapor riser from the downward liquid downcomer. Eliminating counter-current vapor–liquid shear enables high heat transfer capacity and flexible layout between heat source and heat sink.',
     descTh:
-      'เทอร์โมไซฟอนแบบวงรอบที่แยกท่อไอขาขึ้นและท่อของเหลวขาลงออกจากกันอย่างชัดเจน ช่วยขจัดแรงเสียดทานสวนทางระหว่างไอกับของเหลว ทำให้ถ่ายเทความร้อนได้ปริมาณสูงและเดินท่อเชื่อมจุดร้อนกับจุดระบายความร้อนได้อิสระ',
-    appsEn: 'High-power server racks, power electronics cabinets, solar thermal loops, and industrial heat recovery',
-    appsTh: 'ตู้เซิร์ฟเวอร์กำลังสูง ตู้ควบคุมอิเล็กทรอนิกส์กำลัง ระบบความร้อนแสงอาทิตย์ และโรงงานอุตสาหกรรม',
+      'เทอร์โมไซฟอนแบบวงรอบที่แยกท่อไอขาขึ้นและท่อของเหลวขาลงออกจากกันอย่างชัดเจน ช่วยขจัดแรงเฉือนจากการไหลสวนทางกันระหว่างไอกับของเหลว ทำให้รองรับภาระความร้อนสูงและจัดวางตำแหน่งส่วนทำระเหยกับส่วนควบแน่นได้ยืดหยุ่นขึ้น',
+    appsEn: 'High-power server racks, power electronics cabinets, solar thermal loops, and industrial waste-heat recovery',
+    appsTh: 'ตู้เซิร์ฟเวอร์กำลังสูง ตู้ควบคุมอิเล็กทรอนิกส์กำลัง ระบบความร้อนแสงอาทิตย์ และกู้คืนความร้อนอุตสาหกรรม',
   },
   {
     id: 'php',
     abbr: 'PHP',
     code: '05 · PHP / OHP',
     nameEn: 'Pulsating (Oscillating) Heat Pipe',
-    nameTh: 'ท่อความร้อนแบบสั่นวงรอบปิด',
+    nameTh: 'ท่อความร้อนแบบสั่น',
     shortEn: 'Pulsating HP',
-    shortTh: 'ท่อสั่นวงรอบปิด',
+    shortTh: 'ท่อความร้อนแบบสั่น',
     drivingForceEn: 'Thermally Driven Pressure Oscillations',
     drivingForceTh: 'การสั่นและหมุนเวียนจากความต่างความดันไอ–ของเหลว',
-    wickEn: 'Wickless meandering capillary tube forming alternating liquid slugs and vapor plugs',
-    wickTh: 'ท่อคาปิลลารีขดไปมาไร้ไส้พรุน เกิดก้อนของเหลวสลับฟองไอตามธรรมชาติ',
+    wickEn: 'Wickless meandering capillary tube containing alternating liquid slugs and vapor plugs',
+    wickTh: 'ท่อคาปิลลารีขดไปมาแบบไม่มีโครงสร้างไส้ เกิดก้อนของเหลว (Liquid slugs) สลับฟองไอ (Vapor plugs)',
     wickRequired: 'no',
     antiGravity: 'conditional',
-    orientationEn: 'Flexible orientation when suitably designed for the operating load',
-    orientationTh: 'ยืดหยุ่นต่อมุมวางและดัดโค้งตามรูปทรงชิ้นงานได้ดีเมื่อออกแบบเหมาะสม',
-    benefitEn: 'Simple wickless construction, compact profile, and rapid thermal response',
-    benefitTh: 'ผลิตง่ายไม่ต้องมีไส้พรุน น้ำหนักเบา ดัดเข้ารูปทรงได้ และตอบสนองทางความร้อนรวดเร็ว',
+    orientationEn: 'Orientation-flexible depending on loop design and operating heat load',
+    orientationTh: 'มีความยืดหยุ่นต่อมุมวางและดัดขึ้นรูปได้ตามการออกแบบวงรอบและภาระความร้อน',
+    benefitEn: 'Simple wickless structure, lightweight geometry, and rapid thermal response',
+    benefitTh: 'โครงสร้างเรียบง่ายไม่มีไส้พรุน น้ำหนักเบา ดัดเข้ารูปชิ้นงานได้ และตอบสนองทางความร้อนรวดเร็ว',
     descEn:
-      'A wickless meandering closed-loop capillary tube partially filled with working fluid that naturally forms alternating liquid slugs and vapor plugs. Heating the evaporator and cooling the condenser creates self-sustaining pressure oscillations and circulation that transport both latent and sensible heat.',
+      'A wickless meandering closed-loop capillary tube partially filled with working fluid that naturally forms alternating liquid slugs and vapor plugs. Heating at the evaporator section and cooling at the condenser section induce self-sustaining pressure oscillations and circulation that transport both sensible and latent heat.',
     descTh:
-      'ท่อคาปิลลารีขนาดเล็กขดไปมาเป็นวงรอบปิด บรรจุสารทำงานบางส่วนจนแรงตึงผิวสร้างก้อนของเหลวสลับกับฟองไอ เมื่อรับความร้อนที่ส่วนระเหยและระบายความร้อนที่ส่วนควบแน่น จะเกิดการสั่นและหมุนเวียนถ่ายเทความร้อนได้อย่างรวดเร็วโดยไม่ใช้ไส้พรุน',
+      'ท่อคาปิลลารีขนาดเล็กขดไปมาเป็นวงรอบปิดแบบไม่มีโครงสร้างไส้ บรรจุสารทำงานบางส่วนจนแรงตึงผิวทำให้เกิดก้อนของเหลว (Liquid slugs) สลับกับฟองไอ (Vapor plugs) เมื่อรับความร้อนที่ส่วนทำระเหยและระบายความร้อนที่ส่วนควบแน่น จะเกิดความต่างความดันผลักให้ก้อนของเหลวและฟองไอสั่นและหมุนเวียน ถ่ายเททั้งความร้อนสัมผัสและความร้อนแฝง',
     appsEn: 'EV battery thermal management, power electronics modules, aerospace radiators, and flat heat spreaders',
-    appsTh: 'ระบบควบคุมอุณหภูมิแบตเตอรี่รถ EV โมดูลอิเล็กทรอนิกส์กำลัง แผงระบายความร้อนอวกาศ และแผงกระจายความร้อน',
+    appsTh: 'ระบบจัดการความร้อนแบตเตอรี่รถ EV โมดูลอิเล็กทรอนิกส์กำลัง แผงระบายความร้อนอวกาศ และแผงกระจายความร้อน',
   },
   {
     id: 'vc',
@@ -164,27 +166,27 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     nameTh: 'เวเปอร์แชมเบอร์ (ท่อความร้อนแบบแผ่นเรียบ)',
     shortEn: 'Vapor Chamber',
     shortTh: 'เวเปอร์แชมเบอร์',
-    drivingForceEn: '2D Planar Vapor Spreading + Sintered Wick',
-    drivingForceTh: 'การแผ่กระจายไอ 2 มิติ + แรงคาปิลลารีแผ่นเรียบ',
-    wickEn: 'Planar porous wick lining inner walls with internal support structure',
-    wickTh: 'ชั้นไส้พรุนแผ่นเรียบบุผนังภายในทุกด้านพร้อมโครงสร้างค้ำยัน',
+    drivingForceEn: '2D Vapor Spreading and Capillary Return',
+    drivingForceTh: 'การกระจายไอสองมิติและแรงแคปิลลารีผ่านโครงสร้างไส้',
+    wickEn: 'Planar porous wick lining internal surfaces with structural support columns',
+    wickTh: 'โครงสร้างไส้พรุนแผ่นเรียบบุผนังภายในพร้อมเสาค้ำยันโครงสร้าง',
     wickRequired: 'yes',
     antiGravity: 'yes',
-    orientationEn: 'Orientation-independent ultra-thin 2D heat spreader',
-    orientationTh: 'ทำงานได้ทุกมุมวาง บางพิเศษ ช่วยกระจายความร้อนสม่ำเสมอทั่วแผ่น',
-    benefitEn: 'Eliminates localized hotspots and creates a uniform isothermal surface',
-    benefitTh: 'ลดจุดความร้อนเข้มข้นเฉพาะจุดและทำให้ผิวระบายความร้อนมีอุณหภูมิสม่ำเสมอทั่วทั้งแผ่น',
+    orientationEn: 'Orientation-independent thin planar two-phase heat spreader',
+    orientationTh: 'ทำงานได้ทุกมุมวาง รูปทรงแผ่นบาง ช่วยกระจายความร้อนสองมิติได้สม่ำเสมอ',
+    benefitEn: 'Spreads concentrated hotspots into a nearly uniform isothermal condensing surface',
+    benefitTh: 'กระจายความร้อนจากจุดความร้อนเข้มข้นเฉพาะจุดให้สม่ำเสมอทั่วทั้งพื้นผิวระบายความร้อน',
     descEn:
-      'A flat planar two-phase heat pipe that spreads heat from a concentrated point source across a wide, nearly isothermal condensing surface. Vapor expands freely in two dimensions inside the evacuated cavity, condenses across the top wall, and returns radially through the sintered wick.',
+      'A flat-plate two-phase heat pipe designed for two-dimensional heat spreading. Vapor generated above a concentrated heat source expands across the evacuated internal cavity, condenses uniformly along the cooled condensing plate, and returns radially to the evaporator through the sintered wick structure.',
     descTh:
-      'ท่อความร้อนทรงแผ่นเรียบ 2 มิติ ที่เปลี่ยนจุดความร้อนเข้มข้นขนาดเล็กให้แผ่กระจายอย่างสม่ำเสมอทั่วทั้งแผ่น ไอจะขยายตัวอิสระภายในโพรงสุญญากาศ ควบแน่นตลอดผิวด้านบน แล้วไหลกลับสู่จุดรับความร้อนผ่านชั้นไส้พรุน',
-    appsEn: 'AI & GPU processors, smartphones & ultrathin laptops, high-power LEDs, laser diodes, and 5G telecom boards',
+      'ท่อความร้อนแบบแผ่นเรียบที่ออกแบบมาเพื่อการกระจายความร้อนแบบสองมิติ (Two-dimensional heat spreading) ไอที่ระเหยเหนือแหล่งความร้อนเฉพาะจุดจะขยายตัวเต็มโพรงสุญญากาศ คายความร้อนและควบแน่นสม่ำเสมอทั่วแผ่นด้านบน แล้วไหลกลับสู่บริเวณรับความร้อนผ่านโครงสร้างไส้พรุน',
+    appsEn: 'AI and GPU processors, smartphones and ultrathin laptops, high-power LEDs, laser diodes, and 5G telecom hardware',
     appsTh: 'ชิปประมวลผล AI/GPU สมาร์ตโฟนและโน้ตบุ๊กบางเฉียบ หลอด LED กำลังสูง เลเซอร์ และอุปกรณ์สื่อสาร 5G',
   },
 ];
 
-// Clean, physics-accurate conceptual schematics (viewBox 320 x 148).
-// Every animated marker uses <mpath> locked strictly to internal fluid paths — zero wall crossing, zero equations!
+// Clean, textbook-accurate conceptual schematics (viewBox 320 x 148).
+// Every animated marker uses <mpath> locked strictly to internal fluid paths.
 export function TechDiagram({ id }: { id: TechKey }) {
   const rawUid = useId();
   const uid = rawUid.replace(/:/g, '');
@@ -257,7 +259,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         </circle>
 
         <text x="160" y="69" fontSize="8" fontFamily="monospace" fill="#334155" fontWeight="700" textAnchor="middle">VAPOR FLOW →</text>
-        <text x="160" y="142" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID RETURN INSIDE POROUS WICK (CAPILLARY)</text>
+        <text x="160" y="142" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID RETURN IN WICK STRUCTURE (CAPILLARY)</text>
       </svg>
     );
   }
@@ -280,7 +282,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         </defs>
 
         <text x="108" y="34" fontSize="9" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="end">CONDENSER</text>
-        <text x="108" y="46" fontSize="8" fontFamily="monospace" fill="#64748b" textAnchor="end">Wall Film ↓</text>
+        <text x="108" y="46" fontSize="8" fontFamily="monospace" fill="#64748b" textAnchor="end">Liquid Film ↓</text>
         <text x="108" y="76" fontSize="8" fontFamily="monospace" fill="#475569" fontWeight="700" textAnchor="end">ADIABATIC</text>
         <text x="108" y="110" fontSize="9" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="end">EVAPORATOR</text>
         <text x="108" y="122" fontSize="8" fontFamily="monospace" fill="#64748b" textAnchor="end">Liquid Pool</text>
@@ -355,7 +357,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <rect x="64" y="40" width="52" height="56" rx="9" fill="#f97316" fillOpacity="0.18" stroke="#ea580c" strokeWidth="2.1" />
         <rect x="69" y="46" width="42" height="44" rx="5" fill="#fed7aa" fillOpacity="0.45" stroke="#ea580c" strokeWidth="0.9" strokeDasharray="2 2" />
         <text x="90" y="65" fontSize="8.5" fontFamily="monospace" fill="#9a3412" fontWeight="700" textAnchor="middle">EVAP</text>
-        <text x="90" y="77" fontSize="7" fontFamily="monospace" fill="#c2410c" textAnchor="middle">Fine Wick</text>
+        <text x="90" y="77" fontSize="7" fontFamily="monospace" fill="#c2410c" textAnchor="middle">Primary Wick</text>
 
         <rect x="224" y="28" width="76" height="80" rx="11" fill="#0284c7" fillOpacity="0.14" stroke="#0284c7" strokeWidth="2.1" />
         <path d="M236 42 H288 L236 58 H288 L236 74 H288 L236 90 H288" fill="none" stroke="#0284c7" strokeWidth="1.5" strokeOpacity="0.7" />
@@ -367,7 +369,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <use href={`#${pLiq}`} fill="none" stroke="#0284c7" strokeWidth="2.2" strokeDasharray="7 5" className="hp-flow-fwd" />
 
         <text x="172" y="34" fontSize="8" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">VAPOR LINE →</text>
-        <text x="148" y="130" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID RETURN TO CC</text>
+        <text x="148" y="130" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID LINE TO CC</text>
 
         <circle r="3.2" fill="#ea580c">
           <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href={`#${pVap}`} /></animateMotion>
@@ -435,7 +437,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
   if (id === 'php') {
     const pLoop = `${uid}-php-loop`;
     return (
-      <svg viewBox="0 0 320 148" className="h-full w-full" role="img" aria-label="Closed-Loop Pulsating Heat Pipe schematic">
+      <svg viewBox="0 0 320 148" className="h-full w-full" role="img" aria-label="Pulsating Heat Pipe schematic">
         <defs>
           <linearGradient id={`${uid}-g`} x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stopColor="#ef4444" />
@@ -498,7 +500,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <path id={pLiqR} d="M 282 46 V 93 H 172" />
       </defs>
 
-      <text x="160" y="13" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">UNIFORM ISOTHERMAL CONDENSER SURFACE (HEAT OUT ↑)</text>
+      <text x="160" y="13" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">UNIFORM CONDENSING SURFACE (HEAT OUT ↑)</text>
 
       <g stroke="#0284c7" strokeWidth="1.5" strokeLinecap="round" fill="none">
         <path d="M56 32 V20 m-3 3 l3 -3 l3 3" />
@@ -536,7 +538,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
       </circle>
 
       <text x="160" y="140" fontSize="8" fontFamily="monospace" fill="#475569" fontWeight="700" textAnchor="middle">
-        2D VAPOR SPREADING + SINTERED WICK RETURN
+        2D VAPOR SPREADING + WICK STRUCTURE RETURN
       </text>
     </svg>
   );
@@ -554,7 +556,7 @@ export function MultiHeatPipeShowcase() {
       ? { icon: CheckCircle2, cls: 'bg-emerald-50 text-emerald-800 border-emerald-200', label: isTh ? 'ต้านแรงโน้มถ่วงได้' : 'Anti-Gravity Capable' }
       : active.antiGravity === 'conditional'
       ? { icon: AlertCircle, cls: 'bg-amber-50 text-amber-800 border-amber-200', label: isTh ? 'ยืดหยุ่นตามการออกแบบ' : 'Orientation-Flexible' }
-      : { icon: XCircle, cls: 'bg-slate-100 text-slate-700 border-slate-200', label: isTh ? 'อาศัยแรงโน้มถ่วง (ส่วนระเหยอยู่ล่าง)' : 'Gravity-Assisted' };
+      : { icon: XCircle, cls: 'bg-slate-100 text-slate-700 border-slate-200', label: isTh ? 'อาศัยแรงโน้มถ่วง (ส่วนทำระเหยอยู่ล่าง)' : 'Gravity-Assisted' };
 
   const AgIcon = antiGravityBadge.icon;
 
@@ -573,8 +575,8 @@ export function MultiHeatPipeShowcase() {
               </div>
               <div className="text-xs text-slate-500">
                 {isTh
-                  ? 'แตะเลือกแต่ละรูปแบบเพื่อดูหลักการทำงานและประโยชน์การนำไปใช้งาน'
-                  : 'Select a configuration to explore how it works and where it delivers the greatest benefit'}
+                  ? 'แตะเลือกแต่ละประเภทเพื่อดูหลักการทำงาน โครงสร้าง และการประยุกต์ใช้งาน'
+                  : 'Select a configuration to explore its operating principle, structure, and real-world applications'}
               </div>
             </div>
           </div>
@@ -618,7 +620,7 @@ export function MultiHeatPipeShowcase() {
         </div>
       </div>
 
-      {/* Main Live Stage: Large Physics Schematic + Concise Conceptual Overview */}
+      {/* Main Live Stage: Large Physics Schematic + Textbook Overview */}
       <div className="grid items-center gap-6 p-5 sm:p-7 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <div className="flex h-[210px] w-full items-center justify-center rounded-2xl border border-slate-200/90 bg-slate-50/60 p-3 sm:h-[260px] sm:p-4">
@@ -660,7 +662,7 @@ export function MultiHeatPipeShowcase() {
 
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-xs">
               <div className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                {isTh ? 'ลักษณะการติดตั้งและมุมวาง' : 'ORIENTATION'}
+                {isTh ? 'ลักษณะการติดตั้งและมุมเอียง' : 'ORIENTATION'}
               </div>
               <div className="mt-1 font-medium leading-relaxed text-slate-800">
                 {isTh ? active.orientationTh : active.orientationEn}
