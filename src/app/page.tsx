@@ -76,14 +76,6 @@ export default function HomePage() {
                 <div className="mt-4 font-mono-tech text-xs font-bold uppercase tracking-widest text-sky-700">
                   HPA · สทรร · EST. 2022
                 </div>
-                <div className="mt-1 text-xs font-medium text-slate-600">
-                  {isTh ? 'สำนักงานใหญ่ จ.เชียงใหม่ ประเทศไทย' : 'Chiang Mai Headquarters, Thailand'}
-                </div>
-                <div className="mt-4 flex w-full max-w-[220px] items-center gap-2">
-                  <span className="font-mono-tech text-[10px] font-semibold text-orange-600">EVAP</span>
-                  <span className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-orange-500 via-indigo-500 to-sky-500" />
-                  <span className="font-mono-tech text-[10px] font-semibold text-sky-600">COND</span>
-                </div>
               </motion.div>
 
               {/* Below Logo on Mobile / Right on Desktop: Official Identity & Mission */}
