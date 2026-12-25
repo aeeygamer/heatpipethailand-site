@@ -123,7 +123,7 @@ export const EXECUTIVE_BOARD = [
   {
     no: 8,
     name: 'Dr. Thanat Kadpradit',
-    nameTh: 'ดร.ถนัด เกษประดิษฐ์',
+    nameTh: 'ดร.ถนัด เกษประดิษฐ',
     roleEn: 'Committee Member (Public Relations)',
     roleTh: 'กรรมการฝ่ายประชาสัมพันธ์',
     lead: false,
@@ -168,7 +168,7 @@ export const STISWB_2026_COMMITTEES = {
   ],
   local: [
     { name: 'Assoc. Prof. Dr. Piyanun Charoensawan', nameTh: 'รศ.ดร.ปิยะนันท์ เจริญสวรรค์', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
-    { name: 'Dr. Thanat Kadpradit', nameTh: 'ดร.ถนัด เกษประดิษฐ์', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
+    { name: 'Dr. Thanat Kadpradit', nameTh: 'ดร.ถนัด เกษประดิษฐ', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
     { name: 'Asst. Prof. Dr. Nattawut Tharawadee', nameTh: 'ผศ.ดร.ณัฐวุฒิ ธาราวดี', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
     { name: 'Asst. Prof. Dr. Weeranut Intagun', nameTh: 'ผศ.ดร.วีระนุช อินทะกันฑ์', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
     { name: 'Dr. Nat Thuchayapong', nameTh: 'อ.ดร.ณัฐ ธัชยะพงษ์', affiliation: 'Heat Pipe and Heat System Association (HPA), Thailand', affiliationTh: 'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย' },
