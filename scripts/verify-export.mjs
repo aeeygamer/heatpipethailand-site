@@ -6,6 +6,7 @@ const OUT_DIR = path.resolve(process.cwd(), 'out');
 const EXPECTED_ROUTES = [
   'index.html',
   'about-us/index.html',
+  'technologies/index.html',
   'activities/index.html',
   'stiswb-conference/index.html',
   'stiswb-conference/high-school-stiswb/index.html',

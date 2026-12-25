@@ -12,6 +12,7 @@ export const thData: SiteDictionary = {
   nav: {
     home: 'หน้าแรก',
     about: 'เกี่ยวกับสมาคม',
+    technologies: 'เทคโนโลยีท่อความร้อน',
     activities: 'ผลงานและกิจกรรม',
     stiswb: 'งานประชุม STISWB',
     stiswbSub: {

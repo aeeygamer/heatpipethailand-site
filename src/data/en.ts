@@ -11,6 +11,7 @@ export const enData = {
   nav: {
     home: 'Home',
     about: 'About Us',
+    technologies: 'Technologies',
     activities: 'Activities & Projects',
     stiswb: 'STISWB Conference',
     stiswbSub: {

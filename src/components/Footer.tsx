@@ -39,6 +39,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/" className="hover:text-sky-700">{t.nav.home}</Link></li>
               <li><Link href="/about-us/" className="hover:text-sky-700">{t.nav.about}</Link></li>
+              <li><Link href="/technologies/" className="hover:text-sky-700">{t.nav.technologies}</Link></li>
               <li><Link href="/activities/" className="hover:text-sky-700">{t.nav.activities}</Link></li>
               <li><Link href="/membership/" className="hover:text-sky-700">{t.nav.membership}</Link></li>
               <li><Link href="/sakura-program/" className="hover:text-sky-700">{t.footer.sakuraLink}</Link></li>

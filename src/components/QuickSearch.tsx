@@ -49,6 +49,7 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
     const list: SearchEntry[] = [
       { id: 'p-home', group: pageGroup, title: t.nav.home, subtitle: '/', href: '/', keywords: 'home hpa thermal heat pipe' },
       { id: 'p-about', group: pageGroup, title: t.nav.about, subtitle: '/about-us', href: '/about-us/', keywords: 'about committee executive board honorary' },
+      { id: 'p-tech', group: pageGroup, title: t.nav.technologies, subtitle: '/technologies', href: '/technologies/', keywords: 'heat pipe thermosyphon lhp lts php clphp vapor chamber technology ท่อความร้อน เทคโนโลยี' },
       { id: 'p-activities', group: pageGroup, title: t.nav.activities, subtitle: '/activities', href: '/activities/', keywords: 'activities projects past works assca stem city ihpc sakura ผลงาน กิจกรรม' },
       { id: 'p-stiswb', group: pageGroup, title: t.nav.stiswbSub.overview.label, subtitle: '/stiswb-conference', href: '/stiswb-conference/', keywords: 'stiswb 2026 2027 conference topics dates venue iej' },
       { id: 'p-hs', group: pageGroup, title: t.nav.stiswbSub.highSchool.label, subtitle: '/stiswb-conference/high-school-stiswb', href: '/stiswb-conference/high-school-stiswb/', keywords: 'high school hs-stiswb youth student' },

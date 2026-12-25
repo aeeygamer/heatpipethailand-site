@@ -110,6 +110,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             {t.nav.about}
           </Link>
           <Link
+            href="/technologies/"
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              isActive('/technologies/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+          >
+            {t.nav.technologies}
+          </Link>
+          <Link
             href="/activities/"
             className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
               isActive('/activities/') ? 'bg-sky-50 text-sky-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -286,6 +294,12 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 className="flex min-h-[44px] items-center rounded-xl px-3.5 text-base font-medium text-slate-800 hover:bg-slate-50"
               >
                 {t.nav.about}
+              </Link>
+              <Link
+                href="/technologies/"
+                className="flex min-h-[44px] items-center rounded-xl px-3.5 text-base font-medium text-slate-800 hover:bg-slate-50"
+              >
+                {t.nav.technologies}
               </Link>
               <Link
                 href="/activities/"

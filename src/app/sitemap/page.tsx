@@ -16,6 +16,7 @@ export default function SitemapPage() {
       links: [
         { href: '/', label: t.nav.home, desc: isTh ? 'หน้าแรก ข่าวสาร และท่อความร้อน 5 รูปแบบ' : 'Landing page, 5-type heat pipe showcase & mission' },
         { href: '/about-us/', label: t.nav.about, desc: isTh ? 'บทบาทหน้าที่ โครงสร้าง และคณะกรรมการบริหาร' : 'Governance hierarchy, Honorary Members & 11 Executive Board members' },
+        { href: '/technologies/', label: t.nav.technologies, desc: isTh ? 'ท่อความร้อนคืออะไร และเทคโนโลยี 6 รูปแบบ (HP, TS, LHP, LTS, PHP, VC)' : 'What is a heat pipe & interactive 6-technology guide (HP, TS, LHP, LTS, PHP, VC)' },
         { href: '/activities/', label: t.nav.activities, desc: isTh ? 'รวมผลงานที่ผ่านมา ASSCA 2026, Stem City, IHPC&S และ Sakura' : 'Unified past activities hub (ASSCA 2026, Stem City, IHPC&S, Sakura)' },
         { href: '/stem-city-boardgame/', label: t.nav.boardgame, desc: isTh ? 'คู่มือ PDF และคลังภาพการทดลองใช้ในห้องเรียน' : 'Downloadable PDF manuals & 23 classroom pilot photos' },
         { href: '/assca2026/', label: t.nav.assca, desc: isTh ? 'คณะผู้แทนไทยใน ASSCA 2026 เกาหลีใต้' : 'Team Thailand delegation at Korea University (Sejong Campus)' },
