@@ -106,6 +106,9 @@ export default function AboutUsPage() {
                   <div className="mt-1.5 font-display text-xl font-bold text-slate-900">
                     {isTh ? m.nameTh : m.name}
                   </div>
+                  <div className="mt-2 text-xs font-semibold leading-relaxed text-sky-800">
+                    {isTh ? m.honorTh : m.honorEn}
+                  </div>
                   <div className="mt-1 text-sm text-slate-600">{isTh ? m.expertiseTh : m.expertiseEn}</div>
                 </motion.div>
               ))}

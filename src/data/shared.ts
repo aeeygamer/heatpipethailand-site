@@ -46,12 +46,18 @@ export const HONORARY_MEMBERS = [
   {
     name: 'Prof. Emeritus Dr. Pradit Terdtoon',
     nameTh: 'ศาสตราจารย์เกียรติคุณ ดร.ประดิษฐ์ เทอดทูล',
+    honorEn: 'Professor Emeritus in Mechanical Engineering, Chiang Mai University',
+    honorTh: 'ศาสตราจารย์เกียรติคุณ สาขาวิชาวิศวกรรมเครื่องกล มหาวิทยาลัยเชียงใหม่',
     expertiseEn: 'Expert in Heat Pipe Engineering',
     expertiseTh: 'ผู้เชี่ยวชาญด้านวิศวกรรมท่อความร้อน',
   },
   {
     name: 'Prof. Dr. Budsaba Kanoksilapatham',
     nameTh: 'ศาสตราจารย์ ดร.บุษบา กนกศิลปธรรม',
+    honorEn:
+      'Associate Fellow of the Royal Society of Thailand (Academy of Arts, Literary Arts — Western Foreign Languages and Literatures)',
+    honorTh:
+      'ภาคีสมาชิก ประเภทวิชาวรรณศิลป์ สาขาวิชาภาษาและวรรณคดีต่างประเทศตะวันตก สำนักศิลปกรรม ราชบัณฑิตยสภา',
     expertiseEn: 'Expert in Technical English for Engineering',
     expertiseTh: 'ผู้เชี่ยวชาญด้านภาษาอังกฤษเชิงเทคนิคสำหรับวิศวกรรม',
   },
