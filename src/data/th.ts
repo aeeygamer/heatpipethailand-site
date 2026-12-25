@@ -32,7 +32,7 @@ export const thData: SiteDictionary = {
     noResults: 'ไม่พบข้อมูลที่ตรงกับคำค้นหา',
   },
   home: {
-    kicker: 'จดทะเบียนตามกฎหมายไทย พ.ศ. 2565 · สมาคมวิชาชีพวิศวกรรม',
+    kicker: 'สมาคมวิชาชีพวิศวกรรม · จดทะเบียน พ.ศ. 2565',
     heroTitle: 'สมาคมท่อความร้อนและระบบความร้อน',
     heroHighlight: 'ประเทศไทย',
     heroSubtitle:
@@ -41,7 +41,7 @@ export const thData: SiteDictionary = {
     ctaSecondary: 'ผลงานและกิจกรรมที่ผ่านมา',
     metrics: [
       { value: '2565', label: 'ปีที่จดทะเบียนตามกฎหมายไทย' },
-      { value: '11 + 2', label: 'กรรมการบริหารและกิตติมศักดิ์' },
+      { value: '11', label: 'คณะกรรมการบริหารสมาคม' },
       { value: '5', label: 'วัตถุประสงค์หลักของสมาคม' },
       { value: '6', label: 'เทคโนโลยีท่อความร้อนหลัก' },
     ],

@@ -67,15 +67,15 @@ export default function AboutUsPage() {
                 </div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3">
-                <div className="font-mono-tech text-xl font-bold text-sky-700">1 + 5</div>
+                <div className="font-mono-tech text-xl font-bold text-sky-700">{EXECUTIVE_BOARD.length}</div>
                 <div className="mt-0.5 text-[11px] font-medium text-slate-600">
-                  {isTh ? 'นายก–อุปนายก' : 'Pres. & VPs'}
+                  {isTh ? 'กรรมการบริหาร' : 'Board Members'}
                 </div>
               </div>
               <div className="rounded-xl bg-slate-50 p-3">
-                <div className="font-mono-tech text-xl font-bold text-indigo-700">{directors.length}</div>
+                <div className="font-mono-tech text-xl font-bold text-indigo-700">{isTh ? '4 ปี' : '4 Yrs'}</div>
                 <div className="mt-0.5 text-[11px] font-medium text-slate-600">
-                  {isTh ? 'กรรมการฝ่าย' : 'Directors'}
+                  {isTh ? 'วาระดำรงตำแหน่ง' : 'Board Term'}
                 </div>
               </div>
             </div>

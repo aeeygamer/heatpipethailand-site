@@ -88,10 +88,10 @@ export default function HomePage() {
                 <motion.div
                   custom={0}
                   variants={fadeUp}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/80 bg-white/90 px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-sky-800 sm:px-3.5 sm:py-1.5 sm:text-[11px]"
+                  className="inline-flex max-w-full items-start gap-1.5 rounded-xl border border-sky-200/80 bg-white/95 px-2.5 py-1 font-mono-tech text-[10px] font-semibold leading-snug tracking-wide text-sky-800 sm:items-center sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                 >
-                  <ShieldCheck className="h-3 w-3 shrink-0 text-sky-600 sm:h-3.5 sm:w-3.5" />
-                  <span className="truncate">{t.home.kicker}</span>
+                  <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-sky-600 sm:mt-0 sm:h-3.5 sm:w-3.5" />
+                  <span className="break-words">{t.home.kicker}</span>
                 </motion.div>
 
                 <motion.h1

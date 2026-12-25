@@ -31,7 +31,7 @@ export const enData = {
     noResults: 'No matching pages or records found.',
   },
   home: {
-    kicker: 'REGISTERED UNDER THAI LAW IN 2022 · ENGINEERING ASSOCIATION',
+    kicker: 'ENGINEERING ASSOCIATION · EST. 2022',
     heroTitle: 'Heat Pipe and Heat System Association',
     heroHighlight: 'Thailand',
     heroSubtitle:
@@ -40,7 +40,7 @@ export const enData = {
     ctaSecondary: 'Activities & Projects',
     metrics: [
       { value: '2022', label: 'Registered under Thai Law' },
-      { value: '11 + 2', label: 'Executive Board & Honorary Advisors' },
+      { value: '11', label: 'Executive Board Members' },
       { value: '5', label: 'Core Association Objectives' },
       { value: '6', label: 'Heat Pipe Technologies Covered' },
     ],
