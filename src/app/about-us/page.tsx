@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, CheckCircle2, Clock, Crown, ShieldCheck, Users } from 'lucide-react';
+import { Award, Building2, CheckCircle2, Clock, Crown, Globe2, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { EXECUTIVE_BOARD, HONORARY_MEMBERS } from '@/data/shared';
+import { EXECUTIVE_BOARD, HONORARY_MEMBERS, PARTNER_INSTITUTIONS } from '@/data/shared';
 
 export default function AboutUsPage() {
   const { lang, t } = useLanguage();
@@ -194,6 +194,71 @@ export default function AboutUsPage() {
                 ? 'หมายเหตุ: คณะกรรมการบริหารสามารถแต่งตั้งคณะทำงานเฉพาะด้านเพิ่มเติม เช่น ฝ่ายวิชาการ ฝ่ายวิเทศสัมพันธ์ ปฏิคม และคณะกรรมการที่ปรึกษา ตามข้อบังคับสมาคม'
                 : 'Note: Under HPA bylaws, the Executive Board also oversees Academic, International Affairs, Protocol, and Advisory working committees.'}
             </p>
+          </div>
+
+          {/* Academic & Research Partner Network */}
+          <div id="network" className="scroll-mt-24 border-t border-slate-200/80 pt-12">
+            <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-indigo-700">
+              <Building2 className="h-4 w-4" />
+              {isTh ? 'เครือข่ายสถาบันอุดมศึกษาและวิจัยพันธมิตร' : 'ACADEMIC & RESEARCH PARTNER NETWORK'}
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
+              {isTh
+                ? 'ความร่วมมือกับสถาบันการศึกษาและหน่วยงานวิจัยทั้งในและต่างประเทศ'
+                : 'Partner Universities & Research Institutions'}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+              {isTh
+                ? 'สมาคมฯ ดำเนินงานร่วมกับเครือข่ายมหาวิทยาลัยและสถาบันวิจัยชั้นนำในประเทศไทยและต่างประเทศ เพื่อขับเคลื่อนการวิจัย การอบรมนานาชาติ และการประชุมวิชาการด้านท่อความร้อนและระบบพลังงาน'
+                : 'HPA Thailand collaborates closely with leading universities and national research institutes across Thailand and Asia-Pacific on thermal research, international training schools, and symposia.'}
+            </p>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-12">
+              <div className="glass-card rounded-2xl p-6 lg:col-span-7">
+                <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
+                  <Building2 className="h-3.5 w-3.5" />
+                  {isTh ? 'เครือข่ายสถาบันในประเทศไทย' : 'THAI ACADEMIC & RESEARCH NETWORK'}
+                </div>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  {PARTNER_INSTITUTIONS.thailand.map((p) => (
+                    <div
+                      key={p.abbr}
+                      className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white/90 p-3"
+                    >
+                      <span className="shrink-0 rounded-md bg-sky-50 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-sky-700">
+                        {p.abbr}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold leading-snug text-slate-900">
+                          {isTh ? p.th : p.en}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-slate-500">{isTh ? p.en : p.th}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="glass-card rounded-2xl p-6 lg:col-span-5">
+                <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
+                  <Globe2 className="h-3.5 w-3.5" />
+                  {isTh ? 'เครือข่ายความร่วมมือต่างประเทศ' : 'INTERNATIONAL COLLABORATORS'}
+                </div>
+                <ul className="mt-4 divide-y divide-slate-200/70">
+                  {PARTNER_INSTITUTIONS.international.map((p) => (
+                    <li key={p.en} className="flex items-start justify-between gap-3 py-2.5">
+                      <div>
+                        <div className="text-xs font-bold text-slate-900">{isTh ? p.th : p.en}</div>
+                        {isTh && <div className="text-[11px] text-slate-500">{p.en}</div>}
+                      </div>
+                      <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-slate-600">
+                        {p.country}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>

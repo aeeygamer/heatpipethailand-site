@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { PhotoGallery } from '@/components/PhotoGallery';
+import { LiveNewsSection } from '@/components/LiveNewsSection';
+import { PARTNER_INSTITUTIONS } from '@/data/shared';
 import { ASSCA_GALLERY, BRAND_MEDIA, HOME_GALLERY, STEM_CITY_GALLERY } from '@/data/media';
 
 const fadeUp = {
@@ -212,8 +214,39 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Compact Academic Partner Network Strip */}
+          <div className="mt-12 border-t border-slate-200/80 pt-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {isTh
+                  ? 'เครือข่ายสถาบันอุดมศึกษาและวิจัยพันธมิตร (ไทยและนานาชาติ)'
+                  : 'ACADEMIC & RESEARCH PARTNER NETWORK'}
+              </div>
+              <Link
+                href="/about-us/#network"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-orange-600"
+              >
+                {isTh ? 'ดูเครือข่ายพันธมิตรทั้งหมด' : 'View full network'} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PARTNER_INSTITUTIONS.thailand.map((p) => (
+                <span
+                  key={p.abbr}
+                  className="rounded-lg border border-slate-200/90 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                  title={isTh ? p.th : p.en}
+                >
+                  {p.abbr} · {isTh ? p.th : p.en}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* 2.5 LATEST NEWS (Google Sheet CSV Ready + Static Fallback) */}
+      <LiveNewsSection />
 
       {/* 3. ACTIVITIES & PAST PROJECTS + MEMBERSHIP CALLOUT */}
       <section className="border-b border-slate-200/80 bg-transparent py-16">

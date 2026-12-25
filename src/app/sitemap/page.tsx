@@ -37,8 +37,13 @@ export default function SitemapPage() {
       ],
     },
     {
-      title: isTh ? 'คลังข้อมูลย้อนหลัง (STISWB 2025 ไต้หวัน)' : 'Historical Archives (STISWB 2025 Taiwan)',
+      title: isTh ? 'คลังข้อมูลย้อนหลัง (STISWB 2026 & 2025)' : 'Historical Archives (STISWB 2026 & 2025)',
       links: [
+        {
+          href: '/archive/stiswb-2026/',
+          label: isTh ? 'คลังข้อมูล STISWB 2026 (สึคุบะ ญี่ปุ่น)' : 'STISWB 2026 Full Archive (Tsukuba, Japan)',
+          desc: isTh ? 'กำหนดการ 4 วัน, สถานที่ Epochal, เอกสาร, แพ็กเกจ และคณะกรรมการปี 2026' : 'Complete 2026 schedule, Epochal venue, downloads, poster & committees',
+        },
         {
           href: '/archive/stiswb-2025/registration/',
           label: isTh ? 'การลงทะเบียน STISWB 2025 (Archive)' : 'STISWB 2025 Registration (Archive)',

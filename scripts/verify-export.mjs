@@ -5,6 +5,7 @@ const OUT_DIR = path.resolve(process.cwd(), 'out');
 
 const EXPECTED_ROUTES = [
   'index.html',
+  'th/index.html',
   'about-us/index.html',
   'technologies/index.html',
   'activities/index.html',
@@ -19,11 +20,15 @@ const EXPECTED_ROUTES = [
   'membership/index.html',
   'sakura-program/index.html',
   'contact-us/index.html',
+  'archive/stiswb-2026/index.html',
   'archive/stiswb-2025/registration/index.html',
   'archive/stiswb-2025/conference-program/index.html',
   'sitemap/index.html',
   '_redirects',
   'favicon.png',
+  'og-image.png',
+  'robots.txt',
+  'sitemap.xml',
 ];
 
 const FORBIDDEN_PATTERNS = [

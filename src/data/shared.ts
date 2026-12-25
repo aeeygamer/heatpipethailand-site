@@ -439,3 +439,34 @@ export const EXTERNAL_LINKS = {
   stemCityManualPdf: 'https://drive.google.com/file/d/1Dw_5aRx9h_d2lAkHzNgJ5nB-2Hc-nA29/view?usp=sharing',
   stemCityCardsPdf: 'https://drive.google.com/file/d/1hSHGtPz54bTnAZDJunWNWV677oEn1aBe/view?usp=sharing',
 } as const;
+
+// Optional Google Sheet CSV URL for zero-code news updates (File -> Share -> Publish to web -> CSV)
+// Set NEXT_PUBLIC_NEWS_SHEET_CSV_URL in Cloudflare Pages / .env.local to activate live news rows.
+export const NEWS_SHEET_CSV_URL = process.env.NEXT_PUBLIC_NEWS_SHEET_CSV_URL || '';
+
+// Verified Thai & International Academic Partner Network (sourced from HPA records, ASSCA 2026, & STISWB)
+export const PARTNER_INSTITUTIONS = {
+  thailand: [
+    { abbr: 'CMU', en: 'Chiang Mai University', th: 'มหาวิทยาลัยเชียงใหม่' },
+    { abbr: 'SU', en: 'Silpakorn University', th: 'มหาวิทยาลัยศิลปากร' },
+    { abbr: 'MSU', en: 'Mahasarakham University', th: 'มหาวิทยาลัยมหาสารคาม' },
+    { abbr: 'KKU', en: 'Khon Kaen University', th: 'มหาวิทยาลัยขอนแก่น' },
+    { abbr: 'KMUTNB', en: "King Mongkut's University of Technology North Bangkok", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ' },
+    { abbr: 'NU', en: 'Naresuan University', th: 'มหาวิทยาลัยนเรศวร' },
+    { abbr: 'RMUTL', en: 'Rajamangala University of Technology Lanna', th: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา' },
+    { abbr: 'RMUTI', en: 'Rajamangala University of Technology Isan', th: 'มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน' },
+    { abbr: 'RMUTP', en: 'Rajamangala University of Technology Phra Nakhon', th: 'มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร' },
+    { abbr: 'SLRI', en: 'Synchrotron Light Research Institute (Public Organization)', th: 'สถาบันวิจัยแสงซินโครตรอน (องค์การมหาชน)' },
+    { abbr: 'AIT', en: 'Asian Institute of Technology (RERIC / IEJ)', th: 'สถาบันเทคโนโลยีแห่งเอเชีย (RERIC / IEJ)' },
+  ],
+  international: [
+    { country: 'Japan', en: 'High Energy Accelerator Research Organization (KEK)', th: 'สถาบันวิจัยเครื่องเร่งอนุภาคพลังงานสูง (KEK) ญี่ปุ่น' },
+    { country: 'Japan', en: 'University of Tsukuba', th: 'มหาวิทยาลัยสึคุบะ ประเทศญี่ปุ่น' },
+    { country: 'Japan', en: 'Kumamoto University', th: 'มหาวิทยาลัยคุมาโมโตะ ประเทศญี่ปุ่น' },
+    { country: 'South Korea', en: 'Korea University (Sejong Campus)', th: 'มหาวิทยาลัยเกาหลี (วิทยาเขตเซจง) เกาหลีใต้' },
+    { country: 'Australia', en: 'RMIT University', th: 'มหาวิทยาลัย RMIT ประเทศออสเตรเลีย' },
+    { country: 'China', en: 'Shanghai Jiao Tong University', th: 'มหาวิทยาลัยเซี่ยงไฮ้เจียวทง ประเทศจีน' },
+    { country: 'China', en: 'Tsinghua University', th: 'มหาวิทยาลัยชิงหวา ประเทศจีน' },
+    { country: 'Taiwan', en: 'Tamkang University', th: 'มหาวิทยาลัยตั้นเจียง ไต้หวัน' },
+  ],
+} as const;
