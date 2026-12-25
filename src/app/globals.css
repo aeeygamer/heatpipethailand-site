@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --font-space: 'Space Grotesk';
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-thai: 'IBM Plex Sans Thai';
+  --font-mono: 'JetBrains Mono';
+  --lab-bg: #f8fafc;
+  --lab-surface: #ffffff;
+  --lab-ink: #0f172a;
+  --lab-muted: #475569;
+  --thermal-cyan: #0284c7;
+  --thermal-indigo: #4f46e5;
+  --thermal-amber: #f97316;
+  --thermal-coral: #ef4444;
+  --thermal-gradient: linear-gradient(90deg, #0284c7 0%, #4f46e5 48%, #f97316 82%, #ef4444 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--lab-bg);
+    color: var(--lab-ink);
+    font-family: var(--font-jakarta), var(--font-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-space), var(--font-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[data-lang="th"] body {
+    font-family: var(--font-thai), var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.72;
+  }
+
+  html[data-lang="th"] h1,
+  html[data-lang="th"] h2,
+  html[data-lang="th"] h3 {
+    font-family: var(--font-thai), var(--font-space), sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Clean Futuristic Lab architectural dot-matrix & engineering grid */
+.lab-grid-bg {
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08), 0 16px 36px -14px rgba(79, 70, 229, 0.14);
+}
+
+.thermal-bar {
+  background: var(--thermal-gradient);
+}
+
+.thermal-text {
+  background: var(--thermal-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes hpDashFwd {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes hpDashRev {
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+
+@keyframes hpOscillate {
+  0%, 100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: -28;
+  }
+}
+
+.hp-flow-fwd {
+  animation: hpDashFwd 1.9s linear infinite;
+}
+
+.hp-flow-rev {
+  animation: hpDashRev 2.6s linear infinite;
+}
+
+.hp-oscillate {
+  animation: hpOscillate 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hp-flow-fwd,
+  .hp-flow-rev,
+  .hp-oscillate {
+    animation: none;
+  }
+}

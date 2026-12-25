@@ -1,0 +1,6 @@
+# Legacy Google Sites URL redirects (Cloudflare Pages / Netlify)
+/home / 301
+/stiswb-conference/stiswb-conference /stiswb-conference/ 301
+/high-school-stiswb /stiswb-conference/high-school-stiswb/ 301
+/registration /archive/stiswb-2025/registration/ 301
+/conference-program /archive/stiswb-2025/conference-program/ 301
