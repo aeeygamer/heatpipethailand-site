@@ -119,11 +119,11 @@ export const STISWB_TOPICS: ConferenceTopic[] = [
   { code: 'ITS', en: 'Innovation and Technology', th: 'นวัตกรรมและเทคโนโลยี', category: 'management-it' },
   {
     code: 'KMR',
-    en: 'Knowledge Management and Routine-to-Research',
-    th: 'การจัดการความรู้และงานวิจัยจากงานประจำ',
+    en: 'Knowledge Management and Routine-to-Research*',
+    th: 'การจัดการความรู้และงานวิจัยจากงานประจำ*',
     category: 'management-it',
-    noteEn: 'Presented in the same format as research sessions (scheduled in a separate session).',
-    noteTh: 'รูปแบบการนำเสนอเหมือนงานวิจัยทั่วไป โดยแยกเป็น Session เฉพาะ',
+    noteEn: '* For institutional and support staff — presented in the same format as research sessions (scheduled in a dedicated session).',
+    noteTh: '* สำหรับบุคลากรสายสนับสนุนและเจ้าหน้าที่หน่วยงาน — รูปแบบการนำเสนอเหมือนงานวิจัยทั่วไป โดยแยกเป็น Session เฉพาะ',
     addedIn: 2027,
   },
 ];
