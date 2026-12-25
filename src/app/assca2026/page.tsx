@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowLeft, Atom, Building2, Calendar, CheckCircle2, Globe2, Images, MapPin, Target } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { ASSCA_GALLERY } from '@/data/media';
@@ -40,12 +39,8 @@ export default function Assca2026Page() {
         {/* Quick Facts */}
         <div className="grid gap-4 md:grid-cols-3">
           {t.assca.facts.map((fact, idx) => (
-            <motion.div
+            <div
               key={fact.label}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.06 }}
               className="glass-card rounded-2xl p-5"
             >
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
@@ -59,7 +54,7 @@ export default function Assca2026Page() {
                 {fact.label}
               </div>
               <div className="mt-2 font-display text-base font-bold leading-snug text-slate-900">{fact.value}</div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

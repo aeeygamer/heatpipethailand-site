@@ -18,7 +18,7 @@ export const enData = {
       overview: { label: 'STISWB Hub (2027 & 2026)', desc: '2027 Kumamoto portals & archived 2026 conference overview' },
       highSchool: { label: 'High School STISWB', desc: 'International youth STEM conference & 2026 archive' },
       proceedings: { label: 'Proceedings Archive', desc: 'Searchable past papers (2009–2026) with 15 PDF volumes' },
-      statistics: { label: 'Accepted Paper Statistics', desc: 'Interactive Recharts data for 1,515+ accepted papers' },
+      statistics: { label: 'Accepted Paper Statistics', desc: 'Interactive Recharts data for 1,466+ accepted papers' },
       awards: { label: 'Awards for HS-STISWB', desc: 'Peer-review scoring & Gold / Silver / Bronze criteria' },
       registration: { label: 'Registration (2026 Archive)', desc: 'Archived 2026 packages, bank info & payment form' },
     },
@@ -237,7 +237,7 @@ export const enData = {
     },
     statistics: {
       title: 'STISWB Accepted Paper Statistics (2009–2026)',
-      lead: 'Interactive record of accepted papers across 17 completed STISWB editions (1,515 total papers) plus STISWB XVIII (2026, in process).',
+      lead: 'Interactive record of accepted papers across 17 completed STISWB editions (1,466 total papers) plus STISWB XVIII (2026, in process).',
       toggleOriginal: 'View Original Chart Image',
       toggleInteractive: 'Interactive Recharts View',
     },

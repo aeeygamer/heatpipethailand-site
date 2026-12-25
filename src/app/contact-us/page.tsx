@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink, Mail, MapPin, MessageCircle, Navigation } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
@@ -28,11 +27,7 @@ export default function ContactUsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Contact Details Cards */}
           <div className="space-y-4 lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="glass-card rounded-2xl border-l-4 border-l-sky-600 p-6"
-            >
+            <div className="glass-card rounded-2xl border-l-4 border-l-sky-600 p-6">
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
                 <MapPin className="h-4 w-4" />
                 {t.contact.addressLabel}
@@ -41,12 +36,9 @@ export default function ContactUsPage() {
               <div className="mt-1 text-xs font-medium text-slate-500">{t.brand.thaiSubtitle}</div>
               <p className="mt-3 text-sm leading-relaxed text-slate-700">{t.brand.address}</p>
               <div className="mt-3 font-mono-tech text-xs text-slate-400">GPS: {CONTACT.coordinates}</div>
-            </motion.div>
+            </div>
 
-            <motion.a
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.06 }}
+            <a
               href={`mailto:${CONTACT.email}`}
               className="glass-card glass-card-hover flex items-start gap-4 rounded-2xl p-6"
             >
@@ -64,12 +56,9 @@ export default function ContactUsPage() {
                   {lang === 'th' ? 'คลิกเพื่อส่งอีเมลถึงสมาคม' : 'Click to compose email'}
                 </div>
               </div>
-            </motion.a>
+            </a>
 
-            <motion.a
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 }}
+            <a
               href={CONTACT.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
@@ -90,7 +79,7 @@ export default function ContactUsPage() {
                   <ExternalLink className="h-3 w-3" />
                 </div>
               </div>
-            </motion.a>
+            </a>
           </div>
 
           {/* Embedded Google Maps */}

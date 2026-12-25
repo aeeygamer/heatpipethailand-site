@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowRight, Mail, MessageCircle, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
@@ -26,11 +25,7 @@ export default function MembershipPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Clean Futuristic Lab "Coming Soon" Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-8 shadow-sm backdrop-blur-xl sm:p-12"
-        >
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-8 shadow-sm backdrop-blur-xl sm:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-sky-400/20 via-indigo-400/15 to-orange-400/20 blur-3xl"
@@ -71,7 +66,7 @@ export default function MembershipPage() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Official Membership Categories */}
         <div className="mt-14">
@@ -87,12 +82,8 @@ export default function MembershipPage() {
 
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             {t.membership.tiers.map((tier, idx) => (
-              <motion.div
+              <div
                 key={tier.code}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
                 className={`glass-card glass-card-hover rounded-2xl border-t-4 p-6 ${
                   idx === 0
                     ? 'border-t-sky-600'
@@ -106,7 +97,7 @@ export default function MembershipPage() {
                 </div>
                 <h3 className="mt-2 font-display text-lg font-bold text-slate-900">{tier.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{tier.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

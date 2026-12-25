@@ -80,8 +80,8 @@ export default function StiswbHubPage() {
                     href={card.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white ${
-                      card.tone === 'hot' ? 'bg-slate-900 hover:bg-orange-600' : 'bg-sky-600 hover:bg-sky-700'
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition-colors ${
+                      card.tone === 'hot' ? 'bg-orange-600 hover:bg-orange-700' : 'bg-sky-600 hover:bg-sky-700'
                     }`}
                   >
                     {card.cta} <ExternalLink className="h-4 w-4" />
@@ -130,7 +130,7 @@ export default function StiswbHubPage() {
                 <p className="mt-1.5 text-sm text-slate-600">{t.nav.stiswbSub.statistics.desc}</p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sky-700">
-                {isTh ? 'ดูกราฟสถิติ (1,515+ บทความ)' : 'View Interactive Chart'} <ArrowRight className="h-3.5 w-3.5" />
+                {isTh ? 'ดูกราฟสถิติ (1,466 บทความ)' : 'View Interactive Chart'} <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 

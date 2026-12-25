@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   Archive,
   ArrowLeft,
@@ -127,13 +126,9 @@ export default function ArchiveStiswb2026Page() {
             <div className="glass-card rounded-2xl p-6 sm:p-7">
               <h3 className="font-display text-xl font-bold text-slate-900">{t.stiswb.timelineTitle}</h3>
               <ol className="mt-6 space-y-4">
-                {t.stiswb.milestones2026.map((m, idx) => (
-                  <motion.li
+                {t.stiswb.milestones2026.map((m) => (
+                  <li
                     key={m.step}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.05 }}
                     className="flex items-start gap-4 rounded-xl border border-slate-200/80 bg-white/90 p-4"
                   >
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 font-mono-tech text-xs font-bold text-white">
@@ -144,7 +139,7 @@ export default function ArchiveStiswb2026Page() {
                       <div className="mt-0.5 text-sm font-semibold text-slate-900">{m.label}</div>
                     </div>
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
-                  </motion.li>
+                  </li>
                 ))}
               </ol>
 

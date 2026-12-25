@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight, Atom, Flame, Snowflake, Thermometer, Zap } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -108,14 +107,10 @@ export default function TechnologiesPage() {
           </h2>
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {HEAT_PIPE_TECHNOLOGIES.map((tech, idx) => (
-              <motion.article
+            {HEAT_PIPE_TECHNOLOGIES.map((tech) => (
+              <article
                 key={tech.id}
                 id={tech.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (idx % 4) * 0.05 }}
                 className="glass-card glass-card-hover scroll-mt-24 rounded-2xl p-6"
               >
                 <div className="flex items-center justify-between gap-2">
@@ -159,7 +154,7 @@ export default function TechnologiesPage() {
                     <dd className="text-slate-800">{isTh ? tech.appsTh : tech.appsEn}</dd>
                   </div>
                 </dl>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>

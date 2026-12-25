@@ -91,8 +91,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </div>
         </Link>
 
-        {/* Desktop Nav — Single-Line, Association Core First, STISWB Supporting Behind Activities */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
+        {/* Desktop Nav — xl+ (1280px+) so iPad 1024px uses clean drawer without overlap */}
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main Navigation">
           <Link
             href="/"
             className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
@@ -228,7 +228,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           >
             <Search className="h-4 w-4 text-slate-500" />
             <span className="hidden 2xl:inline">{t.nav.searchShortcut}</span>
-            <kbd className="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-500 sm:inline">
+            <kbd className="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-500 xl:inline">
               Ctrl K
             </kbd>
           </button>
@@ -265,14 +265,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -280,7 +280,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl xl:hidden"
           >
             <nav className="mx-auto max-w-7xl space-y-1 px-4 py-4" aria-label="Mobile Navigation">
               <Link

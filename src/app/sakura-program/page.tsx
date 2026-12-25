@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Globe2, Mail, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
@@ -25,11 +24,7 @@ export default function SakuraProgramPage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-8 shadow-sm backdrop-blur-xl sm:p-12"
-        >
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-8 shadow-sm backdrop-blur-xl sm:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-rose-300/20 via-orange-300/15 to-sky-300/20 blur-3xl"
@@ -64,7 +59,7 @@ export default function SakuraProgramPage() {
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
     </div>
   );

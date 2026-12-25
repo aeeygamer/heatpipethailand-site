@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Award, Building2, CheckCircle2, Clock, Crown, Globe2, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { EXECUTIVE_BOARD, HONORARY_MEMBERS, PARTNER_INSTITUTIONS } from '@/data/shared';
@@ -99,13 +98,9 @@ export default function AboutUsPage() {
               {isTh ? 'สมาชิกกิตติมศักดิ์และที่ปรึกษาอาวุโส' : 'HONORARY MEMBERS & SENIOR ADVISORS'}
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {HONORARY_MEMBERS.map((m, idx) => (
-                <motion.div
+              {HONORARY_MEMBERS.map((m) => (
+                <div
                   key={m.name}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.06 }}
                   className="glass-card rounded-2xl border-l-4 border-l-orange-500 p-6"
                 >
                   <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
@@ -118,7 +113,7 @@ export default function AboutUsPage() {
                     {isTh ? m.honorTh : m.honorEn}
                   </div>
                   <div className="mt-1 text-sm text-slate-600">{isTh ? m.expertiseTh : m.expertiseEn}</div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -132,12 +127,7 @@ export default function AboutUsPage() {
 
             {/* Tier 1: President */}
             <div className="mt-5 flex justify-center">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="glass-card w-full max-w-md rounded-2xl border-t-4 border-t-sky-600 bg-gradient-to-b from-sky-50/70 to-white p-6 text-center shadow-sm"
-              >
+              <div className="glass-card w-full max-w-md rounded-2xl border-t-4 border-t-sky-600 bg-gradient-to-b from-sky-50/70 to-white p-6 text-center shadow-sm">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-100/80 px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-800">
                   <Crown className="h-3.5 w-3.5" />
                   {isTh ? president.roleTh : president.roleEn}
@@ -145,7 +135,7 @@ export default function AboutUsPage() {
                 <div className="mt-3 font-display text-lg font-bold text-slate-900">
                   {isTh ? president.nameTh : president.name}
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* Subtle vertical connector */}
@@ -156,14 +146,10 @@ export default function AboutUsPage() {
               <div className="mb-3 text-center font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {isTh ? 'คณะอุปนายกสมาคม (5 ท่าน)' : 'VICE PRESIDENTS (5)'}
               </div>
-              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-                {vicePresidents.map((m, idx) => (
-                  <motion.div
+              <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+                {vicePresidents.map((m) => (
+                  <div
                     key={m.no}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.04 }}
                     className="glass-card glass-card-hover rounded-2xl border-t-2 border-t-indigo-500 p-4"
                   >
                     <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
@@ -172,7 +158,7 @@ export default function AboutUsPage() {
                     <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">
                       {isTh ? m.nameTh : m.name}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -187,14 +173,10 @@ export default function AboutUsPage() {
                   ? 'กรรมการบริหารและฝ่ายดำเนินงานหลัก (ปฏิคม · ประชาสัมพันธ์ · นายทะเบียน · เหรัญญิก · เลขานุการ)'
                   : 'FUNCTIONAL DIRECTORS (PROTOCOL · PR · REGISTRAR · TREASURER · SECRETARY)'}
               </div>
-              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-                {directors.map((m, idx) => (
-                  <motion.div
+              <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+                {directors.map((m) => (
+                  <div
                     key={m.no}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.04 }}
                     className="glass-card glass-card-hover rounded-2xl border-t-2 border-t-slate-400 p-4"
                   >
                     <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-700">
@@ -203,7 +185,7 @@ export default function AboutUsPage() {
                     <div className="mt-2 font-display text-sm font-bold leading-snug text-slate-900">
                       {isTh ? m.nameTh : m.name}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>

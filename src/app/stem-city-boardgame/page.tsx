@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowLeft, BookOpen, Download, ExternalLink, Gamepad2, Images, Layers, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { EXTERNAL_LINKS } from '@/data/shared';
@@ -49,12 +48,8 @@ export default function StemCityBoardgamePage() {
 
           <div className="mt-4 grid gap-5 md:grid-cols-2">
             {t.boardgame.downloads.map((item, idx) => (
-              <motion.div
+              <div
                 key={item.code}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
                 className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl border-t-4 border-t-sky-600 p-6"
               >
                 <div>
@@ -81,7 +76,7 @@ export default function StemCityBoardgamePage() {
                     <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </a>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

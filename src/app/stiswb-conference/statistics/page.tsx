@@ -150,7 +150,7 @@ export default function StatisticsPage() {
                       );
                     }}
                   />
-                  <Bar dataKey="papersNum" radius={[6, 6, 0, 0]} maxBarSize={42}>
+                  <Bar dataKey="papersNum" radius={[6, 6, 0, 0]} maxBarSize={42} isAnimationActive={false}>
                     {chartData.map((entry) => (
                       <Cell
                         key={entry.year}

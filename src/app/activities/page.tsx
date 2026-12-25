@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Atom,
@@ -82,11 +81,7 @@ export default function ActivitiesPage() {
       <section className="mx-auto max-w-7xl space-y-8 px-4 py-14 sm:px-6 lg:px-8">
         {/* 1. ASSCA 2026 */}
         {show('international') && (
-          <motion.article
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass-card glass-card-hover overflow-hidden rounded-3xl border-t-4 border-t-indigo-600 p-6 sm:p-8"
-          >
+          <article className="glass-card glass-card-hover overflow-hidden rounded-3xl border-t-4 border-t-indigo-600 p-6 sm:p-8">
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-2">
@@ -133,14 +128,14 @@ export default function ActivitiesPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 lg:col-span-5">
-                {ASSCA_GALLERY.slice(0, 4).map((img, i) => (
+                {['/images/assca2026-03.webp', '/images/assca2026-04.webp', '/images/assca2026-06.webp', '/images/assca2026-02.webp'].map((src, i) => (
                   <Link
-                    key={img.id}
+                    key={src}
                     href="/assca2026/"
                     className="group aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
                   >
                     <img
-                      src={img.src}
+                      src={src}
                       alt={`ASSCA 2026 Team Thailand ${i + 1}`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -149,16 +144,12 @@ export default function ActivitiesPage() {
                 ))}
               </div>
             </div>
-          </motion.article>
+          </article>
         )}
 
         {/* 2. Stem City Boardgame */}
         {show('stem') && (
-          <motion.article
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass-card glass-card-hover overflow-hidden rounded-3xl border-t-4 border-t-sky-600 p-6 sm:p-8"
-          >
+          <article className="glass-card glass-card-hover overflow-hidden rounded-3xl border-t-4 border-t-sky-600 p-6 sm:p-8">
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-sky-700">
@@ -205,14 +196,14 @@ export default function ActivitiesPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 lg:col-span-5">
-                {STEM_CITY_GALLERY.slice(0, 4).map((img, i) => (
+                {['/images/stem-city-12.webp', '/images/stem-city-03.webp', '/images/stem-city-04.webp', '/images/stem-city-01.webp'].map((src, i) => (
                   <Link
-                    key={img.id}
+                    key={src}
                     href="/stem-city-boardgame/"
                     className="group aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
                   >
                     <img
-                      src={img.src}
+                      src={src}
                       alt={`Stem City Boardgame ${i + 1}`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -221,7 +212,7 @@ export default function ActivitiesPage() {
                 ))}
               </div>
             </div>
-          </motion.article>
+          </article>
         )}
 
         {/* 3. IHPC & IHPS + Sakura + STISWB Handover Grid */}
@@ -260,8 +251,8 @@ export default function ActivitiesPage() {
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                   {isTh
-                    ? 'สมาคมฯ รับมอบธงเจ้าภาพจัดการประชุมวิชาการ STISWB อย่างเป็นทางการ พร้อมรวบรวมคลังเอกสาร Proceedings (15 เล่ม PDF) และสถิติบทความกว่า 1,515 เรื่อง'
-                    : 'Official handover of the STISWB conference flag to HPA Thailand, maintaining the 2009–2026 Proceedings library (15 PDFs) and 1,515+ accepted papers record.'}
+                    ? 'สมาคมฯ รับมอบธงเจ้าภาพจัดการประชุมวิชาการ STISWB อย่างเป็นทางการ พร้อมรวบรวมคลังเอกสาร Proceedings (15 เล่ม PDF) และสถิติบทความ 1,466 เรื่อง'
+                    : 'Official handover of the STISWB conference flag to HPA Thailand, maintaining the 2009–2026 Proceedings library (15 PDFs) and 1,466 accepted papers record.'}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 border-t border-slate-200/70 pt-3 text-sm font-semibold">
                   <Link href="/stiswb-conference/proceedings/" className="inline-flex items-center gap-1 text-sky-700 hover:text-orange-600">

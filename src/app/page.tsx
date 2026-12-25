@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ExternalLink,
@@ -24,15 +23,6 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { PhotoGallery } from '@/components/PhotoGallery';
 import { BRAND_MEDIA, HOME_GALLERY } from '@/data/media';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
@@ -90,13 +80,9 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* LEFT COLUMN: Clean Crest + Bold Association Title + 1-Line Tagline + 2 Buttons */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              className="lg:col-span-6"
-            >
+            <div className="lg:col-span-6">
               {/* Official Crest + EST. 2024 */}
-              <motion.div custom={0} variants={fadeUp} className="flex items-center gap-4">
+              <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1.5 shadow-md ring-1 ring-sky-200/80 sm:h-20 sm:w-20">
                   <img
                     src={BRAND_MEDIA.logo}
@@ -114,33 +100,21 @@ export default function HomePage() {
                     {t.brand.thaiSubtitle}
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Main Association Headline */}
-              <motion.h1
-                custom={1}
-                variants={fadeUp}
-                className="mt-6 font-display text-3xl font-bold leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.1]"
-              >
+              <h1 className="mt-6 font-display text-3xl font-bold leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.1]">
                 {t.home.heroTitle}{' '}
                 <span className="thermal-text">{t.home.heroHighlight}</span>
-              </motion.h1>
+              </h1>
 
               {/* Concise 1-Sentence Mission Tagline */}
-              <motion.p
-                custom={2}
-                variants={fadeUp}
-                className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
-              >
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 {t.brand.tagline}
-              </motion.p>
+              </p>
 
               {/* Two Clean Action Buttons (Sky-Indigo Vibrant Primary + Crisp Glass Secondary) */}
-              <motion.div
-                custom={3}
-                variants={fadeUp}
-                className="mt-7 flex flex-wrap items-center gap-3"
-              >
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/about-us/"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-6 text-sm font-semibold text-white shadow-md shadow-sky-600/20 transition-all hover:-translate-y-0.5 hover:from-sky-700 hover:to-indigo-700"
@@ -155,16 +129,11 @@ export default function HomePage() {
                   <Thermometer className="h-4 w-4 text-orange-600" />
                   {isTh ? 'เทคโนโลยีท่อความร้อน' : 'Heat Pipe Technologies'}
                 </Link>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* RIGHT COLUMN: Large Prestigious Real Photography Collage */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
-            >
+            <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-white p-2 shadow-xl shadow-sky-900/10 ring-1 ring-slate-200/80">
                 {/* Main Featured Real Photo: Joint 22nd IHPC & 16th IHPS Opening Ceremony */}
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
@@ -218,7 +187,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -245,15 +214,11 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {missionPillars.map((item, idx) => {
+            {missionPillars.map((item) => {
               const Icon = item.icon;
               return (
-                <motion.article
+                <article
                   key={item.tag}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
                   className="group relative overflow-hidden rounded-2xl border border-white/90 bg-white/95 p-6 shadow-sm shadow-sky-900/5 transition-all hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div
@@ -270,7 +235,7 @@ export default function HomePage() {
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-                </motion.article>
+                </article>
               );
             })}
           </div>
@@ -449,13 +414,9 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {t.home.flagshipCards.map((card, idx) => (
-              <motion.article
+            {t.home.flagshipCards.map((card) => (
+              <article
                 key={card.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
                 className={`relative flex flex-col overflow-hidden rounded-2xl border bg-white/95 p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-7 ${
                   card.tone === 'hot'
                     ? 'border-orange-200/80 border-t-4 border-t-orange-500'
@@ -498,7 +459,7 @@ export default function HomePage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
 
