@@ -122,8 +122,8 @@ export const STISWB_TOPICS: ConferenceTopic[] = [
     en: 'Knowledge Management and Routine-to-Research*',
     th: 'การจัดการความรู้และงานวิจัยจากงานประจำ*',
     category: 'management-it',
-    noteEn: '* For institutional and support staff — presented in the same format as research sessions (scheduled in a dedicated session).',
-    noteTh: '* สำหรับบุคลากรสายสนับสนุนและเจ้าหน้าที่หน่วยงาน — รูปแบบการนำเสนอเหมือนงานวิจัยทั่วไป โดยแยกเป็น Session เฉพาะ',
+    noteEn: '* For institutional and support staff (scheduled in a dedicated session).',
+    noteTh: '* สำหรับบุคลากรสายสนับสนุนและเจ้าหน้าที่หน่วยงาน (แยกเป็น Session เฉพาะ)',
     addedIn: 2027,
   },
 ];
