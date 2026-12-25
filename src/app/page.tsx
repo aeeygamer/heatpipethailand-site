@@ -74,7 +74,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="mt-4 font-mono-tech text-xs font-bold uppercase tracking-widest text-sky-700">
-                  HPA · สทรร · EST. 2022
+                  EST. 2022
                 </div>
               </motion.div>
 
