@@ -304,7 +304,7 @@ export default function StiswbHubPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
-                CALL FOR PAPERS · 15 TRACKS
+                CALL FOR PAPERS · {STISWB_TOPICS.length} TRACKS
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">{t.stiswb.topicsTitle}</h2>
             </div>
@@ -322,7 +322,7 @@ export default function StiswbHubPage() {
 
           <div className="mt-4 flex flex-wrap gap-2">
             {[
-              { id: 'all', label: lang === 'th' ? 'ทุกสาขา (15)' : 'All Tracks (15)' },
+              { id: 'all', label: lang === 'th' ? `ทุกสาขา (${STISWB_TOPICS.length})` : `All Tracks (${STISWB_TOPICS.length})` },
               { id: 'energy', label: lang === 'th' ? 'พลังงานและสิ่งแวดล้อม' : 'Energy & Environment' },
               { id: 'mechanical', label: lang === 'th' ? 'เครื่องกล โยธา วัสดุ' : 'Mechanical, Civil & Materials' },
               { id: 'electrical', label: lang === 'th' ? 'ไฟฟ้าและเมคคาทรอนิกส์' : 'Electrical & Mechatronics' },
@@ -351,8 +351,20 @@ export default function StiswbHubPage() {
                   {tp.code}
                 </span>
                 <div>
-                  <div className="text-sm font-bold text-slate-900">{lang === 'th' ? tp.th : tp.en}</div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-bold text-slate-900">{lang === 'th' ? tp.th : tp.en}</span>
+                    {tp.addedIn && (
+                      <span className="rounded-full bg-orange-50 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-orange-700 border border-orange-200">
+                        {tp.addedIn}
+                      </span>
+                    )}
+                  </div>
                   <div className="mt-0.5 text-xs text-slate-500">{lang === 'th' ? tp.en : tp.th}</div>
+                  {(tp.noteEn || tp.noteTh) && (
+                    <div className="mt-1.5 text-[11px] leading-relaxed text-sky-800">
+                      {lang === 'th' ? tp.noteTh : tp.noteEn}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

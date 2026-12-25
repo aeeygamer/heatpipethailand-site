@@ -96,6 +96,9 @@ export interface ConferenceTopic {
   en: string;
   th: string;
   category: 'energy' | 'mechanical' | 'electrical' | 'bio-chem' | 'management-it';
+  noteEn?: string;
+  noteTh?: string;
+  addedIn?: number;
 }
 
 export const STISWB_TOPICS: ConferenceTopic[] = [
@@ -114,6 +117,15 @@ export const STISWB_TOPICS: ConferenceTopic[] = [
   { code: 'EBM', en: 'Engineering Business Management', th: 'การจัดการธุรกิจวิศวกรรม', category: 'management-it' },
   { code: 'APS', en: 'Applied Science and Innovation', th: 'วิทยาศาสตร์ประยุกต์และนวัตกรรม', category: 'energy' },
   { code: 'ITS', en: 'Innovation and Technology', th: 'นวัตกรรมและเทคโนโลยี', category: 'management-it' },
+  {
+    code: 'KMR',
+    en: 'Knowledge Management and Routine-to-Research',
+    th: 'การจัดการความรู้และงานวิจัยจากงานประจำ',
+    category: 'management-it',
+    noteEn: 'Presented in the same format as research sessions (scheduled in a separate session).',
+    noteTh: 'รูปแบบการนำเสนอเหมือนงานวิจัยทั่วไป โดยแยกเป็น Session เฉพาะ',
+    addedIn: 2027,
+  },
 ];
 
 export interface ProceedingItem {
