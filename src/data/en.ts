@@ -330,9 +330,9 @@ export const enData = {
     title: 'Association Membership',
     badge: 'Online application coming soon',
     headline: 'How to become a member',
-    body: 'Membership is open to academics, engineers, researchers, students and organizations in Thailand and abroad. Until the online application opens, please contact the Association Registrar by email or WhatsApp.',
+    body: 'Membership is open to academics, engineers, researchers, students and organizations in Thailand and abroad. Until the online application opens, please contact the Association by email or phone.',
     ctaEmail: 'Contact Registrar via Email',
-    ctaWhatsapp: 'Message via WhatsApp',
+    ctaWhatsapp: 'Call',
     tiersTitle: 'Official Membership Categories',
     tiers: [
       {
@@ -366,7 +366,7 @@ export const enData = {
     lead: 'Connect with the Heat Pipe and Heat System Association (HPA), Thailand for academic partnerships, conferences, workshops, or association inquiries.',
     addressLabel: 'Association Headquarters',
     emailLabel: 'Official Email',
-    whatsappLabel: 'WhatsApp',
+    whatsappLabel: 'Phone',
     mapTitle: 'Location — Chiang Mai Province, Thailand',
     openMaps: 'Open in Google Maps',
   },

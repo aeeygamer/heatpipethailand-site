@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact Us | ติดต่อสมาคม สทรร',
   description:
-    'Contact the Heat Pipe and Heat System Association (HPA), Thailand — Chiang Mai headquarters address, official email, WhatsApp, and Google Maps location.',
+    'Contact the Heat Pipe and Heat System Association (HPA), Thailand — Chiang Mai headquarters address, official email, phone, and Google Maps location.',
   alternates: { canonical: '/contact-us/' },
 };
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Mail, MessageCircle, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, Mail, Phone, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
 
@@ -47,13 +47,11 @@ export default function MembershipPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href={CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={CONTACT.conferencePhoneHref}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-sky-500 hover:text-sky-700"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-600" />
-                {t.membership.ctaWhatsapp} ({CONTACT.whatsappDisplay})
+                <Phone className="h-4 w-4 text-sky-600" />
+                {t.membership.ctaWhatsapp} {CONTACT.conferencePhoneDisplay}
               </a>
             </div>
 

@@ -3,8 +3,6 @@
 
 export const CONTACT = {
   email: 'heatpipethailand@hotmail.com',
-  whatsappDisplay: '+66 81 954 9688',
-  whatsappHref: 'https://wa.me/66819549688',
   conferencePhoneDisplay: '+66 81 258 0181',
   conferencePhoneHref: 'tel:+66812580181',
   conferenceContactPerson: 'Dr. Nattarat Chutwiboonkun',

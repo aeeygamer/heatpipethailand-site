@@ -22,7 +22,7 @@ export default function SitemapPage() {
         { href: '/assca2026/', label: t.nav.assca, desc: isTh ? 'คณะผู้แทนไทยใน ASSCA 2026 เกาหลีใต้' : 'Team Thailand delegation at Korea University (Sejong Campus)' },
         { href: '/membership/', label: t.nav.membership, desc: isTh ? 'ประเภทสมาชิกและช่องทางติดต่อนายทะเบียน' : 'Membership categories & upcoming online registration' },
         { href: '/sakura-program/', label: t.footer.sakuraLink, desc: isTh ? 'โครงการแลกเปลี่ยนวิทยาศาสตร์ Sakura' : 'Sakura Science Exchange Program announcements' },
-        { href: '/contact-us/', label: t.nav.contact, desc: isTh ? 'ที่อยู่สำนักงานใหญ่ อีเมล WhatsApp และแผนที่' : 'Chiang Mai HQ, email, WhatsApp & embedded Google Map' },
+        { href: '/contact-us/', label: t.nav.contact, desc: isTh ? 'ที่อยู่สำนักงานใหญ่ อีเมล โทรศัพท์ และแผนที่' : 'Chiang Mai HQ, email, phone & embedded Google Map' },
       ],
     },
     {

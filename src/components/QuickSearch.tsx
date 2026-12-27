@@ -62,7 +62,7 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
       { id: 'p-assca', group: pageGroup, title: t.nav.assca, subtitle: '/assca2026', href: '/assca2026/', keywords: 'assca korea university cryogenics superconducting slri' },
       { id: 'p-mem', group: pageGroup, title: t.nav.membership, subtitle: '/membership', href: '/membership/', keywords: 'membership join member สมัครสมาชิก' },
       { id: 'p-sakura', group: pageGroup, title: t.sakura.title, subtitle: '/sakura-program', href: '/sakura-program/', keywords: 'sakura japan exchange' },
-      { id: 'p-contact', group: pageGroup, title: t.nav.contact, subtitle: '/contact-us', href: '/contact-us/', keywords: 'contact chiang mai email whatsapp map' },
+      { id: 'p-contact', group: pageGroup, title: t.nav.contact, subtitle: '/contact-us', href: '/contact-us/', keywords: 'contact chiang mai email phone map' },
       { id: 'l-2027', group: liveGroup, title: 'STISWB 2027 (Kumamoto, Japan)', subtitle: 'https://stiswb.org', href: 'https://stiswb.org', external: true, keywords: 'stiswb 2027 kumamoto official portal' },
       { id: 'l-hs2027', group: liveGroup, title: 'HS-STISWB 2027 (Kumamoto, Japan)', subtitle: 'https://hs.stiswb.org', href: 'https://hs.stiswb.org', external: true, keywords: 'hs-stiswb 2027 high school kumamoto portal' },
     ];

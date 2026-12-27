@@ -2,13 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, ExternalLink, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUp, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { BRAND_MEDIA } from '@/data/media';
 import { CONTACT } from '@/data/shared';
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <footer className="relative border-t border-slate-200 bg-white/90 text-slate-600 backdrop-blur-md">
@@ -85,9 +85,9 @@ export function Footer() {
                 <a href={`mailto:${CONTACT.email}`} className="font-medium text-slate-900 hover:text-sky-700">{CONTACT.email}</a>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
-                <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-medium text-slate-900 hover:text-sky-700">
-                  WhatsApp: {CONTACT.whatsappDisplay}
+                <Phone className="h-4 w-4 shrink-0 text-sky-600" />
+                <a href={CONTACT.conferencePhoneHref} className="font-medium text-slate-900 hover:text-sky-700">
+                  {CONTACT.conferencePhoneDisplay} ({lang === 'th' ? CONTACT.conferenceContactPersonTh : CONTACT.conferenceContactPerson})
                 </a>
               </li>
             </ul>

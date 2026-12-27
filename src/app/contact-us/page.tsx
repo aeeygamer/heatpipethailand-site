@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ExternalLink, Mail, MapPin, MessageCircle, Navigation } from 'lucide-react';
+import { ExternalLink, Mail, MapPin, Phone, Navigation } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
 
@@ -59,24 +59,21 @@ export default function ContactUsPage() {
             </a>
 
             <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={CONTACT.conferencePhoneHref}
               className="glass-card glass-card-hover flex items-start gap-4 rounded-2xl p-6"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <MessageCircle className="h-5 w-5" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+                <Phone className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {t.contact.whatsappLabel}
                 </div>
                 <div className="mt-1 font-display text-base font-bold text-slate-900">
-                  {CONTACT.whatsappDisplay}
+                  {CONTACT.conferencePhoneDisplay}
                 </div>
-                <div className="mt-1 inline-flex items-center gap-1 text-xs text-emerald-700">
-                  {lang === 'th' ? 'เปิดแชท WhatsApp' : 'Open WhatsApp Chat'}
-                  <ExternalLink className="h-3 w-3" />
+                <div className="mt-1 text-xs text-sky-700">
+                  {lang === 'th' ? CONTACT.conferenceContactPersonTh : CONTACT.conferenceContactPerson}
                 </div>
               </div>
             </a>
