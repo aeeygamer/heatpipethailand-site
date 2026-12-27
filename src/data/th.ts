@@ -21,7 +21,7 @@ export const thData: SiteDictionary = {
       proceedings: { label: 'คลัง Proceedings', desc: 'ค้นหาและดาวน์โหลดเอกสารสืบเนื่อง (2009–2026) ครบ 15 เล่ม' },
       statistics: { label: 'สถิติบทความ STISWB', desc: 'กราฟโต้ตอบสถิติบทความสะสมกว่า 1,466 บทความ' },
       awards: { label: 'เกณฑ์รางวัล HS-STISWB', desc: 'เกณฑ์ประเมินโดยผู้ทรงคุณวุฒิและระดับเหรียญทอง/เงิน/ทองแดง' },
-      registration: { label: 'การลงทะเบียน (คลังปี 2026)', desc: 'ข้อมูลแพ็กเกจปี 2026 บัญชีธนาคาร และแบบฟอร์ม' },
+      registration: { label: 'การลงทะเบียน (คลังปี 2026)', desc: 'ข้อมูลแพ็กเกจปี 2026 (ปิดรับแล้ว)' },
     },
     boardgame: 'Stem City Boardgame',
     membership: 'สมัครสมาชิก',
@@ -240,7 +240,7 @@ export const thData: SiteDictionary = {
       title: 'สถิติบทความที่ได้รับการตอบรับในงาน STISWB (2009–2026)',
       lead: 'กราฟโต้ตอบสรุปจำนวนบทความวิจัยที่ได้รับการตอบรับตลอด 17 ครั้งที่ผ่านมา (รวม 1,466 บทความ) พร้อมสถานะครั้งที่ 18 (ปี 2026)',
       toggleOriginal: 'ดูภาพกราฟต้นฉบับเดิม',
-      toggleInteractive: 'กราฟโต้ตอบ Recharts',
+      toggleInteractive: 'กราฟแบบโต้ตอบ',
     },
     awards: {
       title: 'เกณฑ์การพิจารณารางวัล HS-STISWB',
@@ -271,7 +271,7 @@ export const thData: SiteDictionary = {
     },
     registration: {
       title: 'ข้อมูลการลงทะเบียน STISWB & HS-STISWB 2026 (คลังอ้างอิง)',
-      lead: 'ข้อมูลแพ็กเกจปี 2026 ช่องทางโอนเงินธนาคารกรุงไทย ลิงก์ EasyChair และแบบฟอร์มยืนยันการชำระเงิน สำหรับงานปี 2027 กรุณาตรวจสอบที่ stiswb.org หรือ hs.stiswb.org',
+      lead: 'ข้อมูลแพ็กเกจของงานปี 2026 ที่ซึคุบะ ปิดรับลงทะเบียนแล้ว สำหรับงานปี 2027 กรุณาตรวจสอบที่ stiswb.org หรือ hs.stiswb.org',
       bankTitle: 'ข้อมูลบัญชีธนาคาร (คลังปี 2026)',
       nonRefundable: 'ค่าลงทะเบียนไม่สามารถขอคืนเงินได้ (Non-refundable)',
       signInNote: 'หมายเหตุ: แบบฟอร์ม Google Form จำเป็นต้องลงชื่อเข้าใช้บัญชี Google เนื่องจากมีการอัปโหลดหลักฐานการโอนเงินและสำเนาหนังสือเดินทาง',
@@ -375,7 +375,7 @@ export const thData: SiteDictionary = {
     aboutText:
       'สมาคมท่อความร้อนและระบบความร้อน ประเทศไทย (HPA) — สมาคมวิชาชีพที่จดทะเบียนจัดตั้งเมื่อวันที่ 1 สิงหาคม พ.ศ. 2567 (เลขทะเบียน 9/2567) เพื่อส่งเสริมวิทยาศาสตร์ท่อความร้อน การจัดการความร้อน และระบบพลังงานอย่างยั่งยืน',
     colExplore: 'เมนูหลักสมาคม',
-    colStiswb: 'ระบบนิเวศ STISWB',
+    colStiswb: 'งานประชุม STISWB',
     colContact: 'สำนักงานใหญ่และติดต่อ',
     sakuraLink: 'โครงการ Sakura Program',
     sitemapLink: 'แผนผังเว็บไซต์ (Sitemap)',

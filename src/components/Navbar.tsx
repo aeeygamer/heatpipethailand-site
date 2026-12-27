@@ -153,7 +153,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-gradient-to-r from-sky-50 via-indigo-50 to-orange-50 px-3.5 py-2.5">
                     <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-700">
-                      {lang === 'th' ? 'เว็บไซต์งานปี 2027 (คุมาโมโตะ)' : '2027 LIVE PORTALS · KUMAMOTO'}
+                      {lang === 'th' ? 'เว็บไซต์งานปี 2027 (คุมาโมโตะ)' : '2027 conference websites · Kumamoto'}
                     </span>
                     <div className="flex items-center gap-2">
                       <a

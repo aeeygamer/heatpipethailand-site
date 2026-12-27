@@ -201,7 +201,7 @@ export default function TechnologiesPage() {
           </h2>
           <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
             {isTh
-              ? 'เปรียบเทียบกลไกหลัก การใช้ไส้พรุน ความยืดหยุ่นในการติดตั้ง และจุดเด่นสำคัญเพื่อเลือกใช้ให้เหมาะกับงาน'
+              ? 'เปรียบเทียบกลไกหลัก การใช้วัสดุพรุน ความยืดหยุ่นในการติดตั้ง และจุดเด่นสำคัญเพื่อเลือกใช้ให้เหมาะกับงาน'
               : 'A clear overview of driving mechanisms, wick structures, orientation flexibility, and primary advantages.'}
           </p>
 
@@ -212,7 +212,7 @@ export default function TechnologiesPage() {
                   <tr>
                     <th className="px-4 py-3.5">{isTh ? 'เทคโนโลยี' : 'Technology'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'กลไกขับเคลื่อน' : 'Driving Force'}</th>
-                    <th className="px-4 py-3.5">{isTh ? 'โครงสร้างไส้ (Wick)' : 'Wick Structure'}</th>
+                    <th className="px-4 py-3.5">{isTh ? 'โครงสร้างวัสดุพรุน (Wick)' : 'Wick Structure'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'ต้านแรงโน้มถ่วง' : 'Anti-Gravity'}</th>
                     <th className="px-4 py-3.5">{isTh ? 'จุดเด่นและประโยชน์หลัก' : 'Primary Benefit'}</th>
                   </tr>
@@ -242,7 +242,7 @@ export default function TechnologiesPage() {
                           </span>
                         ) : (
                           <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                            {isTh ? 'ไม่มีโครงสร้างไส้' : 'Wickless'}
+                            {isTh ? 'ไม่มีโครงสร้างวัสดุพรุน' : 'Wickless'}
                           </span>
                         )}
                       </td>

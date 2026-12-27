@@ -18,9 +18,9 @@ export const enData = {
       overview: { label: 'STISWB Hub (2027 & 2026)', desc: '2027 Kumamoto portals & archived 2026 conference overview' },
       highSchool: { label: 'High School STISWB', desc: 'International youth STEM conference & 2026 archive' },
       proceedings: { label: 'Proceedings Archive', desc: 'Searchable past papers (2009–2026) with 15 PDF volumes' },
-      statistics: { label: 'Accepted Paper Statistics', desc: 'Interactive Recharts data for 1,466+ accepted papers' },
+      statistics: { label: 'Accepted Paper Statistics', desc: 'Accepted papers by year and track (1,466 papers)' },
       awards: { label: 'Awards for HS-STISWB', desc: 'Peer-review scoring & Gold / Silver / Bronze criteria' },
-      registration: { label: 'Registration (2026 Archive)', desc: 'Archived 2026 packages, bank info & payment form' },
+      registration: { label: 'Registration (2026 Archive)', desc: 'Archived 2026 packages (registration closed)' },
     },
     boardgame: 'Stem City Boardgame',
     membership: 'Membership',
@@ -51,7 +51,7 @@ export const enData = {
     flagshipCards: [
       {
         id: 'stiswb-2027',
-        badge: '19TH INTERNATIONAL CONFERENCE · LIVE PORTAL',
+        badge: '19th International Conference · Official website',
         acronym: 'STISWB 2027',
         fullTitle: 'The 19th International Conference on Science, Technology and Innovation for Sustainable Well-Being',
         dates: '16–19 June 2027',
@@ -63,7 +63,7 @@ export const enData = {
       },
       {
         id: 'hs-stiswb-2027',
-        badge: '3RD HIGH SCHOOL CONFERENCE · LIVE PORTAL',
+        badge: '3rd High School Conference · Official website',
         acronym: 'HS-STISWB 2027',
         fullTitle: 'The 3rd International Conference for High School Students on Science, Technology and Innovation for Sustainable Well-Being',
         dates: '16–19 June 2027',
@@ -239,7 +239,7 @@ export const enData = {
       title: 'STISWB Accepted Paper Statistics (2009–2026)',
       lead: 'Interactive record of accepted papers across 17 completed STISWB editions (1,466 total papers) plus STISWB XVIII (2026, in process).',
       toggleOriginal: 'View Original Chart Image',
-      toggleInteractive: 'Interactive Recharts View',
+      toggleInteractive: 'Interactive chart',
     },
     awards: {
       title: 'Awards for High School STISWB (HS-STISWB)',
@@ -270,7 +270,7 @@ export const enData = {
     },
     registration: {
       title: 'STISWB & HS-STISWB 2026 Registration (Archive)',
-      lead: 'Archived registration packages, Krungthai Bank transfer instructions, EasyChair links, and payment verification form from the 2026 Tsukuba conference. For 2027 registration packages, please visit stiswb.org or hs.stiswb.org.',
+      lead: 'Archived registration packages from the 2026 Tsukuba conference. Registration is closed. For 2027, please visit stiswb.org or hs.stiswb.org.',
       bankTitle: 'Payment Information (2026 Archive)',
       nonRefundable: 'The registration fee is non-refundable.',
       signInNote: 'Note: Google Sign-In is required to submit the registration form because it includes payment slip & passport copy file uploads.',
@@ -374,7 +374,7 @@ export const enData = {
     aboutText:
       'Heat Pipe and Heat System Association (HPA), Thailand — a professional engineering association registered under Thai law on 1 August 2024 (Reg. No. 9/2567), dedicated to heat pipe science, thermal management, and energy systems.',
     colExplore: 'Explore HPA',
-    colStiswb: 'STISWB Ecosystem',
+    colStiswb: 'STISWB Conferences',
     colContact: 'Headquarters & Contact',
     sakuraLink: 'Sakura Program',
     sitemapLink: 'Sitemap',

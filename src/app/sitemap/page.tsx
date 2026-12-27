@@ -88,7 +88,7 @@ export default function SitemapPage() {
           >
             <div>
               <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
-                EXTERNAL LIVE PORTAL · 2027
+                Official website · 2027
               </div>
               <div className="mt-1 font-display text-lg font-bold text-slate-900">STISWB 2027 — stiswb.org</div>
               <div className="text-xs text-slate-600">{FLAGSHIP_2027.stiswb.venueEn} · {FLAGSHIP_2027.stiswb.datesEn}</div>
@@ -104,7 +104,7 @@ export default function SitemapPage() {
           >
             <div>
               <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
-                EXTERNAL LIVE PORTAL · 2027
+                Official website · 2027
               </div>
               <div className="mt-1 font-display text-lg font-bold text-slate-900">HS-STISWB 2027 — hs.stiswb.org</div>
               <div className="text-xs text-slate-600">{FLAGSHIP_2027.hsStiswb.venueEn} · {FLAGSHIP_2027.hsStiswb.datesEn}</div>

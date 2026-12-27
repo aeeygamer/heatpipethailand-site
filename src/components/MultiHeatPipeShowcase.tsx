@@ -42,9 +42,9 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     shortEn: 'Heat Pipe',
     shortTh: 'ท่อความร้อน',
     drivingForceEn: 'Capillary Force (Wick Structure)',
-    drivingForceTh: 'แรงแคปิลลารีผ่านโครงสร้างไส้ (Wick)',
+    drivingForceTh: 'แรงแคปิลลารีผ่านโครงสร้างวัสดุพรุน (Wick)',
     wickEn: 'Internal porous wick structure (sintered powder, wire screen mesh, or axial grooves)',
-    wickTh: 'โครงสร้างไส้พรุนภายในท่อ (ผงโลหะซินเตอร์ ตะแกรงลวด หรือร่องตามแนวแกน)',
+    wickTh: 'โครงสร้างวัสดุพรุนภายในท่อ (ผงโลหะซินเตอร์ ตะแกรงลวด หรือร่องตามแนวแกน)',
     wickRequired: 'yes',
     antiGravity: 'yes',
     orientationEn: 'Capable of operating in any orientation, including against gravity',
@@ -54,7 +54,7 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     descEn:
       'A sealed, evacuated container lined internally with a porous wick structure saturated with working fluid. Heat applied at the evaporator section vaporizes the working fluid; vapor flows through the adiabatic core to the condenser section, releases latent heat of vaporization, and returns as liquid through the wick structure by capillary action.',
     descTh:
-      'ภาชนะปิดสุญญากาศที่บุผนังด้านในด้วยโครงสร้างไส้พรุน (Wick structure) ซึ่งอิ่มตัวด้วยสารทำงาน เมื่อรับความร้อนที่ส่วนทำระเหย สารทำงานจะดูดซับความร้อนแฝงของการกลายเป็นไอและไหลผ่านส่วนกันความร้อนไปยังส่วนควบแน่นเพื่อคายความร้อนออก จากนั้นของเหลวจะไหลกลับสู่ส่วนทำระเหยตามโครงสร้างไส้ด้วยแรงแคปิลลารี',
+      'ภาชนะปิดสุญญากาศที่บุผนังด้านในด้วยโครงสร้างวัสดุพรุน (Wick structure) ซึ่งอิ่มตัวด้วยสารทำงาน เมื่อรับความร้อนที่ส่วนทำระเหย สารทำงานจะดูดซับความร้อนแฝงของการกลายเป็นไอและไหลผ่านส่วนกันความร้อนไปยังส่วนควบแน่นเพื่อคายความร้อนออก จากนั้นของเหลวจะไหลกลับสู่ส่วนทำระเหยตามโครงสร้างวัสดุพรุนด้วยแรงแคปิลลารี',
     appsEn: 'Computers and servers, LED lighting, aerospace thermal control, and compact heat exchangers',
     appsTh: 'ระบายความร้อนคอมพิวเตอร์และเซิร์ฟเวอร์ โคมไฟ LED ระบบควบคุมอุณหภูมิอวกาศ และเครื่องแลกเปลี่ยนความร้อน',
   },
@@ -67,9 +67,9 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     shortEn: 'Thermosyphon',
     shortTh: 'เทอร์โมไซฟอน',
     drivingForceEn: 'Gravity and Buoyancy (Wickless)',
-    drivingForceTh: 'แรงโน้มถ่วงและแรงลอยตัว (ไม่มีโครงสร้างไส้)',
+    drivingForceTh: 'แรงโน้มถ่วงและแรงลอยตัว (ไม่มีโครงสร้างวัสดุพรุน)',
     wickEn: 'Wickless sealed tube (smooth or internally grooved wall)',
-    wickTh: 'ท่อปิดไร้โครงสร้างไส้ (ผนังท่อเรียบหรือเซาะร่องภายใน)',
+    wickTh: 'ท่อปิดไร้โครงสร้างวัสดุพรุน (ผนังท่อเรียบหรือเซาะร่องภายใน)',
     wickRequired: 'no',
     antiGravity: 'no',
     orientationEn: 'Gravity-assisted — evaporator section must be located below the condenser section',
@@ -79,7 +79,7 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     descEn:
       'A wickless, gravity-assisted two-phase closed tube. Working fluid boils in the liquid pool at the lower evaporator section; vapor rises upward through the central vapor space to the upper condenser section, condenses on the cooled inner wall, and drains back down as a liquid film under gravity.',
     descTh:
-      'ท่อปิดสองสถานะแบบไม่มีโครงสร้างไส้ อาศัยแรงโน้มถ่วงในการหมุนเวียนสารทำงาน โดยสารทำงานในส่วนทำระเหยด้านล่างจะเดือดกลายเป็นไอลอยขึ้นสู่ส่วนควบแน่นด้านบน คายความร้อนและกลั่นตัวเป็นฟิล์มของเหลวไหลกลับลงตามผนังท่อด้านในสู่ส่วนทำระเหย',
+      'ท่อปิดสองสถานะแบบไม่มีโครงสร้างวัสดุพรุน อาศัยแรงโน้มถ่วงในการหมุนเวียนสารทำงาน โดยสารทำงานในส่วนทำระเหยด้านล่างจะเดือดกลายเป็นไอลอยขึ้นสู่ส่วนควบแน่นด้านบน คายความร้อนและกลั่นตัวเป็นฟิล์มของเหลวไหลกลับลงตามผนังท่อด้านในสู่ส่วนทำระเหย',
     appsEn: 'Industrial waste-heat recovery, HVAC heat-pipe heat exchangers, solar collectors, and thermal energy systems',
     appsTh: 'การนำความร้อนทิ้งกลับมาใช้ในอุตสาหกรรม เครื่องแลกเปลี่ยนความร้อนในระบบปรับอากาศ HVAC และแผงรับความร้อนแสงอาทิตย์',
   },
@@ -92,9 +92,9 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     shortEn: 'Loop Heat Pipe',
     shortTh: 'ท่อแบบวงรอบ',
     drivingForceEn: 'Capillary Force (Fine-Pore Evaporator Wick)',
-    drivingForceTh: 'แรงแคปิลลารีความดันสูง (ไส้พรุนละเอียดในส่วนทำระเหย)',
+    drivingForceTh: 'แรงแคปิลลารีความดันสูง (วัสดุพรุนละเอียดในส่วนทำระเหย)',
     wickEn: 'Fine-pore primary wick localized in the evaporator, coupled with a Compensation Chamber (CC)',
-    wickTh: 'โครงสร้างไส้พรุนละเอียดเฉพาะในส่วนทำระเหย เชื่อมต่อกับห้องชดเชยปริมาตร (Compensation Chamber)',
+    wickTh: 'โครงสร้างวัสดุพรุนละเอียดเฉพาะในส่วนทำระเหย เชื่อมต่อกับห้องชดเชยปริมาตร (Compensation Chamber)',
     wickRequired: 'partial',
     antiGravity: 'yes',
     orientationEn: 'Long-distance, flexible routing, and anti-gravity capable',
@@ -104,7 +104,7 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     descEn:
       'A unidirectional two-phase closed loop with separate smooth-walled vapor and liquid transport lines. A fine-pore wick localized inside the evaporator generates high capillary pressure, while the integrally coupled Compensation Chamber (CC) regulates working fluid inventory and operating stability.',
     descTh:
-      'ท่อความร้อนแบบวงรอบทิศทางเดียวที่แยกท่อส่งไอ (Vapor line) และท่อส่งของเหลวกลับ (Liquid line) ผนังเรียบออกจากกันอย่างสมบูรณ์ ใช้โครงสร้างไส้พรุนละเอียดเฉพาะในส่วนทำระเหยคู่กับห้องชดเชยปริมาตร (Compensation Chamber) เพื่อรักษาสมดุลสารทำงานและเสถียรภาพของระบบ',
+      'ท่อความร้อนแบบวงรอบทิศทางเดียวที่แยกท่อส่งไอ (Vapor line) และท่อส่งของเหลวกลับ (Liquid line) ผนังเรียบออกจากกันอย่างสมบูรณ์ ใช้โครงสร้างวัสดุพรุนละเอียดเฉพาะในส่วนทำระเหยคู่กับห้องชดเชยปริมาตร (Compensation Chamber) เพื่อรักษาสมดุลสารทำงานและเสถียรภาพของระบบ',
     appsEn: 'Satellites and spacecraft thermal control, avionics, and remote high-power electronics cooling',
     appsTh: 'ดาวเทียมและระบบควบคุมอุณหภูมิยานอวกาศ อากาศยาน และระบบระบายความร้อนอิเล็กทรอนิกส์ระยะไกล',
   },
@@ -117,9 +117,9 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     shortEn: 'Loop Thermosyphon',
     shortTh: 'เทอร์โมไซฟอนวงรอบ',
     drivingForceEn: 'Gravity Natural Circulation (Wickless Loop)',
-    drivingForceTh: 'การหมุนเวียนตามธรรมชาติด้วยแรงโน้มถ่วง (วงรอบไร้ไส้)',
+    drivingForceTh: 'การหมุนเวียนตามธรรมชาติด้วยแรงโน้มถ่วง (วงรอบไร้วัสดุพรุน)',
     wickEn: 'Wickless closed loop with separate vapor riser and liquid downcomer',
-    wickTh: 'วงรอบปิดไร้โครงสร้างไส้ แยกท่อไอขาขึ้น (Vapor riser) และท่อของเหลวขาลง (Liquid downcomer)',
+    wickTh: 'วงรอบปิดไร้โครงสร้างวัสดุพรุน แยกท่อไอขาขึ้น (Vapor riser) และท่อของเหลวขาลง (Liquid downcomer)',
     wickRequired: 'no',
     antiGravity: 'no',
     orientationEn: 'Gravity-assisted — condenser section elevated above the evaporator section',
@@ -144,17 +144,17 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     drivingForceEn: 'Thermally Driven Pressure Oscillations',
     drivingForceTh: 'การสั่นและหมุนเวียนจากความต่างความดันไอ–ของเหลว',
     wickEn: 'Wickless meandering capillary tube containing alternating liquid slugs and vapor plugs',
-    wickTh: 'ท่อคาปิลลารีขดไปมาแบบไม่มีโครงสร้างไส้ เกิดก้อนของเหลว (Liquid slugs) สลับฟองไอ (Vapor plugs)',
+    wickTh: 'ท่อคาปิลลารีขดไปมาแบบไม่มีโครงสร้างวัสดุพรุน เกิดก้อนของเหลว (Liquid slugs) สลับฟองไอ (Vapor plugs)',
     wickRequired: 'no',
     antiGravity: 'conditional',
     orientationEn: 'Orientation-flexible depending on loop design and operating heat load',
     orientationTh: 'มีความยืดหยุ่นต่อมุมวางและดัดขึ้นรูปได้ตามการออกแบบวงรอบและภาระความร้อน',
     benefitEn: 'Simple wickless structure, lightweight geometry, and rapid thermal response',
-    benefitTh: 'โครงสร้างเรียบง่ายไม่มีไส้พรุน น้ำหนักเบา ดัดเข้ารูปชิ้นงานได้ และตอบสนองทางความร้อนรวดเร็ว',
+    benefitTh: 'โครงสร้างเรียบง่ายไม่มีวัสดุพรุน น้ำหนักเบา ดัดเข้ารูปชิ้นงานได้ และตอบสนองทางความร้อนรวดเร็ว',
     descEn:
       'A wickless meandering closed-loop capillary tube partially filled with working fluid that naturally forms alternating liquid slugs and vapor plugs. Heating at the evaporator section and cooling at the condenser section induce self-sustaining pressure oscillations and circulation that transport both sensible and latent heat.',
     descTh:
-      'ท่อคาปิลลารีขนาดเล็กขดไปมาเป็นวงรอบปิดแบบไม่มีโครงสร้างไส้ บรรจุสารทำงานบางส่วนจนแรงตึงผิวทำให้เกิดก้อนของเหลว (Liquid slugs) สลับกับฟองไอ (Vapor plugs) เมื่อรับความร้อนที่ส่วนทำระเหยและระบายความร้อนที่ส่วนควบแน่น จะเกิดความต่างความดันผลักให้ก้อนของเหลวและฟองไอสั่นและหมุนเวียน ถ่ายเททั้งความร้อนสัมผัสและความร้อนแฝง',
+      'ท่อคาปิลลารีขนาดเล็กขดไปมาเป็นวงรอบปิดแบบไม่มีโครงสร้างวัสดุพรุน บรรจุสารทำงานบางส่วนจนแรงตึงผิวทำให้เกิดก้อนของเหลว (Liquid slugs) สลับกับฟองไอ (Vapor plugs) เมื่อรับความร้อนที่ส่วนทำระเหยและระบายความร้อนที่ส่วนควบแน่น จะเกิดความต่างความดันผลักให้ก้อนของเหลวและฟองไอสั่นและหมุนเวียน ถ่ายเททั้งความร้อนสัมผัสและความร้อนแฝง',
     appsEn: 'EV battery thermal management, power electronics modules, aerospace radiators, and flat heat spreaders',
     appsTh: 'ระบบจัดการความร้อนแบตเตอรี่รถ EV โมดูลอิเล็กทรอนิกส์กำลัง แผงระบายความร้อนอวกาศ และแผงกระจายความร้อน',
   },
@@ -167,9 +167,9 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     shortEn: 'Vapor Chamber',
     shortTh: 'เวเปอร์แชมเบอร์',
     drivingForceEn: '2D Vapor Spreading and Capillary Return',
-    drivingForceTh: 'การกระจายไอสองมิติและแรงแคปิลลารีผ่านโครงสร้างไส้',
+    drivingForceTh: 'การกระจายไอสองมิติและแรงแคปิลลารีผ่านโครงสร้างวัสดุพรุน',
     wickEn: 'Planar porous wick lining internal surfaces with structural support columns',
-    wickTh: 'โครงสร้างไส้พรุนแผ่นเรียบบุผนังภายในพร้อมเสาค้ำยันโครงสร้าง',
+    wickTh: 'โครงสร้างวัสดุพรุนแผ่นเรียบบุผนังภายในพร้อมเสาค้ำยันโครงสร้าง',
     wickRequired: 'yes',
     antiGravity: 'yes',
     orientationEn: 'Orientation-independent thin planar two-phase heat spreader',
@@ -179,7 +179,7 @@ export const HEAT_PIPE_TECHNOLOGIES: HeatPipeTechSpec[] = [
     descEn:
       'A flat-plate two-phase heat pipe designed for two-dimensional heat spreading. Vapor generated above a concentrated heat source expands across the evacuated internal cavity, condenses uniformly along the cooled condensing plate, and returns radially to the evaporator through the sintered wick structure.',
     descTh:
-      'ท่อความร้อนแบบแผ่นเรียบที่ออกแบบมาเพื่อการกระจายความร้อนแบบสองมิติ (Two-dimensional heat spreading) ไอที่ระเหยเหนือแหล่งความร้อนเฉพาะจุดจะขยายตัวเต็มโพรงสุญญากาศ คายความร้อนและควบแน่นสม่ำเสมอทั่วแผ่นด้านบน แล้วไหลกลับสู่บริเวณรับความร้อนผ่านโครงสร้างไส้พรุน',
+      'ท่อความร้อนแบบแผ่นเรียบที่ออกแบบมาเพื่อการกระจายความร้อนแบบสองมิติ (Two-dimensional heat spreading) ไอที่ระเหยเหนือแหล่งความร้อนเฉพาะจุดจะขยายตัวเต็มโพรงสุญญากาศ คายความร้อนและควบแน่นสม่ำเสมอทั่วแผ่นด้านบน แล้วไหลกลับสู่บริเวณรับความร้อนผ่านโครงสร้างวัสดุพรุน',
     appsEn: 'AI and GPU processors, smartphones and ultrathin laptops, high-power LEDs, laser diodes, and 5G telecom hardware',
     appsTh: 'ชิปประมวลผล AI/GPU สมาร์ตโฟนและโน้ตบุ๊กบางเฉียบ หลอด LED กำลังสูง เลเซอร์ และอุปกรณ์สื่อสาร 5G',
   },
@@ -213,9 +213,9 @@ export function TechDiagram({ id }: { id: TechKey }) {
           <path id={pBot} d="M 268 101 H 52" />
         </defs>
 
-        <text x="66" y="13" fontSize="8.5" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">EVAPORATOR (HEAT IN)</text>
-        <text x="160" y="13" fontSize="8" fontFamily="monospace" fill="#475569" fontWeight="700" textAnchor="middle">ADIABATIC</text>
-        <text x="254" y="13" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER (HEAT OUT)</text>
+        <text x="66" y="13" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="middle">EVAPORATOR (HEAT IN)</text>
+        <text x="160" y="13" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#475569" fontWeight="700" textAnchor="middle">ADIABATIC</text>
+        <text x="254" y="13" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER (HEAT OUT)</text>
 
         <g stroke="#ea580c" strokeWidth="1.6" strokeLinecap="round" fill="none">
           <path d="M46 21 v11 m-3 -3 l3 3 l3 -3" />
@@ -258,8 +258,8 @@ export function TechDiagram({ id }: { id: TechKey }) {
           <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite"><mpath href={`#${pBot}`} /></animateMotion>
         </circle>
 
-        <text x="160" y="69" fontSize="8" fontFamily="monospace" fill="#334155" fontWeight="700" textAnchor="middle">VAPOR FLOW →</text>
-        <text x="160" y="142" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID RETURN IN WICK STRUCTURE (CAPILLARY)</text>
+        <text x="160" y="69" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#334155" fontWeight="700" textAnchor="middle">VAPOR FLOW →</text>
+        <text x="160" y="142" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID RETURN IN WICK STRUCTURE (CAPILLARY)</text>
       </svg>
     );
   }
@@ -281,28 +281,28 @@ export function TechDiagram({ id }: { id: TechKey }) {
           <path id={pFilmR} d="M 186 28 V 100" />
         </defs>
 
-        <text x="108" y="34" fontSize="9" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="end">CONDENSER</text>
-        <text x="108" y="46" fontSize="8" fontFamily="monospace" fill="#64748b" textAnchor="end">Liquid Film ↓</text>
-        <text x="108" y="76" fontSize="8" fontFamily="monospace" fill="#475569" fontWeight="700" textAnchor="end">ADIABATIC</text>
-        <text x="108" y="110" fontSize="9" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="end">EVAPORATOR</text>
-        <text x="108" y="122" fontSize="8" fontFamily="monospace" fill="#64748b" textAnchor="end">Liquid Pool</text>
+        <text x="108" y="34" fontSize="9" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="end">CONDENSER</text>
+        <text x="108" y="46" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#64748b" textAnchor="end">Liquid Film ↓</text>
+        <text x="108" y="76" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#475569" fontWeight="700" textAnchor="end">ADIABATIC</text>
+        <text x="108" y="110" fontSize="9" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="end">EVAPORATOR</text>
+        <text x="108" y="122" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#64748b" textAnchor="end">Liquid Pool</text>
 
         <g stroke="#0284c7" strokeWidth="1.6" strokeLinecap="round" fill="none">
           <path d="M198 30 h14 m-3.5 -3 l3.5 3 l-3.5 3" />
           <path d="M198 44 h14 m-3.5 -3 l3.5 3 l-3.5 3" />
         </g>
-        <text x="218" y="40" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700">HEAT OUT</text>
+        <text x="218" y="40" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700">HEAT OUT</text>
 
         <g stroke="#ea580c" strokeWidth="1.6" strokeLinecap="round" fill="none">
           <path d="M212 106 h-14 m3.5 -3 l-3.5 3 l3.5 3" />
           <path d="M212 120 h-14 m3.5 -3 l-3.5 3 l3.5 3" />
         </g>
-        <text x="218" y="116" fontSize="8" fontFamily="monospace" fill="#c2410c" fontWeight="700">HEAT IN</text>
+        <text x="218" y="116" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700">HEAT IN</text>
 
         <g stroke="#475569" strokeWidth="1.6" fill="none">
           <path d="M286 36 V116 m-4.5 -5.5 l4.5 5.5 l4.5 -5.5" />
         </g>
-        <text x="286" y="26" fontSize="8.5" fontFamily="monospace" fill="#334155" fontWeight="700" textAnchor="middle">GRAVITY</text>
+        <text x="286" y="26" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#334155" fontWeight="700" textAnchor="middle">GRAVITY</text>
 
         <rect x="126" y="12" width="68" height="124" rx="26" fill="#f8fafc" stroke={`url(#${uid}-g)`} strokeWidth="2.3" />
         <path d="M 128 98 Q 160 93 192 98 V 110 A 24 24 0 0 1 168 134 H 152 A 24 24 0 0 1 128 110 Z" fill="#f97316" fillOpacity="0.26" />
@@ -342,7 +342,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
           <path d="M90 22 v13 m-3 -3 l3 3 l3 -3" />
           <path d="M106 22 v13 m-3 -3 l3 3 l3 -3" />
         </g>
-        <text x="90" y="16" fontSize="8.5" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">HEAT IN</text>
+        <text x="90" y="16" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="middle">HEAT IN</text>
 
         <g stroke="#0284c7" strokeWidth="1.5" strokeLinecap="round" fill="none">
           <path d="M242 24 v-12 m-3 3 l3 -3 l3 3" />
@@ -351,25 +351,25 @@ export function TechDiagram({ id }: { id: TechKey }) {
         </g>
 
         <rect x="20" y="40" width="44" height="56" rx="9" fill="#6366f1" fillOpacity="0.15" stroke="#4f46e5" strokeWidth="1.9" />
-        <text x="42" y="65" fontSize="9.5" fontFamily="monospace" fill="#4338ca" fontWeight="700" textAnchor="middle">CC</text>
-        <text x="42" y="77" fontSize="6.8" fontFamily="monospace" fill="#4338ca" textAnchor="middle">Chamber</text>
+        <text x="42" y="65" fontSize="9.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#4338ca" fontWeight="700" textAnchor="middle">CC</text>
+        <text x="42" y="77" fontSize="6.8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#4338ca" textAnchor="middle">Chamber</text>
 
         <rect x="64" y="40" width="52" height="56" rx="9" fill="#f97316" fillOpacity="0.18" stroke="#ea580c" strokeWidth="2.1" />
         <rect x="69" y="46" width="42" height="44" rx="5" fill="#fed7aa" fillOpacity="0.45" stroke="#ea580c" strokeWidth="0.9" strokeDasharray="2 2" />
-        <text x="90" y="65" fontSize="8.5" fontFamily="monospace" fill="#9a3412" fontWeight="700" textAnchor="middle">EVAP</text>
-        <text x="90" y="77" fontSize="7" fontFamily="monospace" fill="#c2410c" textAnchor="middle">Primary Wick</text>
+        <text x="90" y="65" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#9a3412" fontWeight="700" textAnchor="middle">EVAP</text>
+        <text x="90" y="77" fontSize="7" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" textAnchor="middle">Primary Wick</text>
 
         <rect x="224" y="28" width="76" height="80" rx="11" fill="#0284c7" fillOpacity="0.14" stroke="#0284c7" strokeWidth="2.1" />
         <path d="M236 42 H288 L236 58 H288 L236 74 H288 L236 90 H288" fill="none" stroke="#0284c7" strokeWidth="1.5" strokeOpacity="0.7" />
-        <text x="262" y="122" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER (HEAT OUT)</text>
+        <text x="262" y="122" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER (HEAT OUT)</text>
 
         <use href={`#${pVap}`} fill="none" stroke="#ea580c" strokeWidth="7" strokeOpacity="0.14" strokeLinecap="round" />
         <use href={`#${pVap}`} fill="none" stroke="#ea580c" strokeWidth="2.3" strokeDasharray="7 5" className="hp-flow-fwd" />
         <use href={`#${pLiq}`} fill="none" stroke="#0284c7" strokeWidth="7" strokeOpacity="0.14" strokeLinecap="round" />
         <use href={`#${pLiq}`} fill="none" stroke="#0284c7" strokeWidth="2.2" strokeDasharray="7 5" className="hp-flow-fwd" />
 
-        <text x="172" y="34" fontSize="8" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">VAPOR LINE →</text>
-        <text x="148" y="130" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID LINE TO CC</text>
+        <text x="172" y="34" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="middle">VAPOR LINE →</text>
+        <text x="148" y="130" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID LINE TO CC</text>
 
         <circle r="3.2" fill="#ea580c">
           <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href={`#${pVap}`} /></animateMotion>
@@ -400,23 +400,23 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <g stroke="#475569" strokeWidth="1.5" fill="none">
           <path d="M294 38 V106 m-4 -5 l4 5 l4 -5" />
         </g>
-        <text x="294" y="28" fontSize="8.5" fontFamily="monospace" fill="#334155" fontWeight="700" textAnchor="middle">GRAVITY</text>
+        <text x="294" y="28" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#334155" fontWeight="700" textAnchor="middle">GRAVITY</text>
 
         <rect x="196" y="14" width="76" height="40" rx="9" fill="#0284c7" fillOpacity="0.16" stroke="#0284c7" strokeWidth="2.1" />
-        <text x="234" y="33" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER</text>
-        <text x="234" y="45" fontSize="7.5" fontFamily="monospace" fill="#0369a1" textAnchor="middle">HEAT OUT ↑</text>
+        <text x="234" y="33" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER</text>
+        <text x="234" y="45" fontSize="7.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" textAnchor="middle">HEAT OUT ↑</text>
 
         <rect x="34" y="88" width="82" height="42" rx="9" fill="#f97316" fillOpacity="0.18" stroke="#ea580c" strokeWidth="2.1" />
-        <text x="75" y="107" fontSize="8.5" fontFamily="monospace" fill="#9a3412" fontWeight="700" textAnchor="middle">EVAPORATOR</text>
-        <text x="75" y="119" fontSize="7.5" fontFamily="monospace" fill="#c2410c" textAnchor="middle">HEAT IN ↑</text>
+        <text x="75" y="107" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#9a3412" fontWeight="700" textAnchor="middle">EVAPORATOR</text>
+        <text x="75" y="119" fontSize="7.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" textAnchor="middle">HEAT IN ↑</text>
 
         <use href={`#${pRiser}`} fill="none" stroke="#ea580c" strokeWidth="7" strokeOpacity="0.14" strokeLinecap="round" />
         <use href={`#${pRiser}`} fill="none" stroke="#ea580c" strokeWidth="2.3" strokeDasharray="7 5" className="hp-flow-fwd" />
         <use href={`#${pDown}`} fill="none" stroke="#0284c7" strokeWidth="7" strokeOpacity="0.14" strokeLinecap="round" />
         <use href={`#${pDown}`} fill="none" stroke="#0284c7" strokeWidth="2.2" strokeDasharray="7 5" className="hp-flow-fwd" />
 
-        <text x="128" y="19" fontSize="8" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">VAPOR RISER ↑</text>
-        <text x="186" y="132" fontSize="8" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID DOWNCOMER</text>
+        <text x="128" y="19" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="middle">VAPOR RISER ↑</text>
+        <text x="186" y="132" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">← LIQUID DOWNCOMER</text>
 
         <circle r="3.2" fill="#ea580c">
           <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href={`#${pRiser}`} /></animateMotion>
@@ -450,8 +450,8 @@ export function TechDiagram({ id }: { id: TechKey }) {
           />
         </defs>
 
-        <text x="160" y="13" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER SECTION (HEAT OUT ↑)</text>
-        <text x="160" y="142" fontSize="8.5" fontFamily="monospace" fill="#c2410c" fontWeight="700" textAnchor="middle">EVAPORATOR SECTION (HEAT IN ↑) · LIQUID SLUGS / VAPOR PLUGS</text>
+        <text x="160" y="13" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">CONDENSER SECTION (HEAT OUT ↑)</text>
+        <text x="160" y="142" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#c2410c" fontWeight="700" textAnchor="middle">EVAPORATOR SECTION (HEAT IN ↑) · LIQUID SLUGS / VAPOR PLUGS</text>
 
         <rect x="40" y="20" width="240" height="32" rx="8" fill="#0284c7" fillOpacity="0.1" stroke="#0284c7" strokeOpacity="0.35" strokeWidth="1" />
         <rect x="40" y="92" width="240" height="34" rx="8" fill="#f97316" fillOpacity="0.12" stroke="#ea580c" strokeOpacity="0.35" strokeWidth="1" />
@@ -500,7 +500,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <path id={pLiqR} d="M 282 46 V 93 H 172" />
       </defs>
 
-      <text x="160" y="13" fontSize="8.5" fontFamily="monospace" fill="#0369a1" fontWeight="700" textAnchor="middle">UNIFORM CONDENSING SURFACE (HEAT OUT ↑)</text>
+      <text x="160" y="13" fontSize="8.5" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#0369a1" fontWeight="700" textAnchor="middle">UNIFORM CONDENSING SURFACE (HEAT OUT ↑)</text>
 
       <g stroke="#0284c7" strokeWidth="1.5" strokeLinecap="round" fill="none">
         <path d="M56 32 V20 m-3 3 l3 -3 l3 3" />
@@ -517,7 +517,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
       <rect x="279" y="47" width="8" height="42" rx="2" fill="#94a3b8" fillOpacity="0.38" />
 
       <rect x="122" y="100" width="76" height="21" rx="5" fill="#ea580c" fillOpacity="0.2" stroke="#ea580c" strokeWidth="1.8" />
-      <text x="160" y="113.5" fontSize="8.2" fontFamily="monospace" fill="#9a3412" fontWeight="700" textAnchor="middle">HEAT SOURCE</text>
+      <text x="160" y="113.5" fontSize="8.2" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#9a3412" fontWeight="700" textAnchor="middle">HEAT SOURCE</text>
 
       <use href={`#${pVapL}`} fill="none" stroke="#ea580c" strokeWidth="2.2" strokeDasharray="7 5" className="hp-flow-fwd" />
       <use href={`#${pVapR}`} fill="none" stroke="#ea580c" strokeWidth="2.2" strokeDasharray="7 5" className="hp-flow-fwd" />
@@ -537,7 +537,7 @@ export function TechDiagram({ id }: { id: TechKey }) {
         <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href={`#${pLiqR}`} /></animateMotion>
       </circle>
 
-      <text x="160" y="140" fontSize="8" fontFamily="monospace" fill="#475569" fontWeight="700" textAnchor="middle">
+      <text x="160" y="140" fontSize="8" fontFamily="'Plus Jakarta Sans', sans-serif" fill="#475569" fontWeight="700" textAnchor="middle">
         2D VAPOR SPREADING + WICK STRUCTURE RETURN
       </text>
     </svg>

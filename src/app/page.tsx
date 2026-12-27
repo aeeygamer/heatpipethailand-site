@@ -117,7 +117,7 @@ export default function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/about-us/"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-6 text-sm font-semibold text-white shadow-md shadow-sky-600/20 transition-all hover:-translate-y-0.5 hover:from-sky-700 hover:to-indigo-700"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-sky-800"
                 >
                   {t.home.ctaPrimary}
                   <ArrowRight className="h-4 w-4" />

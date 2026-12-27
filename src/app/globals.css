@@ -46,8 +46,15 @@
     letter-spacing: -0.01em;
   }
 
+  /* Labels use the body sans (not monospace) so the site reads as a formal association, not a code UI */
   .font-mono-tech {
-    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-jakarta), var(--font-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  html[data-lang="th"] .font-mono-tech {
+    font-family: var(--font-thai), var(--font-jakarta), sans-serif;
+    letter-spacing: 0;
   }
 }
 
@@ -79,10 +86,7 @@
 }
 
 .thermal-text {
-  background: var(--thermal-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #0369a1;
 }
 
 @keyframes hpDashFwd {

@@ -43,7 +43,7 @@ export default function HighSchoolStiswbPage() {
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
                 <Sparkles className="h-3.5 w-3.5" />
-                {lang === 'th' ? 'เว็บไซต์งานปี 2027 เปิดใช้งานแล้ว' : 'UPCOMING 2027 EDITION · LIVE PORTAL'}
+                {lang === 'th' ? 'เว็บไซต์งานปี 2027 เปิดใช้งานแล้ว' : '2027 edition · Official website'}
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
                 HS-STISWB 2027 ({lang === 'th' ? FLAGSHIP_2027.hsStiswb.editionTh : FLAGSHIP_2027.hsStiswb.edition}) — {lang === 'th' ? FLAGSHIP_2027.hsStiswb.venueTh : FLAGSHIP_2027.hsStiswb.venueEn}
