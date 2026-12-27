@@ -21,6 +21,7 @@ import {
   Camera,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { FLAGSHIP_2027 } from '@/data/shared';
 import { PhotoGallery } from '@/components/PhotoGallery';
 import { BRAND_MEDIA, HOME_GALLERY } from '@/data/media';
 
@@ -63,6 +64,29 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* 1b. STISWB 2027 — slim band so the upcoming conference is visible near the top */}
+      <section aria-label="STISWB 2027" className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <p className="text-sm text-slate-700">
+            <span className="font-semibold text-slate-900">STISWB 2027 &amp; HS-STISWB 2027</span>
+            <span className="block sm:inline">
+              <span className="hidden text-slate-300 sm:mx-2 sm:inline" aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">{lang === 'th' ? FLAGSHIP_2027.stiswb.datesTh : FLAGSHIP_2027.stiswb.datesEn}</span>
+              <span className="text-slate-300" aria-hidden="true"> · </span>
+              {lang === 'th' ? FLAGSHIP_2027.stiswb.venueTh : FLAGSHIP_2027.stiswb.venueEn}
+            </span>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a href={FLAGSHIP_2027.stiswb.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-sky-800">
+              stiswb.org
+            </a>
+            <a href={FLAGSHIP_2027.hsStiswb.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:border-sky-600 hover:text-sky-800">
+              hs.stiswb.org
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 1. VISUAL-FIRST SPLIT 50/50 EDITORIAL HERO (Real HPA International Photography) */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-white via-sky-50/40 to-orange-50/35">
         <div className="h-1 w-full thermal-bar" aria-hidden="true" />

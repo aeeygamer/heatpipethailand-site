@@ -328,9 +328,9 @@ export const enData = {
   membership: {
     kicker: 'HPA MEMBERSHIP',
     title: 'Association Membership',
-    badge: 'COMING SOON · ONLINE PORTAL IN PREPARATION',
-    headline: 'Online Membership Registration Is Coming Soon',
-    body: 'We are preparing a streamlined online membership application portal for academics, engineers, researchers, students, and organizations across Thailand and abroad. Until launch, please contact the Association Registrar directly by email or WhatsApp.',
+    badge: 'Online application coming soon',
+    headline: 'How to become a member',
+    body: 'Membership is open to academics, engineers, researchers, students and organizations in Thailand and abroad. Until the online application opens, please contact the Association Registrar by email or WhatsApp.',
     ctaEmail: 'Contact Registrar via Email',
     ctaWhatsapp: 'Message via WhatsApp',
     tiersTitle: 'Official Membership Categories',

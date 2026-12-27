@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Mail, MessageCircle, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CONTACT } from '@/data/shared';
 
@@ -25,19 +25,10 @@ export default function MembershipPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Clean Futuristic Lab "Coming Soon" Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-8 shadow-sm backdrop-blur-xl sm:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-sky-400/20 via-indigo-400/15 to-orange-400/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gradient-to-tr from-orange-400/15 via-sky-400/15 to-transparent blur-3xl"
-          />
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12">
 
           <div className="relative z-10 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-700">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700">
               {t.membership.badge}
             </span>
 
@@ -65,6 +56,19 @@ export default function MembershipPage() {
                 {t.membership.ctaWhatsapp} ({CONTACT.whatsappDisplay})
               </a>
             </div>
+
+            <dl className="mt-8 grid gap-x-8 gap-y-3 border-t border-slate-200 pt-6 text-sm sm:grid-cols-3">
+              {[
+                [lang === 'th' ? 'ค่าสมาชิก' : 'Membership fee', lang === 'th' ? 'รอประกาศ' : 'To be announced'],
+                [lang === 'th' ? 'สิทธิประโยชน์' : 'Member benefits', lang === 'th' ? 'รอประกาศ' : 'To be announced'],
+                [lang === 'th' ? 'ใบสมัคร' : 'Application form', lang === 'th' ? 'รอประกาศ' : 'To be announced'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-slate-500">{k}</dt>
+                  <dd className="mt-0.5 font-semibold text-slate-800">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
 
@@ -81,21 +85,12 @@ export default function MembershipPage() {
           </p>
 
           <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {t.membership.tiers.map((tier, idx) => (
+            {t.membership.tiers.map((tier) => (
               <div
                 key={tier.code}
-                className={`glass-card glass-card-hover rounded-2xl border-t-4 p-6 ${
-                  idx === 0
-                    ? 'border-t-sky-600'
-                    : idx === 1
-                      ? 'border-t-indigo-600'
-                      : 'border-t-orange-500'
-                }`}
+                className="glass-card rounded-2xl p-6"
               >
-                <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  {tier.code}
-                </div>
-                <h3 className="mt-2 font-display text-lg font-bold text-slate-900">{tier.title}</h3>
+                <h3 className="font-display text-lg font-bold text-slate-900">{tier.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{tier.desc}</p>
               </div>
             ))}

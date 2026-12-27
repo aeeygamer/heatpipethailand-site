@@ -149,9 +149,9 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute left-1/2 top-full mt-3 w-[640px] -translate-x-1/2 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl shadow-slate-900/10 backdrop-blur-xl"
+                  className="absolute left-1/2 top-full mt-3 w-[640px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/10"
                 >
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-gradient-to-r from-sky-50 via-indigo-50 to-orange-50 px-3.5 py-2.5">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
                     <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-700">
                       {lang === 'th' ? 'เว็บไซต์งานปี 2027 (คุมาโมโตะ)' : '2027 conference websites · Kumamoto'}
                     </span>

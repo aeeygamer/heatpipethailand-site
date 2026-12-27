@@ -21,5 +21,15 @@ export const metadata: Metadata = {
 };
 
 export default function ThaiLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {/* Set the document language before first paint so Thai fonts and line height apply immediately */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: "document.documentElement.setAttribute('lang','th');document.documentElement.setAttribute('data-lang','th');",
+        }}
+      />
+      {children}
+    </>
+  );
 }

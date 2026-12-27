@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import { enData, type SiteDictionary } from '@/data/en';
 import { thData } from '@/data/th';
 
@@ -23,14 +24,17 @@ const LanguageContext = createContext<LanguageContextValue>({
 const STORAGE_KEY = 'hpa_next_lang';
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
+  // Pages under /th are pre-rendered in Thai so search engines and first paint see Thai content.
+  const pathname = usePathname() || '/';
+  const isThaiRoute = pathname === '/th' || pathname.startsWith('/th/');
+  const [lang, setLangState] = useState<Lang>(isThaiRoute ? 'th' : 'en');
 
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       const q = params.get('lang');
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      const initial: Lang = q === 'th' || q === 'en' ? q : saved === 'th' ? 'th' : 'en';
+      const initial: Lang = q === 'th' || q === 'en' ? q : isThaiRoute ? 'th' : saved === 'th' ? 'th' : 'en';
       setLangState(initial);
       document.documentElement.setAttribute('data-lang', initial);
       document.documentElement.setAttribute('lang', initial);
@@ -40,7 +44,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }, [isThaiRoute]);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
