@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Download,
   ExternalLink,
   FileText,
 } from 'lucide-react';
@@ -20,19 +19,9 @@ export default function ArchiveStiswb2026Page() {
   const isTh = lang === 'th';
 
   const docs2026 = [
-    { label: isTh ? 'โปสเตอร์งานประชุม (Conference Flyer PDF)' : 'Download Conference Flyer (PDF)', url: EXTERNAL_LINKS.stiswb2026Flyer },
-    { label: isTh ? 'คู่มือการส่งบทความ (Submission Guide PDF)' : 'Submission Guide (PDF)', url: EXTERNAL_LINKS.stiswb2026Guide },
-    { label: isTh ? 'แบบฟอร์มบทความ (Template DOCX)' : 'Template Download (DOCX)', url: EXTERNAL_LINKS.stiswb2026TemplateDocx },
-    { label: isTh ? 'แบบฟอร์มบทความ (Template PDF)' : 'Template Download (PDF)', url: EXTERNAL_LINKS.stiswb2026TemplatePdf },
-    { label: 'EasyChair CFP (STISWB 2026)', url: EXTERNAL_LINKS.stiswb2026EasyChair },
-    { label: isTh ? 'แบบฟอร์มเสนอชื่อผู้ทรงคุณวุฒิ (Suggested Reviewers)' : 'STISWB 2026 Suggested Reviewers Form', url: EXTERNAL_LINKS.stiswb2026ReviewersForm },
+    { label: isTh ? 'โปสเตอร์งาน STISWB 2026 (PDF)' : 'STISWB 2026 conference flyer (PDF)', url: EXTERNAL_LINKS.stiswb2026Flyer },
   ];
 
-  const docs2025 = [
-    { label: 'Paper Submission Guidelines (2025 PDF)', url: EXTERNAL_LINKS.stiswb2025Guidelines },
-    { label: 'Paper Templates Folder (STISWB 2025)', url: EXTERNAL_LINKS.stiswb2025TemplatesFolder },
-    { label: 'EasyChair CFP (STISWB 2025)', url: EXTERNAL_LINKS.stiswb2025EasyChair },
-  ];
 
   return (
     <div>
@@ -195,7 +184,7 @@ export default function ArchiveStiswb2026Page() {
 
             <div className="glass-card rounded-2xl p-5">
               <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange-600">
-                {isTh ? 'เอกสารและลิงก์ปี 2026' : 'STISWB 2026 Documents & Links'}
+                {isTh ? 'เอกสารปี 2026 (คลัง)' : 'STISWB 2026 documents (archive)'}
               </div>
               <ul className="mt-3 space-y-2">
                 {docs2026.map((d) => (
@@ -216,25 +205,11 @@ export default function ArchiveStiswb2026Page() {
                 ))}
               </ul>
 
-              <div className="mt-5 border-t border-slate-200 pt-4">
-                <div className="font-mono-tech text-[11px] font-semibold uppercase text-slate-500">
-                  STISWB 2025 Reference Links
-                </div>
-                <ul className="mt-2 space-y-1.5">
-                  {docs2025.map((d) => (
-                    <li key={d.url}>
-                      <a
-                        href={d.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-700 hover:underline"
-                      >
-                        <Download className="h-3.5 w-3.5" /> {d.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p className="mt-4 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
+                {isTh
+                  ? 'แม่แบบ คู่มือ ระบบส่งบทความ (EasyChair) และแบบฟอร์มของปี 2025 และ 2026 ปิดรับแล้ว ข้อมูลปี 2027 อยู่ที่ stiswb.org'
+                  : 'Templates, guides, the EasyChair submission system and forms for 2025 and 2026 are closed. For 2027, see stiswb.org.'}
+              </p>
             </div>
 
             <div className="glass-card overflow-hidden rounded-2xl p-3">
@@ -261,7 +236,7 @@ export default function ArchiveStiswb2026Page() {
               href="/stiswb-conference/registration/"
               className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-orange-600"
             >
-              {isTh ? 'ดูข้อมูลบัญชีและการโอนเงิน (2026)' : 'View full 2026 registration details'} <ArrowRight className="h-4 w-4" />
+              {isTh ? 'ดูข้อมูลการลงทะเบียน (2026)' : 'View full 2026 registration details'} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="mt-5 grid gap-5 md:grid-cols-2">

@@ -15,7 +15,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { EXTERNAL_LINKS, FLAGSHIP_2027 } from '@/data/shared';
+import { FLAGSHIP_2027 } from '@/data/shared';
 
 export default function ArchiveStiswb2025RegistrationPage() {
   const { lang } = useLanguage();
@@ -193,18 +193,9 @@ export default function ArchiveStiswb2025RegistrationPage() {
               </div>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {isTh
-                  ? 'แบบฟอร์ม Google Form เดิมที่ใช้แนบหลักฐานการโอนเงินและสำเนาหนังสือเดินทาง (ต้องลงชื่อเข้าใช้ Google Account เพื่ออัปโหลดไฟล์)'
-                  : 'Original STISWB 2025 Google Form used for payment proof and passport copy upload (Google Sign-In required for file uploads).'}
+                  ? 'แบบฟอร์มลงทะเบียนปี 2025 ปิดรับแล้ว ห้ามส่งหลักฐานการโอนเงินหรือสำเนาหนังสือเดินทางผ่านแบบฟอร์มเดิม'
+                  : 'The STISWB 2025 registration form is closed. Please do not send payment proof or passport copies through the old form.'}
               </p>
-              <a
-                href={EXTERNAL_LINKS.stiswb2025RegForm}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:border-sky-500 hover:text-sky-700"
-              >
-                forms.gle/Ybs9GLg7LHbmqnhy9
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
         </div>

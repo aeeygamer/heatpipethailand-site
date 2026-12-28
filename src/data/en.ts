@@ -169,7 +169,7 @@ export const enData = {
     hubKicker: 'STISWB CONFERENCE HUB',
     hubTitle: 'International Conference on Science, Technology and Innovation for Sustainable Well-Being',
     hubLead:
-      'Explore the live 2027 Kumamoto conference portals alongside the complete 2026 Tsukuba edition archive, searchable call-for-papers topics, past proceedings, and accepted paper statistics.',
+      'Explore the live 2027 Kumamoto conference portals alongside the complete 2026 Tsukuba edition archive, searchable 2027 conference topics, past proceedings, and accepted paper statistics.',
     archiveBadge: '2026 EDITION · ARCHIVE',
     archiveNotice:
       'The 18th STISWB 2026 & 2nd HS-STISWB 2026 (Tsukuba, Japan, 14–17 June 2026) have concluded. All details below are preserved for reference. For the upcoming 2027 Kumamoto edition, visit stiswb.org or hs.stiswb.org.',
@@ -192,7 +192,7 @@ export const enData = {
       { day: '16 June', title: 'Day 2, Academic Visit & Banquet', desc: 'Second-day technical sessions, academic visit, closing ceremony, and banquet dinner.' },
       { day: '17 June', title: 'Technical Visit & City Tour', desc: 'Academic visits and Tsukuba city cultural tour.' },
     ],
-    topicsTitle: 'Call for Papers — 16 Research Topics',
+    topicsTitle: 'STISWB 2027 Topics — 16 Tracks (paper submission not open yet)',
     topicsSearchPlaceholder: 'Filter topics by code or keyword (e.g. ETM, KMR, Mechanical, Energy)...',
     packagesTitle: 'STISWB 2026 Archived Registration Packages',
     packages: [

@@ -57,7 +57,7 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
       { id: 'p-proc', group: pageGroup, title: t.nav.stiswbSub.proceedings.label, subtitle: '/stiswb-conference/proceedings', href: '/stiswb-conference/proceedings/', keywords: 'proceedings pdf archive download papers' },
       { id: 'p-stat', group: pageGroup, title: t.nav.stiswbSub.statistics.label, subtitle: '/stiswb-conference/statistics', href: '/stiswb-conference/statistics/', keywords: 'statistics chart accepted papers recharts 1515' },
       { id: 'p-award', group: pageGroup, title: t.nav.stiswbSub.awards.label, subtitle: '/stiswb-conference/awards-for-hs-stiswb', href: '/stiswb-conference/awards-for-hs-stiswb/', keywords: 'awards gold silver bronze medal scoring' },
-      { id: 'p-reg', group: pageGroup, title: t.nav.stiswbSub.registration.label, subtitle: '/stiswb-conference/registration', href: '/stiswb-conference/registration/', keywords: 'registration fee package bank ktb payment easychair' },
+      { id: 'p-reg', group: pageGroup, title: t.nav.stiswbSub.registration.label, subtitle: '/stiswb-conference/registration', href: '/stiswb-conference/registration/', keywords: 'registration fee 2027 21,000 THB' },
       { id: 'p-game', group: pageGroup, title: t.nav.boardgame, subtitle: '/stem-city-boardgame', href: '/stem-city-boardgame/', keywords: 'stem city boardgame manual cards pdf บอร์ดเกม' },
       { id: 'p-assca', group: pageGroup, title: t.nav.assca, subtitle: '/assca2026', href: '/assca2026/', keywords: 'assca korea university cryogenics superconducting slri' },
       { id: 'p-mem', group: pageGroup, title: t.nav.membership, subtitle: '/membership', href: '/membership/', keywords: 'membership join member สมัครสมาชิก' },

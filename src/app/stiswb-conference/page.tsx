@@ -198,7 +198,7 @@ export default function StiswbHubPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
-                CALL FOR PAPERS · {STISWB_TOPICS.length} TRACKS
+                STISWB 2027 TOPICS · {STISWB_TOPICS.length} TRACKS
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">{t.stiswb.topicsTitle}</h2>
             </div>

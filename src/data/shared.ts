@@ -38,8 +38,8 @@ export const FLAGSHIP_2027 = {
     venueEn: 'Kumamoto-jo Hall, Kumamoto, Japan',
     venueTh: 'Kumamoto-jo Hall, เมืองคุมาโมโตะ ประเทศญี่ปุ่น',
     url: 'https://hs.stiswb.org',
-    feeEn: 'Registration fee 21,000 THB (excludes airfare and hotel)',
-    feeTh: 'ค่าลงทะเบียน 21,000 บาท (ไม่รวมตั๋วเครื่องบินและที่พัก)',
+    feeEn: 'Registration fee 21,000 THB per person (excludes airfare and hotel)',
+    feeTh: 'ค่าลงทะเบียน 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก)',
   },
 } as const;
 

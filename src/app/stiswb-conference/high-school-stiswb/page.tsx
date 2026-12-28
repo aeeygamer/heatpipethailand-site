@@ -2,23 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Archive, Award, Calendar, CheckCircle2, ExternalLink, FileText, MapPin, Sparkles } from 'lucide-react';
+import { Archive, Award, Calendar, CheckCircle2, ExternalLink, MapPin, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { StiswbSubnav } from '@/components/StiswbSubnav';
 import { STISWB_MEDIA } from '@/data/media';
-import { CONTACT, EXTERNAL_LINKS, FLAGSHIP_2027 } from '@/data/shared';
+import { CONTACT, FLAGSHIP_2027 } from '@/data/shared';
 
 export default function HighSchoolStiswbPage() {
   const { lang, t } = useLanguage();
   const hs = t.stiswb.hs2026;
 
-  const docs = [
-    { label: lang === 'th' ? 'โปสเตอร์งานประชุม (Conference Flyer PDF)' : 'Download Conference Flyer (PDF)', url: EXTERNAL_LINKS.stiswb2026Flyer },
-    { label: lang === 'th' ? 'คู่มือการส่งบทความ (Submission Guide PDF)' : 'Submission Guide (PDF)', url: EXTERNAL_LINKS.hs2026Guide },
-    { label: lang === 'th' ? 'แบบฟอร์มบทความ (Template DOCX)' : 'Template Download (DOCX)', url: EXTERNAL_LINKS.hs2026TemplateDocx },
-    { label: lang === 'th' ? 'แบบฟอร์มบทความ (Template PDF)' : 'Template Download (PDF)', url: EXTERNAL_LINKS.hs2026TemplatePdf },
-    { label: 'EasyChair CFP (HS-STISWB 2026)', url: EXTERNAL_LINKS.hs2026EasyChair },
-  ];
 
   return (
     <div>
@@ -145,27 +138,22 @@ export default function HighSchoolStiswbPage() {
 
           <div className="space-y-6 lg:col-span-4">
             <div className="glass-card rounded-2xl p-5">
-              <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
-                {lang === 'th' ? 'เอกสารดาวน์โหลด (2026)' : 'HS-STISWB 2026 Downloads'}
+              <div className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {lang === 'th' ? 'เอกสารส่งบทความ 2026 (ปิดรับแล้ว)' : 'HS-STISWB 2026 submission files (closed)'}
               </div>
-              <ul className="mt-3 space-y-2">
-                {docs.map((d) => (
-                  <li key={d.url + d.label}>
-                    <a
-                      href={d.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-sky-400 hover:text-sky-700"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <FileText className="h-4 w-4 shrink-0 text-sky-600" />
-                        {d.label}
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {lang === 'th'
+                  ? 'แม่แบบ คู่มือ และระบบส่งบทความปี 2026 ปิดรับแล้ว เอกสารสำหรับปี 2027 จะประกาศที่ hs.stiswb.org'
+                  : 'The 2026 templates, guide and submission system are closed. Files for 2027 will be posted on hs.stiswb.org.'}
+              </p>
+              <a
+                href={FLAGSHIP_2027.hsStiswb.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:border-sky-500 hover:text-sky-700"
+              >
+                hs.stiswb.org <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             <div className="glass-card rounded-2xl p-5 text-xs text-slate-600 space-y-2">
