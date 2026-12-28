@@ -19,6 +19,7 @@ import {
   Network,
   GraduationCap,
   Camera,
+  Ticket,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { FLAGSHIP_2027 } from '@/data/shared';
@@ -465,6 +466,10 @@ export default function HomePage() {
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
                     {card.venue}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Ticket className="h-4 w-4 shrink-0 text-slate-400" />
+                    {(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb)[isTh ? 'feeTh' : 'feeEn']}
                   </span>
                 </div>
 

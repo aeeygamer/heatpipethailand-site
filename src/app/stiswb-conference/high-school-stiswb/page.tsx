@@ -51,6 +51,9 @@ export default function HighSchoolStiswbPage() {
               <p className="mt-1 text-sm text-slate-600">
                 {lang === 'th' ? FLAGSHIP_2027.hsStiswb.datesTh : FLAGSHIP_2027.hsStiswb.datesEn}
               </p>
+              <p className="mt-0.5 text-sm text-slate-600">
+                {lang === 'th' ? FLAGSHIP_2027.hsStiswb.feeTh : FLAGSHIP_2027.hsStiswb.feeEn}
+              </p>
             </div>
             <a
               href={FLAGSHIP_2027.hsStiswb.url}
