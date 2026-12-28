@@ -41,7 +41,7 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
 
   const entries: SearchEntry[] = useMemo(() => {
     const pageGroup = lang === 'th' ? 'หน้าเว็บไซต์' : 'Pages';
-    const liveGroup = lang === 'th' ? 'เว็บไซต์ 2027' : '2027 Live Portals';
+    const liveGroup = lang === 'th' ? 'เว็บไซต์ 2027' : '2027 Conference Websites';
     const topicGroup = lang === 'th' ? 'หัวข้อวิจัย STISWB' : 'STISWB Topics';
     const procGroup = lang === 'th' ? 'คลัง Proceedings' : 'Proceedings Archive';
     const boardGroup = lang === 'th' ? 'คณะกรรมการสมาคม' : 'Executive Committee';
@@ -55,11 +55,11 @@ export function QuickSearch({ open, onClose }: QuickSearchProps) {
       { id: 'p-arch26', group: pageGroup, title: lang === 'th' ? 'คลังงานประชุม STISWB 2026 (สึคุบะ)' : 'STISWB 2026 Archive (Tsukuba)', subtitle: '/archive/stiswb-2026', href: '/archive/stiswb-2026/', keywords: 'stiswb 2026 archive tsukuba epochal schedule committees' },
       { id: 'p-hs', group: pageGroup, title: t.nav.stiswbSub.highSchool.label, subtitle: '/stiswb-conference/high-school-stiswb', href: '/stiswb-conference/high-school-stiswb/', keywords: 'high school hs-stiswb youth student' },
       { id: 'p-proc', group: pageGroup, title: t.nav.stiswbSub.proceedings.label, subtitle: '/stiswb-conference/proceedings', href: '/stiswb-conference/proceedings/', keywords: 'proceedings pdf archive download papers' },
-      { id: 'p-stat', group: pageGroup, title: t.nav.stiswbSub.statistics.label, subtitle: '/stiswb-conference/statistics', href: '/stiswb-conference/statistics/', keywords: 'statistics chart accepted papers recharts 1515' },
+      { id: 'p-stat', group: pageGroup, title: t.nav.stiswbSub.statistics.label, subtitle: '/stiswb-conference/statistics', href: '/stiswb-conference/statistics/', keywords: 'statistics chart accepted papers 1466' },
       { id: 'p-award', group: pageGroup, title: t.nav.stiswbSub.awards.label, subtitle: '/stiswb-conference/awards-for-hs-stiswb', href: '/stiswb-conference/awards-for-hs-stiswb/', keywords: 'awards gold silver bronze medal scoring' },
       { id: 'p-reg', group: pageGroup, title: t.nav.stiswbSub.registration.label, subtitle: '/stiswb-conference/registration', href: '/stiswb-conference/registration/', keywords: 'registration fee 2027 21,000 THB' },
       { id: 'p-game', group: pageGroup, title: t.nav.boardgame, subtitle: '/stem-city-boardgame', href: '/stem-city-boardgame/', keywords: 'stem city boardgame manual cards pdf บอร์ดเกม' },
-      { id: 'p-assca', group: pageGroup, title: t.nav.assca, subtitle: '/assca2026', href: '/assca2026/', keywords: 'assca korea university cryogenics superconducting slri' },
+      { id: 'p-assca', group: pageGroup, title: t.nav.assca, subtitle: '/assca2026', href: '/assca2026/', keywords: 'assca korea university cryogenics superconductivity slri' },
       { id: 'p-mem', group: pageGroup, title: t.nav.membership, subtitle: '/membership', href: '/membership/', keywords: 'membership join member สมัครสมาชิก' },
       { id: 'p-sakura', group: pageGroup, title: t.sakura.title, subtitle: '/sakura-program', href: '/sakura-program/', keywords: 'sakura japan exchange' },
       { id: 'p-contact', group: pageGroup, title: t.nav.contact, subtitle: '/contact-us', href: '/contact-us/', keywords: 'contact chiang mai email phone map' },

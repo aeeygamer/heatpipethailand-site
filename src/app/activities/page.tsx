@@ -101,8 +101,8 @@ export default function ActivitiesPage() {
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                   {isTh
-                    ? 'สมาคมท่อความร้อนและระบบความร้อน (HPA) ประสานงานนำนักศึกษาและนักวิจัยจาก 5 สถาบันชั้นนำของไทย (ศิลปากร, เชียงใหม่, นเรศวร, มทร.ล้านนา และสถาบันวิจัยแสงซินโครตรอน SLRI) เข้าร่วมอบรม 7th Asian School on Superconducting and Cryogenics for Accelerators'
-                    : 'Coordinated by HPA Thailand, uniting students and researchers from 5 Thai institutions (Silpakorn, Chiang Mai, Naresuan, RMUTL, and SLRI) at the 7th Asian School on Superconducting and Cryogenics for Accelerators.'}
+                    ? 'สมาคมท่อความร้อนและระบบความร้อน (HPA) ประสานงานนำนักศึกษาและนักวิจัยจาก 5 สถาบันชั้นนำของไทย (ศิลปากร, เชียงใหม่, นเรศวร, มทร.ล้านนา และสถาบันวิจัยแสงซินโครตรอน SLRI) เข้าร่วมอบรม 7th Asian School on Superconductivity and Cryogenics for Accelerators'
+                    : 'Coordinated by HPA Thailand, uniting students and researchers from 5 Thai institutions (Silpakorn, Chiang Mai, Naresuan, RMUTL, and SLRI) at the 7th Asian School on Superconductivity and Cryogenics for Accelerators.'}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -158,11 +158,11 @@ export default function ActivitiesPage() {
                 </span>
 
                 <h2 className="mt-3 font-display text-2xl font-bold text-slate-900">
-                  {isTh ? 'บอร์ดเกมส์ Stem City (Stem City Boardgame)' : 'Stem City Boardgame'}
+                  {isTh ? 'บอร์ดเกม Stem City (Stem City Boardgame)' : 'Stem City Boardgame'}
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                   {isTh
-                    ? 'สื่อการเรียนรู้บอร์ดเกมส์สะเต็มศึกษาที่นำไปทดลองใช้งานจริงกับนักเรียนมัธยมศึกษาตอนปลายและคุณครู พร้อมคู่มือการเล่นและคำอธิบายการ์ดครบชุดให้ดาวน์โหลดใช้งานในห้องเรียนได้ฟรี'
+                    ? 'สื่อการเรียนรู้บอร์ดเกมสะเต็มศึกษาที่นำไปทดลองใช้งานจริงกับนักเรียนมัธยมศึกษาตอนปลายและคุณครู พร้อมคู่มือการเล่นและคำอธิบายการ์ดครบชุดให้ดาวน์โหลดใช้งานในห้องเรียนได้ฟรี'
                     : 'Classroom-piloted educational boardgame co-tested with high school students and teachers to foster hands-on STEM thinking, with free downloadable playing manual and card guides.'}
                 </p>
 

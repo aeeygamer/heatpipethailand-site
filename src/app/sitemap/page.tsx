@@ -14,7 +14,7 @@ export default function SitemapPage() {
     {
       title: isTh ? 'หน้าหลักและข้อมูลสมาคม' : 'Main & Association Pages',
       links: [
-        { href: '/', label: t.nav.home, desc: isTh ? 'หน้าแรก ข่าวสาร และท่อความร้อน 5 รูปแบบ' : 'Landing page, 5-type heat pipe showcase & mission' },
+        { href: '/', label: t.nav.home, desc: isTh ? 'หน้าแรก ข่าวสาร และพันธกิจของสมาคม' : 'Landing page, news & mission' },
         { href: '/about-us/', label: t.nav.about, desc: isTh ? 'บทบาทหน้าที่ โครงสร้าง และคณะกรรมการบริหาร' : 'Governance hierarchy, Honorary Members & 11 Executive Board members' },
         { href: '/technologies/', label: t.nav.technologies, desc: isTh ? 'ท่อความร้อนคืออะไร และเทคโนโลยี 6 รูปแบบ (HP, TS, LHP, LTS, PHP, VC)' : 'What is a heat pipe & interactive 6-technology guide (HP, TS, LHP, LTS, PHP, VC)' },
         { href: '/activities/', label: t.nav.activities, desc: isTh ? 'รวมผลงานที่ผ่านมา ASSCA 2026, Stem City, IHPC&S และ Sakura' : 'Unified past activities hub (ASSCA 2026, Stem City, IHPC&S, Sakura)' },
@@ -71,8 +71,8 @@ export default function SitemapPage() {
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             {isTh
-              ? 'รวมทุกลิงก์หน้าเว็บของสมาคมท่อความร้อนและระบบความร้อน (HPA) ประเทศไทย และพอร์ทัลงานประชุม STISWB 2027'
-              : 'Complete index of all migrated HPA Thailand pages, archives, and live 2027 STISWB conference portals.'}
+              ? 'รวมทุกลิงก์หน้าเว็บของสมาคมท่อความร้อนและระบบความร้อน (HPA) ประเทศไทย และเว็บไซต์ทางการงานประชุม STISWB 2027'
+              : 'Complete index of all migrated HPA Thailand pages, archives, and the official 2027 STISWB conference websites.'}
           </p>
         </div>
       </section>

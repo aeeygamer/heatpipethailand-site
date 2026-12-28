@@ -349,7 +349,7 @@ export default function HomePage() {
                     <Puzzle className="h-3 w-3" /> STEM OUTREACH
                   </span>
                   <h3 className="mt-2.5 font-display text-xl font-bold text-white">
-                    {isTh ? 'บอร์ดเกมส์สะเต็มศึกษา Stem City' : 'Stem City Educational Boardgame'}
+                    {isTh ? 'บอร์ดเกมสะเต็มศึกษา Stem City' : 'Stem City Educational Boardgame'}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
                     {isTh

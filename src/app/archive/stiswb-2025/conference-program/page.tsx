@@ -29,22 +29,22 @@ const SCHEDULE_DAYS = [
   {
     day: 'Day 2 · Monday, 21 July 2025',
     items: [
-      { time: '09:00 – 09:10', title: 'Opening Ceremony (Conference Room 1) — MC: Prof. Dr. Budsaba Kanoksilapatham' },
+      { time: '09:00 – 09:10', title: 'Opening Ceremony — MC: Prof. Dr. Budsaba Kanoksilapatham' },
       { time: '09:10 – 09:25', title: 'Welcome Remarks by Prof. Dr. Shung Wen Kang' },
       { time: '09:25 – 09:40', title: 'Welcome Remarks by the President of the Heat Pipe and Heat System Association (HPA), Thailand' },
       { time: '09:40 – 09:50', title: 'Ceremonial Presentation of Souvenirs' },
       { time: '09:50 – 10:10', title: 'Keynote Speaker: Prof. Shung Wen Kang' },
       { time: '10:10 – 10:20', title: 'Group Photo with Distinguished Guests' },
       { time: '10:20 – 10:40', title: 'Coffee Break' },
-      { time: '10:40 – 17:00', title: 'Parallel Oral Presentations (Conference Rooms 1 & 2)' },
+      { time: '10:40 – 17:00', title: 'Oral Presentations' },
     ],
   },
   {
     day: 'Day 3 · Tuesday, 22 July 2025',
     items: [
-      { time: '09:00 – 17:00', title: 'Full-Day Parallel Presentations + Collaboration Session (Rooms 1 & 2)' },
-      { time: 'Afternoon (Room 1)', title: 'Highlight: 1st High School Student Research Showcase (HS-STISWB 2025)' },
-      { time: 'Afternoon (Room 2)', title: 'Thailand–Taiwan Academic Cooperation Session (Part I) — Cross-institutional research networks & student mobility' },
+      { time: '09:00 – 17:00', title: 'Full-Day Presentations + Collaboration Session' },
+      { time: 'Afternoon', title: 'Highlight: 1st High School Student Research Showcase (HS-STISWB 2025)' },
+      { time: 'Afternoon', title: 'Thailand–Taiwan Academic Cooperation Session (Part I) — Cross-institutional research networks & student mobility' },
     ],
   },
   {
@@ -87,7 +87,7 @@ export default function ArchiveStiswb2025ProgramPage() {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700"
             >
               <Download className="h-4 w-4" />
-              {isTh ? 'ดาวน์โหลดกำหนดการฉบับร่าง (PDF)' : 'Download Tentative Schedule (PDF)'}
+              {isTh ? 'ดูกำหนดการฉบับร่าง (ไฟล์ภาพ)' : 'View Tentative Schedule (image)'}
               <ExternalLink className="h-3.5 w-3.5 opacity-80" />
             </a>
             <Link
@@ -103,7 +103,7 @@ export default function ArchiveStiswb2025ProgramPage() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-5 text-sm font-semibold text-sky-800 hover:bg-sky-100"
             >
-              {isTh ? 'ไปที่ STISWB 2027 (ล่าสุด)' : 'Go to STISWB 2027 (Live)'}
+              {isTh ? 'ไปที่ STISWB 2027 (ล่าสุด)' : 'Go to STISWB 2027'}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -192,7 +192,6 @@ export default function ArchiveStiswb2025ProgramPage() {
                 <li><strong>Ximending Walking Street:</strong> Fashion, souvenirs, cosmetics (11:00–23:00+)</li>
                 <li><strong>Red House Theater &amp; Creative Market (紅樓劇場):</strong> 3-minute walk, indie crafts &amp; cafés</li>
                 <li><strong>Street Food Galore:</strong> Ay Chung Flour-Rice Noodles (阿宗麵線), Taiwanese fried chicken, shaved ice</li>
-                <li><strong>Late-night Fun:</strong> Don Quijote Taiwan, arcades, gachapon, and dessert bars</li>
               </ul>
 
               <div className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-xs text-slate-500">

@@ -52,7 +52,7 @@ export default function ArchiveStiswb2026Page() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-orange-600"
             >
-              {isTh ? 'ไปที่ STISWB 2027 (stiswb.org)' : 'Go to Live STISWB 2027 (stiswb.org)'}
+              {isTh ? 'ไปที่ STISWB 2027 (stiswb.org)' : 'Go to STISWB 2027 (stiswb.org)'}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <Link

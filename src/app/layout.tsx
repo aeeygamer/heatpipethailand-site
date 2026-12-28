@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     alternateLocale: ['th_TH'],
-    url: SITE_URL,
     siteName: 'Heat Pipe and Heat System Association (HPA), Thailand',
     title: 'Heat Pipe and Heat System Association (HPA), Thailand | สทรร',
     description:

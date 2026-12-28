@@ -36,7 +36,7 @@ export default function HighSchoolStiswbPage() {
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-sky-700">
                 <Sparkles className="h-3.5 w-3.5" />
-                {lang === 'th' ? 'เว็บไซต์งานปี 2027 เปิดใช้งานแล้ว' : '2027 edition · Official website'}
+                {lang === 'th' ? 'เว็บไซต์ทางการของงานปี 2027' : '2027 edition · Official website'}
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
                 HS-STISWB 2027 ({lang === 'th' ? FLAGSHIP_2027.hsStiswb.editionTh : FLAGSHIP_2027.hsStiswb.edition}) — {lang === 'th' ? FLAGSHIP_2027.hsStiswb.venueTh : FLAGSHIP_2027.hsStiswb.venueEn}
@@ -157,7 +157,7 @@ export default function HighSchoolStiswbPage() {
             </div>
 
             <div className="glass-card rounded-2xl p-5 text-xs text-slate-600 space-y-2">
-              <div className="font-mono-tech font-semibold uppercase text-slate-500">Venue & Contact (2026)</div>
+              <div className="font-mono-tech font-semibold uppercase text-slate-500">{lang === 'th' ? 'สถานที่และการติดต่อ (2026)' : 'Venue & Contact (2026)'}</div>
               <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
                 <span>Tsukuba International Congress Center (Epochal), 2-20-3 Takezono, Tsukuba, Ibaraki 305-0032, Japan</span>

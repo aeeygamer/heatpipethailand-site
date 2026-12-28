@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { StiswbSubnav } from '@/components/StiswbSubnav';
 
 export default function AwardsForHsStiswbPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const aw = t.stiswb.awards;
 
   const tierStyle: Record<string, string> = {
@@ -26,6 +26,11 @@ export default function AwardsForHsStiswbPage() {
             {aw.title}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">{aw.lead}</p>
+          <p className="mt-2 max-w-3xl text-sm text-slate-500">
+            {lang === 'th'
+              ? 'เกณฑ์นี้ใช้ในงาน HS-STISWB 2026 เกณฑ์ของปี 2027 จะยืนยันบน hs.stiswb.org'
+              : 'These are the HS-STISWB 2026 criteria. The 2027 criteria will be confirmed on hs.stiswb.org.'}
+          </p>
         </div>
       </section>
 

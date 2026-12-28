@@ -15,7 +15,7 @@ export const enData = {
     activities: 'Activities & Projects',
     stiswb: 'STISWB Conference',
     stiswbSub: {
-      overview: { label: 'STISWB Hub (2027 & 2026)', desc: '2027 Kumamoto portals & archived 2026 conference overview' },
+      overview: { label: 'STISWB Hub (2027 & 2026)', desc: '2027 Kumamoto conference websites & archived 2026 conference overview' },
       highSchool: { label: 'High School STISWB', desc: 'International youth STEM conference & 2026 archive' },
       proceedings: { label: 'Proceedings Archive', desc: 'Searchable past papers (2009–2026) with 15 PDF volumes' },
       statistics: { label: 'Accepted Paper Statistics', desc: 'Accepted papers by year and track (1,466 papers)' },
@@ -47,7 +47,7 @@ export const enData = {
     flagshipKicker: 'ASSOCIATED INTERNATIONAL CONFERENCE SERIES · 2027',
     flagshipTitle: 'STISWB 2027 & HS-STISWB 2027 — Kumamoto, Japan',
     flagshipLead:
-      'Organized by the Heat Pipe and Heat System Association (HPA), Thailand, in collaboration with partner higher education institutions in Thailand and abroad. Both 2027 portals are now live on dedicated domains.',
+      'Organized by the Heat Pipe and Heat System Association (HPA), Thailand, in collaboration with partner higher education institutions in Thailand and abroad. Both 2027 conferences have their own official websites.',
     flagshipCards: [
       {
         id: 'stiswb-2027',
@@ -91,7 +91,7 @@ export const enData = {
     newsItems: [
       {
         badge: 'INTERNATIONAL SCHOOL · FEB 2026',
-        title: '7th Asian School on Superconducting and Cryogenics for Accelerators (ASSCA 2026)',
+        title: '7th Asian School on Superconductivity and Cryogenics for Accelerators (ASSCA 2026)',
         desc: 'Team Thailand delegation of students and researchers from SU, CMU, NU, RMUTL, and SLRI coordinated by HPA at Korea University (Sejong Campus), South Korea, 1–8 February 2026.',
         href: '/assca2026/',
         cta: 'View ASSCA 2026 & Gallery',
@@ -169,7 +169,7 @@ export const enData = {
     hubKicker: 'STISWB CONFERENCE HUB',
     hubTitle: 'International Conference on Science, Technology and Innovation for Sustainable Well-Being',
     hubLead:
-      'Explore the live 2027 Kumamoto conference portals alongside the complete 2026 Tsukuba edition archive, searchable 2027 conference topics, past proceedings, and accepted paper statistics.',
+      'Visit the official 2027 Kumamoto conference websites, with the complete 2026 Tsukuba edition archive, searchable 2027 conference topics, past proceedings, and accepted paper statistics.',
     archiveBadge: '2026 EDITION · ARCHIVE',
     archiveNotice:
       'The 18th STISWB 2026 & 2nd HS-STISWB 2026 (Tsukuba, Japan, 14–17 June 2026) have concluded. All details below are preserved for reference. For the upcoming 2027 Kumamoto edition, visit stiswb.org or hs.stiswb.org.',
@@ -284,13 +284,13 @@ export const enData = {
     downloads: [
       {
         code: 'MANUAL · PDF',
-        title: 'Stem City Boardgame Playing Manual (คู่มือการเล่นบอร์ดเกมส์ Stem City)',
+        title: 'Stem City Boardgame Playing Manual (คู่มือการเล่นบอร์ดเกม Stem City)',
         desc: 'Complete game rules, setup workflow, and classroom facilitation guide.',
         cta: 'Download Manual PDF',
       },
       {
         code: 'CARDS · PDF',
-        title: 'Stem City Boardgame Card Descriptions (คำอธิบายการ์ดในบอร์ดเกมส์ Stem City)',
+        title: 'Stem City Boardgame Card Descriptions (คำอธิบายการ์ดในบอร์ดเกม Stem City)',
         desc: 'Detailed breakdown of every card, STEM principle, and gameplay interaction.',
         cta: 'Download Card Guide PDF',
       },
@@ -301,7 +301,7 @@ export const enData = {
   assca: {
     kicker: 'INTERNATIONAL TRAINING SCHOOL · TEAM THAILAND',
     title: 'Thai Delegation to Attend ASSCA 2026 in South Korea',
-    lead: 'A delegation of students and researchers from Thailand participated in the 7th Asian School on Superconducting and Cryogenics for Accelerators (ASSCA 2026) at Korea University (Sejong Campus), South Korea, from 1–8 February 2026.',
+    lead: 'A delegation of students and researchers from Thailand participated in the 7th Asian School on Superconductivity and Cryogenics for Accelerators (ASSCA 2026) at Korea University (Sejong Campus), South Korea, from 1–8 February 2026.',
     overviewTitle: 'Program Overview',
     overviewBody:
       'ASSCA 2026 is a prestigious international training program focused on advancing knowledge in superconductivity and cryogenics specifically for particle accelerators. The program features lectures from world-class experts across five countries and hands-on workshops designed to bridge theoretical knowledge with practical application.',
@@ -319,7 +319,7 @@ export const enData = {
     objectivesBody:
       'This participation aims to empower Thai graduate students, researchers, and engineers by providing access to cutting-edge technology and fostering international collaborations, developing Thailand’s expertise in particle accelerator technology and high-energy physics.',
     facts: [
-      { label: 'Event', value: 'ASSCA 2026 (7th Asian School on Superconducting and Cryogenics for Accelerators)' },
+      { label: 'Event', value: 'ASSCA 2026 (7th Asian School on Superconductivity and Cryogenics for Accelerators)' },
       { label: 'Date', value: 'February 1 – 8, 2026' },
       { label: 'Location', value: 'Korea University (Sejong Campus), South Korea' },
     ],

@@ -161,7 +161,7 @@ export default function StiswbHubPage() {
             >
               <div>
                 <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                  <Archive className="h-3.5 w-3.5" /> 2026 EDITION · ARCHIVE
+                  <Archive className="h-3.5 w-3.5" /> {isTh ? 'คลังข้อมูลงานปี 2026' : '2026 EDITION · ARCHIVE'}
                 </span>
                 <div className="mt-1 font-display text-base font-bold text-slate-900 group-hover:text-sky-700">
                   {isTh ? 'คลังข้อมูล STISWB 2026 (ครั้งที่ 18 — สึคุบะ ญี่ปุ่น)' : 'STISWB 2026 Archive (18th Edition — Tsukuba, Japan)'}
@@ -179,7 +179,7 @@ export default function StiswbHubPage() {
             >
               <div>
                 <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <Archive className="h-3.5 w-3.5" /> 2025 EDITION · ARCHIVE
+                  <Archive className="h-3.5 w-3.5" /> {isTh ? 'คลังข้อมูลงานปี 2025' : '2025 EDITION · ARCHIVE'}
                 </span>
                 <div className="mt-1 font-display text-base font-bold text-slate-900 group-hover:text-sky-700">
                   {isTh ? 'คลังข้อมูล STISWB 2025 (ครั้งที่ 17 — เถาหยวนและไทเป ไต้หวัน)' : 'STISWB 2025 Archive (17th Edition — Taiwan)'}

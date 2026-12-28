@@ -38,8 +38,8 @@ export default function StiswbRegistrationPage() {
               </div>
               <p className="mt-1 text-sm text-slate-600">
                 {lang === 'th'
-                  ? 'ค่าลงทะเบียน STISWB 2027 คือ 21,000 บาท และ HS-STISWB 2027 คือ 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก) รายละเอียดการชำระเงินจะประกาศบนเว็บไซต์ของแต่ละงาน'
-                  : 'The registration fee is 21,000 THB for STISWB 2027 and 21,000 THB per person for HS-STISWB 2027 (excludes airfare and hotel). Payment details will be announced on each conference website.'}
+                  ? 'ค่าลงทะเบียน STISWB 2027 และ HS-STISWB 2027 คือ 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก) สำหรับผู้ติดตาม กรุณาติดต่อผู้จัดงาน รายละเอียดการชำระเงินจะประกาศบนเว็บไซต์ของแต่ละงาน'
+                  : 'The registration fee for STISWB 2027 and HS-STISWB 2027 is 21,000 THB per person (excludes airfare and hotel; for accompanying persons, please contact us). Payment details will be announced on each conference website.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

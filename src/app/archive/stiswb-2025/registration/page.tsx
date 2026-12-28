@@ -69,7 +69,7 @@ export default function ArchiveStiswb2025RegistrationPage() {
               </strong>{' '}
               {isTh
                 ? 'ดูรายละเอียดและลงทะเบียน STISWB 2027 (คุมาโมโตะ ญี่ปุ่น) ได้ที่เว็บไซต์หลัก'
-                : 'Visit the live STISWB 2027 (Kumamoto, Japan) portal for current registration packages.'}
+                : 'For 2027 registration, visit the official STISWB 2027 website (Kumamoto, Japan).'}
             </div>
             <div className="flex flex-wrap gap-2">
               <a

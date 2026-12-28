@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Awards Criteria for HS-STISWB | เกณฑ์รางวัล HS-STISWB',
+  title: { absolute: 'Awards Criteria for HS-STISWB | เกณฑ์รางวัล HS-STISWB | HPA Thailand (สทรร)' },
   description:
     'Peer-review scoring criteria (6 categories) and Gold / Silver / Bronze medal thresholds for High School STISWB Best Paper Awards.',
   alternates: { canonical: '/stiswb-conference/awards-for-hs-stiswb/' },
