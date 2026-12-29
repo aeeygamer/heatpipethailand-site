@@ -38,13 +38,13 @@ export default function StiswbRegistrationPage() {
               </div>
               <p className="mt-1 text-sm text-slate-600">
                 {lang === 'th'
-                  ? 'ค่าลงทะเบียน STISWB 2027 และ HS-STISWB 2027 คือ 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก) สำหรับผู้ติดตาม กรุณาติดต่อผู้จัดงาน ชำระเงินแล้วอัปโหลดหลักฐานการชำระเงินในระบบ EasyChair ภายใน 30 เมษายน 2027 ตามคู่มือการส่งบทความของแต่ละงาน'
-                  : 'The registration fee for STISWB 2027 and HS-STISWB 2027 is 21,000 THB per person (excludes airfare and hotel; for accompanying persons, please contact us). After paying, upload proof of payment on EasyChair by 30 April 2027, as set out in each conference’s submission guide.'}
+                  ? 'ค่าลงทะเบียน STISWB 2027 และ HS-STISWB 2027 คือ 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก) สำหรับผู้ติดตาม กรุณาติดต่อผู้จัดงาน ข้อมูลบัญชีสำหรับโอนเงินอยู่ในส่วนลงทะเบียนของ stiswb.org และ hs.stiswb.org ชำระเงินแล้วอัปโหลดหลักฐานการชำระเงินในระบบ EasyChair ภายใน 30 เมษายน 2027 ตามคู่มือการส่งบทความของแต่ละงาน'
+                  : 'The registration fee for STISWB 2027 and HS-STISWB 2027 is 21,000 THB per person (excludes airfare and hotel; for accompanying persons, please contact us). Bank transfer details are in the Registration section of stiswb.org and hs.stiswb.org. After paying, upload proof of payment on EasyChair by 30 April 2027, as set out in each conference’s submission guide.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <a
-                href={FLAGSHIP_2027.stiswb.url}
+                href={`${FLAGSHIP_2027.stiswb.url}#registration`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-sky-700"
@@ -52,7 +52,7 @@ export default function StiswbRegistrationPage() {
                 stiswb.org <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
-                href={FLAGSHIP_2027.hsStiswb.url}
+                href={`${FLAGSHIP_2027.hsStiswb.url}#registration`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-sky-600 px-4 text-xs font-semibold text-white hover:bg-sky-700"
