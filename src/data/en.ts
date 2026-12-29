@@ -192,7 +192,7 @@ export const enData = {
       { day: '16 June', title: 'Day 2, Academic Visit & Banquet', desc: 'Second-day technical sessions, academic visit, closing ceremony, and banquet dinner.' },
       { day: '17 June', title: 'Technical Visit & City Tour', desc: 'Academic visits and Tsukuba city cultural tour.' },
     ],
-    topicsTitle: 'STISWB 2027 Topics — 16 Tracks (paper submission not open yet)',
+    topicsTitle: 'STISWB 2027 Topics — 16 Tracks (paper submission now open)',
     topicsSearchPlaceholder: 'Filter topics by code or keyword (e.g. ETM, KMR, Mechanical, Energy)...',
     packagesTitle: 'STISWB 2026 Archived Registration Packages',
     packages: [

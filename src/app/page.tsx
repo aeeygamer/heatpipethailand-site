@@ -20,6 +20,7 @@ import {
   GraduationCap,
   Camera,
   Ticket,
+  Send,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { FLAGSHIP_2027 } from '@/data/shared';
@@ -471,6 +472,7 @@ export default function HomePage() {
                     <Ticket className="h-4 w-4 shrink-0 text-slate-400" />
                     {(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb)[isTh ? 'feeTh' : 'feeEn']}
                   </span>
+                  <a href={(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb).cfpUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-sky-700 underline-offset-2 hover:underline"><Send className="h-4 w-4 shrink-0" /> {(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb)[isTh ? 'submitTh' : 'submitEn']} ↗</a>
                 </div>
 
                 <div className="mt-6">

@@ -14,6 +14,7 @@ import {
   Search,
   Sparkles,
   Ticket,
+  Send,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { StiswbSubnav } from '@/components/StiswbSubnav';
@@ -76,6 +77,7 @@ export default function StiswbHubPage() {
                   <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-slate-400" /> {card.dates}</span>
                   <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-slate-400" /> {card.venue}</span>
                   <span className="inline-flex items-center gap-1.5"><Ticket className="h-3.5 w-3.5 text-slate-400" /> {(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb)[isTh ? 'feeTh' : 'feeEn']}</span>
+                  <a href={(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb).cfpUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-sky-700 underline-offset-2 hover:underline"><Send className="h-3.5 w-3.5 shrink-0" /> {(card.id === 'hs-stiswb-2027' ? FLAGSHIP_2027.hsStiswb : FLAGSHIP_2027.stiswb)[isTh ? 'submitTh' : 'submitEn']} ↗</a>
                 </div>
                 <div className="mt-5">
                   <a

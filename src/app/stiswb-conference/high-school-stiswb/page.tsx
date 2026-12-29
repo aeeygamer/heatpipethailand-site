@@ -47,6 +47,9 @@ export default function HighSchoolStiswbPage() {
               <p className="mt-0.5 text-sm text-slate-600">
                 {lang === 'th' ? FLAGSHIP_2027.hsStiswb.feeTh : FLAGSHIP_2027.hsStiswb.feeEn}
               </p>
+              <a href={FLAGSHIP_2027.hsStiswb.cfpUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 inline-block text-sm font-medium text-sky-700 underline-offset-2 hover:underline">
+                {lang === 'th' ? FLAGSHIP_2027.hsStiswb.submitTh : FLAGSHIP_2027.hsStiswb.submitEn} ↗
+              </a>
             </div>
             <a
               href={FLAGSHIP_2027.hsStiswb.url}

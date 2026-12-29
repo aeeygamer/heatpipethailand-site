@@ -27,6 +27,9 @@ export const FLAGSHIP_2027 = {
     url: 'https://stiswb.org',
     feeEn: 'Registration fee 21,000 THB per person (excludes airfare and hotel)',
     feeTh: 'ค่าลงทะเบียน 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก)',
+    cfpUrl: 'https://easychair.org/cfp/STISWB2027',
+    submitEn: 'Paper submission open on EasyChair · full paper by 15 Feb 2027',
+    submitTh: 'เปิดรับบทความแล้วทาง EasyChair · ส่งบทความฉบับเต็มภายใน 15 ก.พ. 2027',
   },
   hsStiswb: {
     acronym: 'HS-STISWB 2027',
@@ -40,6 +43,9 @@ export const FLAGSHIP_2027 = {
     url: 'https://hs.stiswb.org',
     feeEn: 'Registration fee 21,000 THB per person (excludes airfare and hotel)',
     feeTh: 'ค่าลงทะเบียน 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก)',
+    cfpUrl: 'https://easychair.org/cfp/HS-STISWB2027',
+    submitEn: 'Paper submission open on EasyChair · full paper by 15 Feb 2027',
+    submitTh: 'เปิดรับบทความแล้วทาง EasyChair · ส่งบทความฉบับเต็มภายใน 15 ก.พ. 2027',
   },
 } as const;
 
