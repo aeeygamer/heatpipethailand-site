@@ -28,8 +28,8 @@ export default function AwardsForHsStiswbPage() {
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">{aw.lead}</p>
           <p className="mt-2 max-w-3xl text-sm text-slate-500">
             {lang === 'th'
-              ? 'เกณฑ์นี้ใช้ในงาน HS-STISWB 2026 เกณฑ์ของปี 2027 จะยืนยันบน hs.stiswb.org'
-              : 'These are the HS-STISWB 2026 criteria. The 2027 criteria will be confirmed on hs.stiswb.org.'}
+              ? 'เกณฑ์รางวัลสำหรับงาน HS-STISWB 2027'
+              : 'Award criteria for HS-STISWB 2027.'}
           </p>
         </div>
       </section>

@@ -146,8 +146,8 @@ export default function HighSchoolStiswbPage() {
               </div>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {lang === 'th'
-                  ? 'แม่แบบ คู่มือ และระบบส่งบทความปี 2026 ปิดรับแล้ว เอกสารสำหรับปี 2027 จะประกาศที่ hs.stiswb.org'
-                  : 'The 2026 templates, guide and submission system are closed. Files for 2027 will be posted on hs.stiswb.org.'}
+                  ? 'แม่แบบ คู่มือ และระบบส่งบทความปี 2026 ปิดรับแล้ว เอกสารและระบบส่งบทความปี 2027 อยู่ที่ hs.stiswb.org'
+                  : 'The 2026 templates, guide and submission system are closed. The 2027 files and submission system are on hs.stiswb.org.'}
               </p>
               <a
                 href={FLAGSHIP_2027.hsStiswb.url}
