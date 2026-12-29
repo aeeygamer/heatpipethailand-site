@@ -39,7 +39,7 @@ export default function StiswbRegistrationPage() {
               <p className="mt-1 text-sm text-slate-600">
                 {lang === 'th'
                   ? 'ค่าลงทะเบียน STISWB 2027 และ HS-STISWB 2027 คือ 21,000 บาทต่อคน (ไม่รวมตั๋วเครื่องบินและที่พัก) สำหรับผู้ติดตาม กรุณาติดต่อผู้จัดงาน ชำระเงินแล้วอัปโหลดหลักฐานการชำระเงินในระบบ EasyChair ภายใน 30 เมษายน 2027 ตามคู่มือการส่งบทความของแต่ละงาน'
-                  : 'The registration fee for STISWB 2027 and HS-STISWB 2027 is 21,000 THB per person (excludes airfare and hotel; for accompanying persons, please contact us). After paying, upload proof of payment on EasyChair by 30 April 2027, as set out in each conference's submission guide.'}
+                  : 'The registration fee for STISWB 2027 and HS-STISWB 2027 is 21,000 THB per person (excludes airfare and hotel; for accompanying persons, please contact us). After paying, upload proof of payment on EasyChair by 30 April 2027, as set out in each conference’s submission guide.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
